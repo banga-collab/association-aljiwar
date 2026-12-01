@@ -6,82 +6,84 @@
       "en": "Al Jiwar Association"
     },
     "tagline": {
-      "ar": "التضامن يبدأ من الجوار",
+      "ar": "الجار قبل الدار",
       "fr": "La solidarité commence au voisinage",
       "en": "Solidarity starts next door"
     },
     "defaultLang": "fr",
-    "phone": "",
+    "phone": "+212 781 246 318",
     "whatsapp": "",
-    "email": "",
+    "email": "aljiwar.maroc@gmail.com",
     "address": {
-      "ar": "",
-      "fr": "",
-      "en": ""
+      "ar": "دوار البيض، جماعة أولاد دحو، عمالة إنزكان آيت ملول، المغرب",
+      "fr": "Douar El Bid, commune d'Oulad Dahou, préfecture d'Inezgane-Aït Melloul, Maroc",
+      "en": "Douar El Bid, Oulad Dahou, Inezgane-Aït Melloul prefecture, Morocco"
     },
     "mapEmbed": "",
-    "facebook": "",
+    "facebook": "https://www.facebook.com/association.aljiwar",
     "instagram": "https://www.instagram.com/associationaljiwar/",
-    "siteUrl": "https://www.al-jiwar.com"
+    "siteUrl": "https://www.al-jiwar.com",
+    "phone2": "+212 639 086 548",
+    "youtube": "https://www.youtube.com/@associationaljiwar"
   },
   "home": {
     "heroTitle": {
-      "ar": "معًا، نجعل من الجوار تضامنًا",
-      "fr": "Ensemble, faisons du voisinage une solidarité",
-      "en": "Together, we turn neighbourhood into solidarity"
+      "ar": "لنا تاريخ نعتز به. ومستقبل نصنعه معاً.",
+      "fr": "Une histoire derrière nous. Un futur à créer ensemble.",
+      "en": "A story behind us. A future to build together."
     },
     "heroText": {
-      "ar": "تجمع جمعية الجوار التبرعات وتوزعها على الأسر المحتاجة، وتنظم برنامجًا اجتماعيًا طوال السنة، وفي كل رمضان إفطارًا لفائدة الأيتام.",
-      "fr": "L'Association Al Jiwar collecte et redistribue les dons aux familles dans le besoin, mène un programme social toute l'année et organise chaque Ramadan un ftour pour les orphelins.",
-      "en": "Al Jiwar Association collects and redistributes donations to families in need, runs a social programme all year round and hosts an iftar for orphans every Ramadan."
+      "ar": "عشر سنوات من العمل الميداني في أولاد دحو وأكادير ودواوير الجبل. والمسيرة مستمرة، ونبحث عن جمعيات ومنظمات تكتب معنا الفصل القادم.",
+      "fr": "Dix ans de terrain à Oulad Dahou, à Agadir et dans les douars de montagne. L'histoire continue, et nous cherchons des associations et des organisations pour écrire la suite avec nous.",
+      "en": "Ten years in the field in Oulad Dahou, Agadir and the mountain villages. The story goes on, and we are looking for associations and organisations to write the next chapter with us."
     },
-    "heroImage": "",
+    "heroImage": "/assets/img/terrain/montagne.jpg",
     "missionTitle": {
-      "ar": "رسالتنا",
-      "fr": "Notre mission",
-      "en": "Our mission"
+      "ar": "لماذا «الجوار»؟",
+      "fr": "Notre raison d'être",
+      "en": "Why we exist"
     },
     "missionText": {
-      "ar": "أن يكون الجار سندًا لجاره. نؤمن بأن التضامن يبدأ من الحي، ولذلك نعمل مع المتطوعين والشركاء لإيصال المساعدة إلى من يحتاجها، بكرامة وشفافية.",
-      "fr": "Que chaque voisin soit un soutien pour l'autre. Nous croyons que la solidarité commence dans le quartier : avec nos bénévoles et nos partenaires, nous faisons parvenir l'aide à ceux qui en ont besoin, dans la dignité et la transparence.",
-      "en": "Every neighbour can be someone's support. We believe solidarity starts in the neighbourhood: with our volunteers and partners, we bring help to those who need it, with dignity and transparency."
+      "ar": "سمّينا جمعيتنا «الجوار» لأن كل شيء عندنا يبدأ من حق الجار على جاره. قفة رمضان وقوافل الشتاء وسائل نصل بها إلى الناس. أما الغاية فهي ما كتبناه في رؤيتنا: مجتمع تكافلي متماسك، يسوده التآخي والعطاء والانخراط في خدمة المحتاجين.",
+      "fr": "« Al Jiwar » veut dire le voisinage. Un panier, une caravane ne sont que des moyens. Ce que nous construisons est plus grand : une société solidaire, où chacun s'engage au service de ceux qui en ont besoin.",
+      "en": "“Al Jiwar” means neighbourhood. A food basket, a caravan are only means. What we are building is larger: a caring society in which everyone commits to those in need."
     },
     "chip1": {
-      "ar": "كل تبرع مسجَّل ومتتبَّع",
-      "fr": "Chaque don enregistré et suivi",
-      "en": "Every donation recorded and tracked"
+      "ar": "لا حزب ولا نقابة: جمعية مستقلة",
+      "fr": "Indépendante de tout parti et de tout syndicat",
+      "en": "Independent of any party or union"
     },
     "chip2": {
-      "ar": "توزيع مباشر داخل الحي",
-      "fr": "Distribution directe dans le quartier",
-      "en": "Direct distribution in the neighbourhood"
+      "ar": "تقرير بعد كل نشاط",
+      "fr": "Un rapport après chaque action",
+      "en": "A report after every action"
     },
     "cardTag": {
-      "ar": "رمضان 1448",
-      "fr": "Ramadan 1448",
-      "en": "Ramadan 1448"
+      "ar": "تعاون",
+      "fr": "Collaborer",
+      "en": "Collaborate"
     },
     "cardTitle": {
-      "ar": "ساهم الآن",
-      "fr": "Agissez dès maintenant",
-      "en": "Make an impact now"
+      "ar": "تعالوا نشتغل معاً",
+      "fr": "Construisons une action ensemble",
+      "en": "Let's build an action together"
     },
     "cardText": {
-      "ar": "قفة رمضان أو مقعد على مائدة إفطار الأيتام: كل تبرع يصل مباشرة إلى أسر الحي.",
-      "fr": "Un panier du Ramadan ou une place au ftour des orphelins : chaque don va directement aux familles du quartier.",
-      "en": "A Ramadan basket or a seat at the orphans' iftar: every donation goes straight to local families."
+      "ar": "ما يصلنا من طلبات يفوق طاقتنا. لديكم الإمكانيات والخبرة، ولدينا معرفة الميدان وسواعد المتطوعين وثقة الأسر.",
+      "fr": "Les demandes dépassent nos moyens. Vous avez des ressources ou un savoir-faire ; nous avons le terrain, les équipes et la confiance des familles.",
+      "en": "Requests exceed our means. You have resources or know-how; we have the field presence, the teams and the trust of families."
     },
     "visionTitle": {
-      "ar": "رؤيتنا",
-      "fr": "Notre vision",
-      "en": "Our vision"
+      "ar": "عهدنا",
+      "fr": "Notre promesse",
+      "en": "Our promise"
     },
     "visionText": {
-      "ar": "حيّ لا تبقى فيه أي أسرة وحيدة أمام الحاجة، حيث يعرف الجار جاره ويسانده.",
-      "fr": "Un quartier où aucune famille ne reste seule face au besoin, où chaque voisin connaît et soutient l'autre.",
-      "en": "A neighbourhood where no family faces hardship alone, where neighbours know and support each other."
+      "ar": "لن يطيب لنا عيش ونحن نستطيع أن نبني ما يعود نفعه على اليتيم والأرملة والمسكين والفقير.",
+      "fr": "Nous ne vivrons pas tranquilles tant que nous pourrons bâtir quelque chose d'utile à l'orphelin, à la veuve et à ceux qui sont dans le besoin.",
+      "en": "We will not rest while we can still build something useful for the orphan, the widow and those in need."
     },
-    "visionImage": "/assets/img/ig/atlas-desert.jpg",
+    "visionImage": "/assets/img/terrain/caravane.jpg",
     "bandImage": "",
     "heroCards": [
       {
@@ -93,65 +95,236 @@
       {
         "image": "/assets/img/ig/projection-salle.jpg"
       }
-    ]
+    ],
+    "heroAlt": {
+      "ar": "متطوع يُرى من الخلف، يرتدي قميصاً عليه شعار الجمعية، ويرفع قبضته قبالة جبل يكسوه الثلج.",
+      "fr": "Un bénévole vu de dos, sweat au logo de l'association, lève le poing face à la montagne enneigée.",
+      "en": "A volunteer seen from behind, in a hoodie with the association's logo, raises his fist facing the snowy mountains."
+    },
+    "doors": {
+      "y1": "2016 – 2026",
+      "t1": {
+        "ar": "وضع الأساس",
+        "fr": "Les fondations",
+        "en": "The foundations"
+      },
+      "y2": "2026 – 2036",
+      "t2": {
+        "ar": "نصنع المستقبل معاً",
+        "fr": "Créer le futur ensemble",
+        "en": "Building the future together"
+      },
+      "s2": {
+        "ar": "مكانكم محفوظ.",
+        "fr": "Votre place est ici.",
+        "en": "Your place is here."
+      }
+    },
+    "story": {
+      "title": {
+        "ar": "تتسع الدائرة، وتبقى الروح واحدة.",
+        "fr": "Le cercle s'agrandit. L'association reste la même.",
+        "en": "The circle widens. The association stays the same."
+      },
+      "text": {
+        "ar": "بين 2016 و2026 آثرنا أن نكبر على مهل: كوّنّا المتطوعين، وأحكمنا طريقة العمل، وتعرّفنا عن قرب على الأسر التي نرافقها. واليوم صار الأساس متيناً.",
+        "fr": "De 2016 à 2026, nous avons choisi de grandir lentement : former nos bénévoles, roder une méthode, connaître les familles que nous accompagnons. Ces bases sont posées.",
+        "en": "From 2016 to 2026 we chose to grow slowly: training our volunteers, refining a method, getting to know the families we stand beside. Those foundations are in place."
+      },
+      "items": [
+        {
+          "title": {
+            "ar": "متطوعون متمرّسون",
+            "fr": "Des bénévoles formés",
+            "en": "Trained volunteers"
+          },
+          "text": {
+            "ar": "أعضاء من مختلف الأعمار، يشتغلون ضمن لجان، وصقلتهم التجربة نشاطاً بعد نشاط.",
+            "fr": "Des membres de tous âges, organisés en commissions, formés au fil des actions.",
+            "en": "Members of all ages, organised in committees, trained action after action."
+          }
+        },
+        {
+          "title": {
+            "ar": "منهج عمل واضح",
+            "fr": "Une méthode rodée",
+            "en": "A tested method"
+          },
+          "text": {
+            "ar": "كل نشاط يبدأ باقتراح، ثم تُحصر تكلفته، ويصادق عليه المكتب، ويُصرَّح به للسلطات، ثم يُنفَّذ ويُختم بتقرير.",
+            "fr": "Chaque action est proposée, chiffrée, validée par le Bureau, déclarée, menée, puis rapportée.",
+            "en": "Every action is proposed, costed, approved by the Board, declared, carried out, then reported."
+          }
+        },
+        {
+          "title": {
+            "ar": "ميدان خَبَرناه",
+            "fr": "Un terrain connu",
+            "en": "Ground we know"
+          },
+          "text": {
+            "ar": "أسر نرافقها عاماً بعد عام، ودواوير عدنا إليها أكثر من مرة.",
+            "fr": "Des familles suivies d'année en année, des douars où nous sommes retournés.",
+            "en": "Families followed year after year, villages we have gone back to."
+          }
+        }
+      ],
+      "hinge": {
+        "ar": "أما العشرية المقبلة فنريدها عشرية الشراكات.",
+        "fr": "La décennie qui s'ouvre sera celle des collaborations.",
+        "en": "The decade now opening is for partnerships."
+      },
+      "cta": {
+        "ar": "اكتشفوا ما نقترحه على شركائنا",
+        "fr": "Voir ce que nous proposons à un partenaire",
+        "en": "See what we offer a partner"
+      },
+      "today": {
+        "ar": "اليوم",
+        "fr": "Aujourd'hui",
+        "en": "Today"
+      },
+      "trackAlt": {
+        "ar": "خط زمني: دوار واحد سنة 2016، ثم مدينة سنة 2018، فالجبل سنة 2020، فالحوز سنة 2023. وفي 2026 تبدأ عشرية جديدة تمتد إلى 2036، ونريدها معكم.",
+        "fr": "Frise : un douar en 2016, une ville en 2018, la montagne en 2020, Al Haouz en 2023 ; la nouvelle décennie commence en 2026 et va jusqu'en 2036, avec vous.",
+        "en": "Timeline: a village in 2016, a city in 2018, the mountains in 2020, Al Haouz in 2023; the new decade starts in 2026 and runs to 2036, with you."
+      }
+    },
+    "heroPos": "56% 50%",
+    "ambition": {
+      "title": {
+        "ar": "حكاية أكبر منّا جميعاً.",
+        "fr": "Une histoire plus grande que chacun de nous.",
+        "en": "A story bigger than any one of us."
+      },
+      "text": {
+        "ar": "«الجوار» عمل جماعي ليس ملكاً لأحد: المكتب يقرر، واللجان تنفذ، وكل جيل يمهّد الطريق للجيل الذي يليه. وطموحنا في العشرية المقبلة هو رؤيتنا نفسها: مجتمع تكافلي متماسك، يسوده التآخي والعطاء والانخراط في خدمة المحتاجين.",
+        "fr": "Al Jiwar est une œuvre collective. Personne n'en est le propriétaire : le Bureau décide, les commissions agissent, et chaque génération prépare la suivante. Notre ambition pour la décennie qui s'ouvre tient dans notre vision : une société solidaire, où chacun s'engage au service de ceux qui en ont besoin.",
+        "en": "Al Jiwar is a collective work. Nobody owns it: the Board decides, the committees act, and each generation prepares the next. Our ambition for the decade now opening is our vision: a caring society in which everyone commits to those in need."
+      },
+      "items": [
+        {
+          "title": {
+            "ar": "روح الجماعة",
+            "fr": "Un esprit collectif",
+            "en": "A collective spirit"
+          },
+          "text": {
+            "ar": "القرار عندنا شورى، والعمل تتقاسمه اللجان. ونبني ما نريده أن يبقى بعدنا.",
+            "fr": "Les décisions se prennent à plusieurs, et le travail se partage entre commissions. Ce que nous bâtissons doit durer plus longtemps que nous.",
+            "en": "Decisions are taken together, and the work is shared between committees. What we build should outlast us."
+          }
+        },
+        {
+          "title": {
+            "ar": "جيلاً بعد جيل",
+            "fr": "Toutes les générations",
+            "en": "Every generation"
+          },
+          "text": {
+            "ar": "للصغير مكانه وللكبير مكانه. والناشئة يتعلمون العمل الجمعوي إلى جانب من حملوا المشعل عشر سنوات.",
+            "fr": "Des enfants aux aînés, chacun a sa place. Les plus jeunes apprennent l'action associative aux côtés de ceux qui la portent depuis dix ans.",
+            "en": "From children to elders, everyone has a place. The youngest learn community work beside those who have carried it for ten years."
+          }
+        },
+        {
+          "title": {
+            "ar": "متطوعون في بلدان عدة",
+            "fr": "Des bénévoles dans plusieurs pays",
+            "en": "Volunteers in several countries"
+          },
+          "text": {
+            "ar": "للجمعية أعضاء وأصدقاء يقيمون اليوم خارج المغرب، ولم ينقطع عطاؤهم لها.",
+            "fr": "Des membres et des amis de l'association vivent aujourd'hui hors du Maroc et restent engagés avec elle.",
+            "en": "Members and friends of the association now live outside Morocco and remain involved."
+          }
+        }
+      ],
+      "goalsTitle": {
+        "ar": "ما نطمح إلى تحقيقه في أفق 2036",
+        "fr": "Ce que nous voulons avoir bâti en 2036",
+        "en": "What we want to have built by 2036"
+      },
+      "goals": [
+        {
+          "ar": "جيل جديد مؤهَّل يحمل المشعل في كل لجنة",
+          "fr": "Une relève formée dans chaque commission",
+          "en": "A trained next generation in every committee"
+        },
+        {
+          "ar": "شراكات متينة تدوم، داخل المغرب وخارجه",
+          "fr": "Des partenariats durables, au Maroc et à l'étranger",
+          "en": "Lasting partnerships, in Morocco and abroad"
+        },
+        {
+          "ar": "برامج راسخة لا تنقطع: في العمل الاجتماعي، وفي الثقافة والتكوين، ومع المرأة والأسرة",
+          "fr": "Des programmes qui tiennent dans la durée : action sociale, culture et formation, femme et famille",
+          "en": "Programmes that last: social action, culture and training, women and family"
+        }
+      ]
+    }
   },
   "stats": [
     {
-      "value": "",
+      "value": "10",
       "label": {
-        "ar": "أسرة مستفيدة",
-        "fr": "familles accompagnées",
-        "en": "families supported"
+        "ar": "سنوات من العطاء دون انقطاع",
+        "fr": "ans d'action, sans une année d'arrêt",
+        "en": "years of action without a break"
       }
     },
     {
-      "value": "",
+      "value": "3",
       "label": {
-        "ar": "متطوع ومتطوعة",
-        "fr": "bénévoles",
-        "en": "volunteers"
+        "ar": "محاور: العمل الاجتماعي، الثقافة والتكوين، المرأة والأسرة",
+        "fr": "axes : social, culture et formation, femme et famille",
+        "en": "areas: social action, culture and training, women and family"
       }
     },
     {
-      "value": "",
+      "value": "100 %",
       "label": {
-        "ar": "وجبة إفطار في رمضان",
-        "fr": "repas servis pendant Ramadan",
-        "en": "Ramadan meals served"
-      }
-    },
-    {
-      "value": "",
-      "label": {
-        "ar": "شريك",
-        "fr": "partenaires",
-        "en": "partners"
+        "ar": "عمل تطوعي، لا يتقاضى أحد عنه أجراً",
+        "fr": "bénévole",
+        "en": "volunteer-run"
       }
     }
   ],
   "about": {
     "intro": {
-      "ar": "الجوار جمعية غير ربحية يحملها شباب متطوعون. تنسق لجنة الأعمال الاجتماعية فيها جمع المساعدات وتخزينها وتوزيعها على الأسر المحتاجة.",
-      "fr": "Al Jiwar (« le voisinage » en arabe) est une association à but non lucratif portée par des jeunes bénévoles. Sa commission des œuvres sociales coordonne la collecte, le stockage et la distribution de l'aide aux familles dans le besoin.",
-      "en": "Al Jiwar (\"the neighbourhood\" in Arabic) is a non-profit association run by young volunteers. Its social works committee coordinates the collection, storage and distribution of aid to families in need."
+      "ar": "«الجوار» جمعية لا تهدف إلى الربح، تأسست يوم 28 مارس 2016 بدوار البيض، جماعة أولاد دحو، على مشارف أكادير، ولها فرع بمدينة أكادير منذ 2018. وكل العاملين فيها متطوعون.",
+      "fr": "Al Jiwar (« le voisinage » en arabe) est une association à but non lucratif, déclarée depuis 2016. Son siège est au douar El Bid, commune d'Oulad Dahou, près d'Agadir ; sa branche d'Agadir existe depuis 2018. Tout le travail est bénévole.",
+      "en": "Al Jiwar (“the neighbourhood” in Arabic) is a non-profit association, registered since 2016. Its seat is in Douar El Bid, Oulad Dahou, near Agadir; its Agadir branch opened in 2018. All the work is done by volunteers."
     },
     "story": {
-      "ar": "وُلدت الجمعية من رغبة الجيران وشباب الحي في العمل معًا لفائدة الأسر التي تمر بظروف صعبة.\n\n[للإكمال: سنة التأسيس، المدينة، أهم المحطات]",
-      "fr": "L'association est née de la volonté de voisins et de jeunes du quartier d'agir ensemble pour les familles en difficulté.\n\n[À compléter : année de création, ville, dates clés]",
-      "en": "The association was born from the wish of neighbours and young people of the area to act together for families going through hard times.\n\n[To complete: year founded, city, key dates]"
+      "ar": "تتسع الدائرة، وتبقى الروح واحدة. بدأنا بدوار واحد: في رمضان 2016 وزّعنا أول قفة على جيراننا في دوار البيض. وفي 2018 فتحنا فرع أكادير. وفي 2020 صعدنا إلى الجبل بأول قافلة من قوافل «لمسة حب». وفي شتنبر 2023، غداة زلزال الحوز، كنا على طريق تيزي نتاست.\n\nقضينا هذه السنوات العشر نضع الأساس: كوّنّا المتطوعين، وأحكمنا طريقة العمل، وتعرّفنا عن قرب على الأسر. أما العشرية المقبلة فنريدها عشرية الشراكات.\n\nنشتغل بقلب الأسرة وانضباط المؤسسة. المكتب المسير يقرر ويصادق، واللجان تُعِدّ وتنفذ، والمنخرطون من كل الأعمار حاضرون في الميدان، والصغار يتعلمون العمل الجمعوي إلى جانب الكبار. وكل نشاط يمر من المراحل نفسها: اقتراح، فبطاقة تقنية بالتكلفة، فمصادقة المكتب، فتصريح لدى السلطة المحلية، فتنفيذ، ثم تقرير.",
+      "fr": "Le cercle s'agrandit, l'association reste la même. Un douar en 2016, avec le premier panier de Ramadan. Une ville en 2018, avec la branche d'Agadir. La montagne en 2020, avec les caravanes « لمسة حب ». Al Haouz en 2023, après le séisme.\n\nCes dix années ont servi à poser les bases : former les bénévoles, roder une façon de travailler, connaître les familles. La décennie qui s'ouvre sera celle des collaborations.\n\nLe cœur d'une famille, la rigueur d'une organisation : un bureau qui décide et valide, des commissions qui préparent et conduisent, des membres de tous âges sur le terrain. Chaque action suit le même chemin : proposer, chiffrer, valider, déclarer, agir, rendre compte.",
+      "en": "The circle widens, the association stays the same. A village in 2016, with the first Ramadan basket. A city in 2018, with the Agadir branch. The mountains in 2020, with the “Lamsat Hob” caravans. Al Haouz in 2023, after the earthquake.\n\nThose ten years went into laying the foundations: training volunteers, refining a way of working, getting to know the families. The decade now opening is for partnerships.\n\nThe heart of a family, the rigour of an organisation: a board that decides and approves, committees that prepare and lead, members of all ages in the field. Every action follows the same path: propose, cost, approve, declare, act, report."
     },
-    "image": "",
+    "image": "/assets/img/terrain/porter2.jpg",
     "values": [
       {
         "title": {
-          "ar": "القرب",
-          "fr": "Proximité",
-          "en": "Closeness"
+          "ar": "الاستقلالية",
+          "fr": "Indépendance",
+          "en": "Independence"
         },
         "text": {
-          "ar": "نعرف حينا وأهله، ونصل إلى من يحتاج المساعدة فعلًا.",
-          "fr": "Nous connaissons notre quartier et ses habitants : l'aide va à ceux qui en ont vraiment besoin.",
-          "en": "We know our neighbourhood and its people, so help reaches those who truly need it."
+          "ar": "لا ننتمي إلى حزب ولا إلى نقابة ولا ندخل انتخابات. هذا مكتوب في قانوننا الأساسي.",
+          "fr": "Ni parti, ni syndicat, ni élection. Les statuts le disent.",
+          "en": "No party, no union, no election. It is written in our statutes."
+        }
+      },
+      {
+        "title": {
+          "ar": "الإتقان",
+          "fr": "Rigueur",
+          "en": "Rigour"
+        },
+        "text": {
+          "ar": "كل نشاط يصادق عليه المكتب، ويُصرَّح به للسلطة المحلية، ونقيّمه بعد نهايته.",
+          "fr": "Chaque action est validée par le bureau, déclarée à l'autorité locale, puis évaluée.",
+          "en": "Every action is approved by the board, declared to the local authority, then evaluated."
         }
       },
       {
@@ -161,239 +334,817 @@
           "en": "Dignity"
         },
         "text": {
-          "ar": "نقدم المساعدة باحترام وسرية، دون نشر صور أو بيانات المستفيدين.",
-          "fr": "L'aide est donnée avec respect et discrétion, sans exposer les bénéficiaires.",
-          "en": "Help is given with respect and discretion, without exposing the people we support."
+          "ar": "نوصل المساعدة إلى باب البيت، في ستر.",
+          "fr": "Nous portons l'aide jusqu'à la porte, avec discrétion.",
+          "en": "We bring help to the door, discreetly."
         }
       },
       {
         "title": {
-          "ar": "الشفافية",
-          "fr": "Transparence",
-          "en": "Transparency"
+          "ar": "التربية على العطاء",
+          "fr": "Transmission",
+          "en": "Passing it on"
         },
         "text": {
-          "ar": "كل تبرع يُسجَّل، وكل خروج من المخزن يُتتبَّع.",
-          "fr": "Chaque don est enregistré, chaque sortie de stock est suivie.",
-          "en": "Every donation is recorded and every item leaving our stock is tracked."
-        }
-      },
-      {
-        "title": {
-          "ar": "التطوع",
-          "fr": "Bénévolat",
-          "en": "Volunteering"
-        },
-        "text": {
-          "ar": "شباب الجمعية هم قلبها: يجمعون ويرتبون ويوزعون.",
-          "fr": "Les jeunes bénévoles sont le cœur de l'association : ils collectent, trient et distribuent.",
-          "en": "Young volunteers are the heart of the association: they collect, sort and distribute."
+          "ar": "العمل الجمعوي يُتعلَّم بالممارسة. عندنا مكان للطفل والشاب والشيخ.",
+          "fr": "L'engagement s'apprend : enfants, jeunes et aînés ont chacun leur place.",
+          "en": "Commitment is learned: children, young people and elders each have a place."
         }
       }
     ]
   },
   "activities": [
     {
-      "id": "stock",
+      "id": "nourrir",
+      "icon": "box",
+      "image": "/assets/img/terrain/carton.jpg",
+      "title": {
+        "ar": "إطعام الطعام",
+        "fr": "Nourrir",
+        "en": "Feeding"
+      },
+      "text": {
+        "ar": "حتى لا تبقى مائدة فارغة.\n\nمن أعمالنا: قفة رمضان كل سنة منذ 2016، ولحوم الأضاحي في العيد.",
+        "fr": "Que la table ne soit jamais vide.\n\nExemples : le panier de Ramadan, chaque année depuis 2016 ; la viande de l'Aïd.",
+        "en": "So that no table stays empty.\n\nExamples: the Ramadan food basket, every year since 2016; meat for Eid."
+      },
+      "axis": "solidarite"
+    },
+    {
+      "id": "desenclaver",
+      "icon": "moon",
+      "image": "/assets/img/terrain/oranges.jpg",
+      "title": {
+        "ar": "فكّ العزلة عن الدواوير",
+        "fr": "Rejoindre les douars",
+        "en": "Reaching the villages"
+      },
+      "text": {
+        "ar": "نصعد إلى الدواوير التي يعزلها الشتاء عن العالم.\n\nمن أعمالنا: قوافل «لمسة حب»، وصباغة مدرسة، وإصلاح سقف مستوصف.",
+        "fr": "Monter vers les villages que l'hiver coupe de tout.\n\nExemples : les caravanes « لمسة حب », une école repeinte, un toit de dispensaire réparé.",
+        "en": "Going up to the villages that winter cuts off from everything.\n\nExamples: the “لمسة حب” caravans, a repainted school, a repaired clinic roof."
+      },
+      "axis": "solidarite"
+    },
+    {
+      "id": "enfance",
+      "icon": "heart",
+      "image": "/assets/img/terrain/ecole.jpg",
+      "title": {
+        "ar": "رعاية اليتيم والطفل",
+        "fr": "Protéger l'enfance",
+        "en": "Protecting children"
+      },
+      "text": {
+        "ar": "اليتيم أولاً، ثم كل طفل.\n\nمن أعمالنا: إفطار الأيتام، والحقيبة المدرسية.",
+        "fr": "L'orphelin d'abord, et chaque enfant.\n\nExemples : le repas de rupture du jeûne des orphelins, les fournitures de rentrée.",
+        "en": "The orphan first, and every child.\n\nExamples: the iftar meal for orphans, school supplies."
+      },
+      "axis": "solidarite"
+    },
+    {
+      "id": "soigner",
+      "icon": "hands",
+      "image": "/assets/img/terrain/dispensaire.jpg",
+      "title": {
+        "ar": "الصحة",
+        "fr": "Soigner",
+        "en": "Health care"
+      },
+      "text": {
+        "ar": "نحمل الطبيب والدواء إلى من لا يجدهما قربه.\n\nمن أعمالنا: الفحوصات الطبية في القوافل، وحملات التبرع بالدم.",
+        "fr": "Amener le médecin et le médicament là où ils manquent.\n\nExemples : les consultations des caravanes, le don de sang.",
+        "en": "Bringing the doctor and the medicine where they are missing.\n\nExamples: medical consultations during caravans, blood drives."
+      },
+      "axis": "solidarite"
+    },
+    {
+      "id": "rencontres",
+      "axis": "culture",
+      "icon": "users",
+      "image": "",
+      "title": {
+        "ar": "لقاءات ومحاضرات",
+        "fr": "Rencontres et conférences",
+        "en": "Talks and gatherings"
+      },
+      "text": {
+        "ar": "أمسيات للتعلم والنقاش، مفتوحة للمنخرطين وذويهم.",
+        "fr": "Des soirées pour apprendre et débattre, ouvertes aux adhérents et à leurs proches.",
+        "en": "Evenings to learn and discuss, open to members and their relatives."
+      }
+    },
+    {
+      "id": "formation",
+      "axis": "culture",
       "icon": "box",
       "image": "",
       "title": {
-        "ar": "المخازن وتدبير المخزون",
-        "fr": "Entrepôts et gestion du stock",
-        "en": "Warehouses and stock"
+        "ar": "التكوين",
+        "fr": "Formation",
+        "en": "Training"
       },
       "text": {
-        "ar": "نجمع التبرعات العينية (مواد غذائية، ملابس، أدوات) ونخزنها في مخازن الجمعية، حيث يُسجَّل كل دخول وكل خروج قبل التوزيع.",
-        "fr": "Nous collectons les dons en nature (denrées, vêtements, fournitures) et les stockons dans les entrepôts de l'association, où chaque entrée et chaque sortie est enregistrée avant distribution.",
-        "en": "We collect in-kind donations (food, clothing, supplies) and store them in the association's warehouses, where every item in and out is recorded before distribution."
+        "ar": "تكوين أطر الجمعية، والمعلوميات، والتواصل الرقمي، ومشروع «اقرأ» لمحاربة الأمية.",
+        "fr": "Formation des cadres de l'association, informatique, communication numérique, et le projet d'alphabétisation « اقرأ ».",
+        "en": "Training for the association's leaders, computer skills, digital communication, and the “اقرأ” literacy project."
       }
     },
     {
-      "id": "social",
+      "id": "loisirs",
+      "axis": "culture",
       "icon": "heart",
       "image": "",
       "title": {
-        "ar": "البرنامج الاجتماعي",
-        "fr": "Programme social",
-        "en": "Social programme"
+        "ar": "الترفيه",
+        "fr": "Loisirs",
+        "en": "Leisure"
       },
       "text": {
-        "ar": "طوال السنة: قفف غذائية، ومساعدات للأسر التي تمر بظروف صعبة، ومبادرات تضامنية داخل الحي.",
-        "fr": "Toute l'année : paniers alimentaires, aide ponctuelle aux familles en difficulté et actions de solidarité dans le quartier.",
-        "en": "All year round: food baskets, support for families going through hard times and solidarity actions in the neighbourhood."
+        "ar": "خرجات، وصبحيات للأطفال، وحفلات.",
+        "fr": "Sorties, matinées pour les enfants, fêtes.",
+        "en": "Outings, children's mornings, celebrations."
       }
     },
     {
-      "id": "ramadan",
-      "icon": "moon",
-      "image": "",
-      "title": {
-        "ar": "رمضان",
-        "fr": "Ramadan",
-        "en": "Ramadan"
-      },
-      "text": {
-        "ar": "توزيع قفف رمضان على الأسر المحتاجة وتنظيم موائد إفطار جماعية خلال الشهر الفضيل.",
-        "fr": "Distribution de paniers du Ramadan aux familles dans le besoin et organisation de ftours collectifs pendant le mois sacré.",
-        "en": "Ramadan food baskets for families in need and shared iftar meals during the holy month."
-      }
-    },
-    {
-      "id": "ftour",
-      "icon": "table",
-      "image": "",
-      "title": {
-        "ar": "إفطار الأيتام",
-        "fr": "Ftour des orphelins",
-        "en": "Iftar for orphans"
-      },
-      "text": {
-        "ar": "في كل رمضان، نجمع الأيتام وأسرهم حول مائدة إفطار في جو عائلي، بمشاركة المتطوعين والشركاء.",
-        "fr": "Chaque Ramadan, nous réunissons les orphelins et leurs familles autour d'un ftour chaleureux, avec nos bénévoles et nos partenaires.",
-        "en": "Every Ramadan, we bring orphans and their families together around a warm iftar, with our volunteers and partners."
-      }
-    },
-    {
-      "id": "jeunes",
+      "id": "autonomie",
       "icon": "hands",
       "image": "",
       "title": {
-        "ar": "الشباب والتطوع",
-        "fr": "Jeunesse et bénévolat",
-        "en": "Youth and volunteering"
+        "ar": "صنعة تفتح باب الرزق",
+        "fr": "Un savoir-faire plutôt qu'une aide",
+        "en": "A skill rather than a handout"
       },
       "text": {
-        "ar": "نفتح الباب لشباب الحي للمشاركة في العمل الاجتماعي، ونشكر كل من يقدم وقته وجهده بشهادات تقدير.",
-        "fr": "Nous ouvrons la porte aux jeunes du quartier pour s'engager dans l'action sociale, et nous remercions chaque bénévole par un certificat de reconnaissance.",
-        "en": "We welcome young people from the neighbourhood into social action, and thank every volunteer with a certificate of appreciation."
+        "ar": "ورشات في الطبخ والحلويات والخياطة والتزيين لفائدة النساء.",
+        "fr": "Ateliers de cuisine, de pâtisserie, de couture et de décoration pour les femmes.",
+        "en": "Cooking, pastry, sewing and decoration workshops for women."
+      },
+      "axis": "famille"
+    },
+    {
+      "id": "honorer",
+      "axis": "famille",
+      "icon": "heart",
+      "image": "",
+      "title": {
+        "ar": "حفل تكريم المرأة",
+        "fr": "La fête de la femme",
+        "en": "Celebrating women"
+      },
+      "text": {
+        "ar": "حفل على شرف النساء، يقام بمقر الجمعية.",
+        "fr": "Une fête en l'honneur des femmes, tenue au siège de l'association.",
+        "en": "A celebration in honour of women, held at the association's headquarters."
       }
     }
   ],
   "projects": [
     {
-      "id": "mamoun-al-jiwar",
-      "status": "current",
-      "image": "",
+      "id": "premier-panier",
+      "status": "done",
+      "image": "/assets/img/terrain/panier.jpg",
       "title": {
-        "ar": "مأمون الجوار",
-        "fr": "Mamoun Al Jiwar",
-        "en": "Mamoun Al Jiwar"
+        "ar": "أول قفة",
+        "fr": "Le premier panier de Ramadan",
+        "en": "The first Ramadan basket"
       },
       "text": {
-        "ar": "[للإكمال: تقديم مشروع مأمون الجوار، أهدافه والمستفيدين منه]",
-        "fr": "[À compléter : présentation du projet Mamoun Al Jiwar, ses objectifs et ses bénéficiaires]",
-        "en": "[To complete: presentation of the Mamoun Al Jiwar project, its goals and who it helps]"
+        "ar": "الأحد 19 يونيو 2016، دوار البيض. خمسون قفة سُلِّمت في ساعة واحدة، بحضور الجماعة والسلطة المحلية. وفي الصباح نفسه جلس ثلاثة متطوعين يستمعون إلى كل أسرة على حدة، ومن أوراقهم خرجت لائحتنا الأولى.\n\nمنذ ذلك اليوم لم يمر رمضان دون قفة.",
+        "fr": "Dimanche 19 juin 2016 : cinquante paniers sont remis en une heure au douar El Bid, avec la commune et l'autorité locale. Le même matin, trois bénévoles écoutent chaque famille : notre liste commence ce jour-là.\n\nNous n'avons manqué aucun Ramadan depuis.",
+        "en": "Sunday 19 June 2016: fifty baskets are handed out in one hour in Douar El Bid, with the commune and the local authority. That same morning, three volunteers listen to every family: our list starts that day.\n\nWe have not missed a single Ramadan since."
       },
       "needs": {
         "ar": "",
         "fr": "",
         "en": ""
       },
-      "icon": "users"
+      "icon": "box",
+      "chapter": "village",
+      "place": "oulad-dahou",
+      "featured": true,
+      "when": {
+        "ar": "19 يونيو 2016، ثم كل رمضان",
+        "fr": "19 juin 2016, puis chaque Ramadan",
+        "en": "19 June 2016, then every Ramadan"
+      },
+      "where": {
+        "ar": "دوار البيض، جماعة أولاد دحو",
+        "fr": "Douar El Bid, commune d'Oulad Dahou",
+        "en": "Douar El Bid, Oulad Dahou"
+      },
+      "did": [
+        {
+          "ar": "خمسون قفة سُلِّمت في ساعة",
+          "fr": "Cinquante paniers remis en une heure",
+          "en": "Fifty baskets handed out in one hour"
+        },
+        {
+          "ar": "ثلاثة متطوعين يستمعون إلى كل أسرة",
+          "fr": "Écoute de chaque famille par trois bénévoles",
+          "en": "Three volunteers listen to every family"
+        },
+        {
+          "ar": "المواعيد الموالية: 27 يونيو 2016، 24 ماي 2017، 12 ماي 2018، 27 أبريل 2019",
+          "fr": "Éditions suivantes : 27 juin 2016, 24 mai 2017, 12 mai 2018, 27 avril 2019",
+          "en": "Following editions: 27 June 2016, 24 May 2017, 12 May 2018, 27 April 2019"
+        }
+      ],
+      "by": {
+        "ar": "الجماعة والسلطة المحلية",
+        "fr": "La commune et l'autorité locale",
+        "en": "The commune and the local authority"
+      }
+    },
+    {
+      "id": "ramadan-2024-2025",
+      "status": "done",
+      "chapter": "village",
+      "place": "oulad-dahou",
+      "icon": "box",
+      "image": "/assets/img/terrain/equipe.jpg",
+      "imageCaption": {
+        "ar": "رمضان 2019: الفريق والقفف جاهزة للتوزيع",
+        "fr": "Ramadan 2019 : l'équipe et les paniers prêts à partir",
+        "en": "Ramadan 2019: the team and the baskets, ready to go"
+      },
+      "title": {
+        "ar": "قفة رمضان، كل سنة",
+        "fr": "Le panier de Ramadan, chaque année",
+        "en": "The Ramadan basket, every year"
+      },
+      "text": {
+        "ar": "منذ 2016 ونحن على الموعد كل سنة. نعرف الأسر واحدة واحدة، ويتم الإعداد كله بالمقر على أيدي المتطوعين.",
+        "fr": "Depuis 2016, le rendez-vous est tenu chaque année. Les familles sont connues, et tout se prépare au siège, entre bénévoles.",
+        "en": "Since 2016 the appointment has been kept every year. The families are known, and everything is prepared at the seat, among volunteers."
+      },
+      "when": {
+        "ar": "كل رمضان",
+        "fr": "Chaque Ramadan",
+        "en": "Every Ramadan"
+      },
+      "where": {
+        "ar": "المقر، دوار البيض",
+        "fr": "Siège, douar El Bid",
+        "en": "Seat, Douar El Bid"
+      },
+      "did": [
+        {
+          "ar": "مواد أساسية تكفي الشهر كله",
+          "fr": "Des produits de base pour tout le mois",
+          "en": "Staple foods for the whole month"
+        },
+        {
+          "ar": "أيام إعداد تجمع المتطوعين صغاراً وكباراً",
+          "fr": "Une préparation qui réunit des bénévoles de tous âges",
+          "en": "Packing days that bring together volunteers of all ages"
+        },
+        {
+          "ar": "قفة تصل إلى كل أسرة في حيّها",
+          "fr": "Un panier remis à chaque famille, dans son quartier",
+          "en": "A basket handed to each family, in its own neighbourhood"
+        }
+      ],
+      "by": {
+        "ar": "",
+        "fr": "",
+        "en": ""
+      },
+      "needs": {
+        "ar": "",
+        "fr": "",
+        "en": ""
+      },
+      "didLabel": {
+        "ar": "كل سنة",
+        "fr": "Chaque année",
+        "en": "Every year"
+      }
+    },
+    {
+      "id": "sante-2016-2019",
+      "status": "done",
+      "chapter": "village",
+      "place": "oulad-dahou",
+      "image": "",
+      "icon": "heart",
+      "title": {
+        "ar": "التبرع بالدم والإعذار الجماعي",
+        "fr": "Don de sang et circoncision collective",
+        "en": "Blood drives and collective circumcision"
+      },
+      "text": {
+        "ar": "أربع حملات للتبرع بالدم وثلاثة أيام للإعذار الجماعي، بالمركز الصحي للجماعة.",
+        "fr": "Quatre collectes de sang et trois journées de circoncision, au dispensaire de la commune.",
+        "en": "Four blood drives and three circumcision days, at the commune's health centre."
+      },
+      "when": {
+        "ar": "من نونبر 2016 إلى فبراير 2019",
+        "fr": "De novembre 2016 à février 2019",
+        "en": "November 2016 to February 2019"
+      },
+      "where": {
+        "ar": "المركز الصحي بأولاد دحو",
+        "fr": "Dispensaire d'Oulad Dahou",
+        "en": "Oulad Dahou health centre"
+      },
+      "did": [
+        {
+          "ar": "التبرع بالدم: 27 نونبر 2016، 23 دجنبر 2017، 14 يناير 2018، 10 فبراير 2019",
+          "fr": "Don de sang : 27 novembre 2016, 23 décembre 2017, 14 janvier 2018, 10 février 2019",
+          "en": "Blood drives: 27 November 2016, 23 December 2017, 14 January 2018, 10 February 2019"
+        },
+        {
+          "ar": "الإعذار: 26 نونبر 2016، 23 دجنبر 2017، 11 نونبر 2018، لأطفال بين شهرين وخمس سنوات",
+          "fr": "Circoncision : 26 novembre 2016, 23 décembre 2017, 11 novembre 2018, pour des enfants de deux mois à cinq ans",
+          "en": "Circumcision: 26 November 2016, 23 December 2017, 11 November 2018, for children aged two months to five years"
+        }
+      ],
+      "by": {
+        "ar": "المركزان الجهويان لتحاقن الدم بأكادير وتارودانت، والطاقم الطبي للمركز الصحي",
+        "fr": "Les centres régionaux de transfusion sanguine d'Agadir et de Taroudant, le personnel médical du dispensaire",
+        "en": "The regional blood transfusion centres of Agadir and Taroudant, and the health centre's medical staff"
+      },
+      "needs": {
+        "ar": "",
+        "fr": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "fete-femme-2018",
+      "status": "done",
+      "chapter": "village",
+      "place": "oulad-dahou",
+      "image": "",
+      "icon": "users",
+      "title": {
+        "ar": "حفل تكريم المرأة",
+        "fr": "La fête de la femme",
+        "en": "A day in honour of women"
+      },
+      "text": {
+        "ar": "يوم نظمته بالمقر لجنة المرأة والطفل.",
+        "fr": "Une journée organisée au siège par le comité femme et enfant.",
+        "en": "A day held at the seat by the women and children committee."
+      },
+      "when": {
+        "ar": "11 مارس 2018",
+        "fr": "11 mars 2018",
+        "en": "11 March 2018"
+      },
+      "where": {
+        "ar": "المقر، دوار البيض",
+        "fr": "Siège, douar El Bid",
+        "en": "Seat, Douar El Bid"
+      },
+      "did": [],
+      "by": {
+        "ar": "",
+        "fr": "",
+        "en": ""
+      },
+      "needs": {
+        "ar": "",
+        "fr": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "branche-agadir",
+      "status": "done",
+      "kind": "milestone",
+      "chapter": "ville",
+      "place": "agadir",
+      "image": "",
+      "icon": "home",
+      "title": {
+        "ar": "فرع أكادير",
+        "fr": "La branche d'Agadir",
+        "en": "The Agadir branch"
+      },
+      "text": {
+        "ar": "ومنذ تأسيسه والفرع ينظم أنشطته الخاصة، ومنها قافلة سنة 2021.",
+        "fr": "Elle organise depuis des actions à son tour, dont une caravane en 2021.",
+        "en": "It has run actions of its own since, including a caravan in 2021."
+      },
+      "when": {
+        "ar": "14 يوليوز 2018",
+        "fr": "14 juillet 2018",
+        "en": "14 July 2018"
+      },
+      "where": {
+        "ar": "أكادير",
+        "fr": "Agadir",
+        "en": "Agadir"
+      },
+      "did": [],
+      "by": {
+        "ar": "",
+        "fr": "",
+        "en": ""
+      },
+      "needs": {
+        "ar": "",
+        "fr": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "lamsat-hob",
+      "status": "done",
+      "image": "/assets/img/terrain/ecole.jpg",
+      "title": {
+        "ar": "«لمسة حب»: حيث ينتهي الطريق نكمل نحن",
+        "fr": "« لمسة حب » : là où la route s'arrête, nous continuons",
+        "en": "“لمسة حب”: where the road ends, we keep going"
+      },
+      "text": {
+        "ar": "حين يقطع الثلج مسالك الأطلس الكبير، يحمل متطوعونا المؤونة والأغطية والدواء، ومعها ما يكفي لترميم مدرسة، ويصعدون إلى الدواوير.\n\nانطلقت القافلة الأولى من أكادير مساء 28 فبراير 2020 ووصلت مع الصباح.",
+        "fr": "Quand l'hiver ferme les pistes du Haut Atlas, nos bénévoles montent vers les villages avec de quoi manger, se couvrir, se soigner, et de quoi remettre une école à neuf.\n\nLa première caravane part d'Agadir le soir du 28 février 2020 et arrive au matin.",
+        "en": "When winter closes the tracks of the High Atlas, our volunteers go up to the villages with food, blankets, medical care, and what it takes to make a school new again.\n\nThe first caravan leaves Agadir on the evening of 28 February 2020 and arrives in the morning."
+      },
+      "needs": {
+        "ar": "",
+        "fr": "",
+        "en": ""
+      },
+      "icon": "moon",
+      "chapter": "montagne",
+      "place": "askaouen",
+      "featured": true,
+      "imageCaption": {
+        "ar": "مدرسة أُعيدت صباغتها خلال إحدى القوافل",
+        "fr": "Une école repeinte pendant une caravane",
+        "en": "A school repainted during a caravan"
+      },
+      "when": {
+        "ar": "من 28 فبراير إلى فاتح مارس 2020",
+        "fr": "28 février au 1er mars 2020",
+        "en": "28 February to 1 March 2020"
+      },
+      "where": {
+        "ar": "دوار تمالوت، جماعة أسكاون، إقليم تارودانت",
+        "fr": "Douar Tamalout, commune d'Askaouen, province de Taroudant",
+        "en": "Douar Tamalout, Askaouen, Taroudant province"
+      },
+      "did": [
+        {
+          "ar": "فحوص طبية وأدوية",
+          "fr": "Examens médicaux et médicaments",
+          "en": "Medical check-ups and medicines"
+        },
+        {
+          "ar": "ملابس وأحذية وأغطية",
+          "fr": "Vêtements, chaussures et couvertures",
+          "en": "Clothes, shoes and blankets"
+        },
+        {
+          "ar": "قفف غذائية",
+          "fr": "Paniers alimentaires",
+          "en": "Food baskets"
+        },
+        {
+          "ar": "ورشات للأطفال",
+          "fr": "Ateliers pour les enfants",
+          "en": "Workshops for children"
+        },
+        {
+          "ar": "ترميم المدرسة",
+          "fr": "Rénovation de l'école",
+          "en": "School renovation"
+        }
+      ],
+      "by": {
+        "ar": "",
+        "fr": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "caravane-2",
+      "status": "done",
+      "chapter": "montagne",
+      "place": "askaouen",
+      "icon": "moon",
+      "image": "/assets/img/terrain/oranges.jpg",
+      "imageCaption": {
+        "ar": "متطوع خلال قافلة شتوية",
+        "fr": "Un bénévole pendant une caravane d'hiver",
+        "en": "A volunteer during a winter caravan"
+      },
+      "image2": "/assets/img/terrain/dispensaire.jpg",
+      "image2Caption": {
+        "ar": "لفائف العزل المخصصة لسقف المستوصف",
+        "fr": "Les rouleaux d'étanchéité pour le toit du dispensaire",
+        "en": "Waterproofing rolls for the health post roof"
+      },
+      "title": {
+        "ar": "أربعة دواوير بأسكاون، والثلج يكسو الجبل",
+        "fr": "Quatre douars d'Askaouen, sous la neige",
+        "en": "Four villages of Askaouen, in the snow"
+      },
+      "text": {
+        "ar": "بعد سنة عدنا إلى جماعة أسكاون.",
+        "fr": "Un an après, retour dans la commune d'Askaouen.",
+        "en": "A year later, back to Askaouen commune."
+      },
+      "when": {
+        "ar": "27 و28 فبراير 2021",
+        "fr": "27 et 28 février 2021",
+        "en": "27 and 28 February 2021"
+      },
+      "where": {
+        "ar": "دواوير إفري وتيزلي وإدواسكيود وإدوكريان، جماعة أسكاون",
+        "fr": "Douars Ifri, Tizli, Idwaskyoud et Idougryan, commune d'Askaouen",
+        "en": "Ifri, Tizli, Idwaskyoud and Idougryan villages, Askaouen"
+      },
+      "did": [
+        {
+          "ar": "قفف وأغطية وملابس وأحذية",
+          "fr": "Paniers, couvertures, vêtements et chaussures",
+          "en": "Baskets, blankets, clothes and shoes"
+        },
+        {
+          "ar": "عزل سقف المستوصف",
+          "fr": "Étanchéité du toit du dispensaire",
+          "en": "Waterproofing of the health post roof"
+        },
+        {
+          "ar": "صباغة المدرسة وإصلاحها",
+          "fr": "Peinture et réparation de l'école",
+          "en": "Painting and repair of the school"
+        },
+        {
+          "ar": "حفل للأطفال",
+          "fr": "Fête pour les enfants",
+          "en": "A party for the children"
+        }
+      ],
+      "by": {
+        "ar": "",
+        "fr": "",
+        "en": ""
+      },
+      "needs": {
+        "ar": "",
+        "fr": "",
+        "en": ""
+      },
+      "featured": true
+    },
+    {
+      "id": "caravane-3",
+      "status": "done",
+      "chapter": "montagne",
+      "place": "eddir",
+      "image": "",
+      "icon": "moon",
+      "title": {
+        "ar": "دوار بجماعة الدير، من تنظيم فرع أكادير",
+        "fr": "Un douar d'Eddir, avec la branche d'Agadir",
+        "en": "A village in Eddir, run by the Agadir branch"
+      },
+      "text": {
+        "ar": "يومان من العمل، في سبتين متتاليين، بدوار من جماعة الدير.",
+        "fr": "Deux samedis de suite dans un douar de la commune d'Eddir.",
+        "en": "Two Saturdays in a row in a village of Eddir commune."
+      },
+      "when": {
+        "ar": "27 مارس و3 أبريل 2021",
+        "fr": "27 mars et 3 avril 2021",
+        "en": "27 March and 3 April 2021"
+      },
+      "where": {
+        "ar": "دوار تسي أوعطار، جماعة الدير، إقليم تارودانت",
+        "fr": "Douar Tissi Ouattar, commune d'Eddir, province de Taroudant",
+        "en": "Douar Tissi Ouattar, Eddir, Taroudant province"
+      },
+      "did": [],
+      "by": {
+        "ar": "",
+        "fr": "",
+        "en": ""
+      },
+      "needs": {
+        "ar": "",
+        "fr": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "caravane-4",
+      "status": "done",
+      "chapter": "montagne",
+      "place": "eddir",
+      "image": "/assets/img/terrain/porter2.jpg",
+      "icon": "moon",
+      "imageCaption": {
+        "ar": "شحن مؤونة إحدى القوافل",
+        "fr": "Le chargement d'une caravane",
+        "en": "Loading a caravan"
+      },
+      "title": {
+        "ar": "خمسة دواوير بجماعة الدير",
+        "fr": "Cinq douars d'Eddir",
+        "en": "Five villages of Eddir"
+      },
+      "text": {
+        "ar": "ثلاثة أيام من العمل، موزعة على عطلتَي نهاية أسبوع.",
+        "fr": "Trois journées en deux week-ends.",
+        "en": "Three days over two weekends."
+      },
+      "when": {
+        "ar": "29 و30 يناير، 5 فبراير 2022",
+        "fr": "29 et 30 janvier, 5 février 2022",
+        "en": "29 and 30 January, 5 February 2022"
+      },
+      "where": {
+        "ar": "دواوير إكيس أوفلا وإكيس أزدار وتيزونيت أبوكاد وأدردور وتاوريرت أخنشي، جماعة الدير",
+        "fr": "Douars Iguis Oufla, Iguis Azdar, Tizounit Abougad, Adrdour et Taourirt Akhnchi, commune d'Eddir",
+        "en": "Iguis Oufla, Iguis Azdar, Tizounit Abougad, Adrdour and Taourirt Akhnchi villages, Eddir"
+      },
+      "did": [
+        {
+          "ar": "قافلة طبية",
+          "fr": "Caravane médicale",
+          "en": "Medical caravan"
+        },
+        {
+          "ar": "ترميم المدرسة",
+          "fr": "Rénovation de l'école",
+          "en": "School renovation"
+        },
+        {
+          "ar": "ملابس وأحذية وأغطية وقفف",
+          "fr": "Vêtements, chaussures, couvertures et paniers",
+          "en": "Clothes, shoes, blankets and baskets"
+        },
+        {
+          "ar": "تنشيط وهدايا للأطفال",
+          "fr": "Animation et cadeaux pour les enfants",
+          "en": "Activities and gifts for the children"
+        }
+      ],
+      "by": {
+        "ar": "",
+        "fr": "",
+        "en": ""
+      },
+      "needs": {
+        "ar": "",
+        "fr": "",
+        "en": ""
+      },
+      "featured": false
+    },
+    {
+      "id": "seisme-2023",
+      "status": "done",
+      "image": "/assets/img/terrain/seisme-ruelle.jpg",
+      "title": {
+        "ar": "في الثامن زُلزل الجبل، وفي الحادي عشر كنا في الطريق",
+        "fr": "Le 8, la montagne tremble. Le 11, nous sommes en route.",
+        "en": "On the 8th the mountain shook. On the 11th we were on the road."
+      },
+      "text": {
+        "ar": "شتنبر 2023، زلزال الحوز. بعد ثلاثة أيام كان متطوعونا في المستودع يفرزون ويحمّلون، ثم على طريق تيزي نتاست. خمسة عشر يوماً في الميدان خلال ستة أسابيع.\n\nوحيث توقفت الشاحنات، أكملت البغال الطريق.",
+        "fr": "Septembre 2023, séisme d'Al Haouz. Trois jours après, nos bénévoles sont au dépôt, puis sur la route de Tizi N'Test : quinze journées de terrain en six semaines.\n\nQuand les camions ne passent plus, les mulets prennent le relais.",
+        "en": "September 2023, Al Haouz earthquake. Three days later our volunteers are at the depot, then on the road to Tizi N'Test: fifteen days in the field over six weeks.\n\nWhen trucks can go no further, mules take over."
+      },
+      "needs": {
+        "ar": "",
+        "fr": "",
+        "en": ""
+      },
+      "icon": "table",
+      "chapter": "haouz",
+      "place": "tizi-ntest",
+      "featured": false,
+      "image2": "/assets/img/terrain/seisme.jpg",
+      "image2Caption": {
+        "ar": "حيث تقف الشاحنات تكمل البغال الطريق",
+        "fr": "Les mulets prennent le relais des camions",
+        "en": "Mules take over from the trucks"
+      },
+      "imageCaption": {
+        "ar": "شتنبر 2023: المتطوعون في دوار ضربه الزلزال",
+        "fr": "Septembre 2023 : les bénévoles dans un douar touché par le séisme",
+        "en": "September 2023: volunteers in a village hit by the earthquake"
+      },
+      "when": {
+        "ar": "من 11 شتنبر إلى 21 أكتوبر 2023",
+        "fr": "11 septembre au 21 octobre 2023",
+        "en": "11 September to 21 October 2023"
+      },
+      "where": {
+        "ar": "طريق تيزي نتاست، الأطلس الكبير",
+        "fr": "Route de Tizi N'Test, Haut Atlas",
+        "en": "Tizi N'Test road, High Atlas"
+      },
+      "did": [
+        {
+          "ar": "الجمع والفرز في المستودع",
+          "fr": "Collecte et tri au dépôt",
+          "en": "Collection and sorting at the depot"
+        },
+        {
+          "ar": "قوافل بالشاحنات وسيارات الدفع الرباعي",
+          "fr": "Convois par camion et véhicule tout-terrain",
+          "en": "Convoys by truck and four-wheel drive"
+        },
+        {
+          "ar": "آخر المسافة مشياً على الأقدام وعلى ظهور البغال",
+          "fr": "Derniers kilomètres à pied et à dos de mulet",
+          "en": "Last kilometres on foot and by mule"
+        }
+      ],
+      "by": {
+        "ar": "",
+        "fr": "",
+        "en": ""
+      }
     },
     {
       "id": "ramadan-1448",
-      "status": "upcoming",
-      "image": "",
-      "title": {
-        "ar": "البرنامج الاجتماعي لرمضان 1448",
-        "fr": "Programme social Ramadan 1448",
-        "en": "Ramadan 1448 social programme"
-      },
-      "text": {
-        "ar": "نحضّر قفف رمضان وإفطار الأيتام لرمضان 1448 (بداية 2027). التبرعات العينية والمالية مرحب بها منذ الآن.",
-        "fr": "Nous préparons les paniers et le ftour des orphelins du Ramadan 1448 (début 2027). Les dons en nature et en argent sont les bienvenus dès maintenant.",
-        "en": "We are preparing the food baskets and the orphans' iftar for Ramadan 1448 (early 2027). In-kind and financial donations are welcome now."
-      },
-      "needs": {
-        "ar": "مواد غذائية أساسية، متطوعون للتوزيع، شركاء للإفطار",
-        "fr": "Denrées de base, bénévoles pour la distribution, partenaires pour le ftour",
-        "en": "Staple food, volunteers for distribution, partners for the iftar"
-      },
-      "icon": "moon"
-    },
-    {
-      "id": "entrepots",
       "status": "current",
+      "kind": "next",
+      "chapter": "aujourdhui",
+      "place": "oulad-dahou",
       "image": "",
+      "icon": "box",
       "title": {
-        "ar": "تنظيم المخازن",
-        "fr": "Organisation des entrepôts",
-        "en": "Organising the warehouses"
+        "ar": "رمضان 1448: ألف أسرة على أربع مراحل",
+        "fr": "Ramadan 1448 : 1 000 familles, quatre étapes",
+        "en": "Ramadan 1448: 1,000 families in four stages"
       },
       "text": {
-        "ar": "جرد وتتبع المخزون لمعرفة ما هو متوفر وما ينقص في كل لحظة، وتوجيه التبرعات حسب الحاجة.",
-        "fr": "Inventaire et suivi du stock pour savoir à tout moment ce qui est disponible et ce qui manque, et orienter les dons selon les besoins.",
-        "en": "Inventory and stock tracking so we always know what is available and what is missing, and can direct donations where they are needed."
+        "ar": "مشروعنا الحالي، وبابه مفتوح للجمعيات والمؤسسات والمقاولات.",
+        "fr": "Le projet en cours, ouvert aux associations, aux fondations et aux entreprises.",
+        "en": "The current project, open to associations, foundations and companies."
+      },
+      "when": {
+        "ar": "فبراير 2027",
+        "fr": "Février 2027",
+        "en": "February 2027"
+      },
+      "where": {
+        "ar": "أولاد دحو وأكادير",
+        "fr": "Oulad Dahou et Agadir",
+        "en": "Oulad Dahou and Agadir"
+      },
+      "did": [],
+      "by": {
+        "ar": "",
+        "fr": "",
+        "en": ""
       },
       "needs": {
         "ar": "",
         "fr": "",
         "en": ""
-      },
-      "icon": "box"
-    },
-    {
-      "id": "iguiliz",
-      "status": "done",
-      "image": "/assets/img/ig/projection-ecran.jpg",
-      "title": {
-        "ar": "عرض «إگيليز، الطريق إلى مراكش»",
-        "fr": "Projection « Iguiliz, la route de Marrakech »",
-        "en": "Screening of \"Iguiliz, the road to Marrakech\""
-      },
-      "text": {
-        "ar": "عرض الفيلم الوثائقي «إگيليز، الطريق إلى مراكش» يوم السبت 24 أكتوبر 2026 بسينما الصحراء بأكادير، بتعاون مع جمعية الجوار.",
-        "fr": "Projection du documentaire « Iguiliz, la route de Marrakech » le samedi 24 octobre 2026 au Cinéma Sahara d'Agadir, en collaboration avec l'Association Al Jiwar.",
-        "en": "Screening of the documentary \"Iguiliz, the road to Marrakech\" on Saturday 24 October 2026 at Cinéma Sahara in Agadir, in collaboration with Al Jiwar Association."
-      },
-      "needs": {
-        "ar": "",
-        "fr": "",
-        "en": ""
-      },
-      "icon": "book"
+      }
     }
   ],
   "partners": {
     "intro": {
-      "ar": "شركاؤنا يجعلون عملنا ممكنًا: مؤسسات، تجار الحي، ومحسنون.",
-      "fr": "Nos partenaires rendent notre action possible : entreprises, commerçants du quartier et donateurs.",
-      "en": "Our partners make our work possible: companies, local shops and donors."
+      "ar": "جمعيات ومؤسسات ومقاولات ومنظمات، من المغرب وخارجه: نبني معكم عملاً مشتركاً، تؤطره اتفاقية شراكة ويُختم بتقرير.",
+      "fr": "Associations, fondations, entreprises et organisations, du Maroc et de l'étranger : nous montons une action avec vous, encadrée par une convention et suivie d'un rapport.",
+      "en": "Associations, foundations, companies and organisations, from Morocco and abroad: we build an action with you, framed by an agreement and followed by a report."
     },
     "list": [],
     "become": {
-      "ar": "تريدون دعم برامجنا؟ يمكن أن تكون الشراكة بتبرع عيني أو مالي، أو برعاية إفطار الأيتام، أو بتوفير فضاء أو نقل.",
-      "fr": "Vous souhaitez soutenir nos programmes ? Un partenariat peut prendre la forme d'un don en nature ou en argent, du parrainage du ftour des orphelins, ou d'un prêt de local ou de transport.",
-      "en": "Want to support our programmes? A partnership can be an in-kind or financial donation, sponsoring the orphans' iftar, or lending space or transport."
+      "ar": "الشراكة عندنا أربع خطوات: مكالمة من عشرين دقيقة نتعارف فيها؛ مشروع مكتوب يحدد المكان والفئة المستفيدة والميزانية والتواريخ؛ اتفاقية يوقعها الرئيس بعد رأي المكتب؛ ثم التنفيذ، وبعده تقرير مرفق بالفواتير والصور.",
+      "fr": "Une collaboration se passe en quatre temps : un échange de vingt minutes ; un projet écrit (lieu, public, budget, calendrier) ; une convention signée par le président après avis du bureau ; l'action, puis le rapport, avec les factures et des photos.",
+      "en": "A collaboration takes four steps: a twenty-minute conversation; a written project (place, people, budget, timeline); an agreement signed by the president after the board's opinion; the action, then the report, with invoices and photos."
     }
   },
   "donate": {
     "intro": {
-      "ar": "كل تبرع، مهما كان صغيرًا، يصل إلى أسرة من الحي. يمكنكم التبرع بتحويل بنكي أو بتبرع عيني في مخزن الجمعية.",
-      "fr": "Chaque don, même petit, arrive à une famille du quartier. Vous pouvez donner par virement bancaire ou en nature, à déposer à l'entrepôt de l'association.",
-      "en": "Every donation, however small, reaches a family in the neighbourhood. You can give by bank transfer or in kind, dropped off at the association's warehouse."
+      "ar": "ما يصلنا من طلبات يفوق طاقتنا. لديكم الإمكانيات والخبرة، ولدينا معرفة الميدان وسواعد المتطوعين وثقة الأسر. وهذه ثلاث طرق لنشتغل معاً.",
+      "fr": "Les demandes dépassent nos moyens. Vous avez des ressources ou un savoir-faire ; nous avons le terrain, les équipes et la confiance des familles. Trois façons de collaborer.",
+      "en": "Requests exceed our means. You have resources or know-how; we have the field presence, the teams and the trust of families. Three ways to collaborate."
     },
     "bankName": "",
     "holder": "",
     "rib": "",
     "swift": "",
     "inKind": {
-      "ar": "مواد غذائية (دقيق، زيت، سكر، شاي، قطاني)، ملابس في حالة جيدة، أدوات مدرسية، أغطية. راسلونا على واتساب لتحديد موعد التسليم.",
-      "fr": "Denrées (farine, huile, sucre, thé, légumineuses), vêtements en bon état, fournitures scolaires, couvertures. Écrivez-nous sur WhatsApp pour convenir du dépôt.",
-      "en": "Food (flour, oil, sugar, tea, pulses), clothes in good condition, school supplies, blankets. Message us on WhatsApp to arrange drop-off."
+      "ar": "قافلة، توزيع، يوم صحي: نُعِدّه معكم وننفذه معكم.",
+      "fr": "Une caravane, une distribution, une journée de santé : nous la préparons et la menons avec vous.",
+      "en": "A caravan, a distribution, a health day: we prepare it and run it with you."
     },
     "volunteer": {
-      "ar": "تريدون منح بعض وقتكم؟ نحتاج متطوعين للفرز والتوزيع والتنظيم، خاصة في رمضان.",
-      "fr": "Vous voulez donner un peu de votre temps ? Nous cherchons des bénévoles pour le tri, la distribution et l'organisation, surtout pendant Ramadan.",
-      "en": "Want to give some of your time? We need volunteers for sorting, distribution and organisation, especially during Ramadan."
+      "ar": "في الصحة أو التربية أو التكوين: فريقكم وفريقنا جنباً إلى جنب في الميدان.",
+      "fr": "Santé, éducation, formation : vos équipes et les nôtres, sur le terrain.",
+      "en": "Health, education, training: your teams and ours, in the field."
     }
   },
   "contact": {
     "intro": {
-      "ar": "سؤال، تبرع، شراكة أو رغبة في التطوع؟ راسلونا، يسعدنا الرد عليكم.",
-      "fr": "Une question, un don, un partenariat ou l'envie de devenir bénévole ? Écrivez-nous, nous vous répondrons avec plaisir.",
-      "en": "A question, a donation, a partnership or want to volunteer? Write to us, we will be happy to reply."
+      "ar": "عندكم فكرة عمل مشترك؟ اكتبوا لنا. نجيب كل هيئة تراسلنا، ونقترح مكالمة من عشرين دقيقة.",
+      "fr": "Une idée de collaboration ? Écrivez-nous : nous répondons à chaque organisation et proposons un échange de vingt minutes.",
+      "en": "An idea for a collaboration? Write to us: we answer every organisation and offer a twenty-minute conversation."
     },
     "hours": {
       "ar": "",
@@ -403,75 +1154,83 @@
   },
   "gallery": [
     {
-      "image": "/assets/img/ig/studio.jpg",
+      "image": "/assets/img/terrain/montagne.jpg",
       "caption": {
-        "ar": "هوية الجوار",
-        "fr": "L'identité Al Jiwar",
-        "en": "The Al Jiwar identity"
+        "ar": "من إحدى قوافل الشتاء",
+        "fr": "Pendant une caravane d'hiver",
+        "en": "During a winter caravan"
       }
     },
     {
-      "image": "/assets/img/ig/iguiliz-affiche.jpg",
+      "image": "/assets/img/terrain/oranges-haut.jpg",
       "caption": {
-        "ar": "عرض «إگيليز، الطريق إلى مراكش»",
-        "fr": "Projection « Iguiliz, la route de Marrakech »",
-        "en": "\"Iguiliz, the road to Marrakech\" screening"
+        "ar": "برتقال في طريقه إلى أحد الدواوير",
+        "fr": "Des oranges pour un douar",
+        "en": "Oranges on the way to a village"
       }
     },
     {
-      "image": "/assets/img/ig/logo-3d.jpg",
+      "image": "/assets/img/terrain/panier-remis.jpg",
       "caption": {
-        "ar": "أنا الجوار",
-        "fr": "Je suis Al Jiwar",
-        "en": "I am Al Jiwar"
+        "ar": "فبراير 2021: قفة إحدى الأسر",
+        "fr": "Février 2021 : le panier d'une famille",
+        "en": "February 2021: one family's basket"
       }
     },
     {
-      "image": "/assets/img/ig/decennie.jpg",
+      "image": "/assets/img/terrain/seisme-ruelle.jpg",
       "caption": {
-        "ar": "عقد من الزمان",
-        "fr": "Une décennie",
-        "en": "A decade"
+        "ar": "شتنبر 2023، بعد الزلزال",
+        "fr": "Septembre 2023, après le séisme",
+        "en": "September 2023, after the earthquake"
       }
     },
     {
-      "image": "/assets/img/ig/identite.jpg",
+      "image": "/assets/img/terrain/caravane.jpg",
       "caption": {
-        "ar": "وهذا شعاري",
-        "fr": "Notre logo",
-        "en": "Our logo"
+        "ar": "فبراير 2021: القافلة وسط الثلج",
+        "fr": "Février 2021, la caravane dans la neige",
+        "en": "February 2021, the caravan in the snow"
       }
     },
     {
-      "image": "/assets/img/ig/projection-salle.jpg",
+      "image": "/assets/img/terrain/carton.jpg",
       "caption": {
-        "ar": "سينما الصحراء، أكادير",
-        "fr": "Cinéma Sahara, Agadir",
-        "en": "Cinéma Sahara, Agadir"
+        "ar": "علبة من قافلة 2021",
+        "fr": "Le carton d'une caravane, 2021",
+        "en": "A box from the 2021 caravan"
       }
     },
     {
-      "image": "/assets/img/ig/atlas-desert.jpg",
+      "image": "/assets/img/terrain/equipe.jpg",
       "caption": {
-        "ar": "جبال الأطلس",
-        "fr": "Les montagnes de l'Atlas",
-        "en": "The Atlas mountains"
+        "ar": "رمضان 2019: الفريق والقفف جاهزة للتوزيع",
+        "fr": "Ramadan 2019 : l'équipe et les paniers prêts à partir",
+        "en": "Ramadan 2019: the team and the baskets, ready to go"
       }
     },
     {
-      "image": "/assets/img/ig/iguiliz.jpg",
+      "image": "/assets/img/terrain/seisme.jpg",
       "caption": {
-        "ar": "إگيليز",
-        "fr": "Iguiliz",
-        "en": "Iguiliz"
+        "ar": "حيث تقف الشاحنات تكمل البغال الطريق",
+        "fr": "Les mulets prennent le relais des camions",
+        "en": "Mules take over from the trucks"
+      }
+    },
+    {
+      "image": "/assets/img/terrain/panier.jpg",
+      "caption": {
+        "ar": "قفف رمضان",
+        "fr": "Les paniers de Ramadan",
+        "en": "Ramadan baskets"
       }
     }
   ],
   "legal": {
     "intro": {
-      "ar": "نؤمن بأن الثقة تُبنى بالوضوح: من نحن، كيف نشتغل، وكيف نحمي معطيات الأسر التي نساندها.",
-      "fr": "La confiance se construit avec de la clarté : qui nous sommes, comment nous fonctionnons et comment nous protégeons les familles que nous aidons.",
-      "en": "Trust is built on clarity: who we are, how we work and how we protect the families we help."
+      "ar": "من نحن، وكيف نقرر كل نشاط، وما نضعه بين يدي الشريك الذي يريد أن يتثبّت.",
+      "fr": "Qui nous sommes, comment une action est décidée, ce que nous envoyons à un partenaire qui veut vérifier.",
+      "en": "Who we are, how an action is decided, and what we send to a partner who wants to check."
     },
     "status": {
       "ar": "جمعية غير ربحية",
@@ -479,7 +1238,7 @@
       "en": "Non-profit association"
     },
     "registration": "",
-    "founded": "",
+    "founded": "2016",
     "office": {
       "ar": "",
       "fr": "",
@@ -490,6 +1249,257 @@
       "ar": "لا يضع هذا الموقع أي ملفات تتبع (كوكيز) ولا يسجل أي معطيات شخصية عن الزوار. نموذج الاتصال يفتح تطبيق واتساب فقط، ولا تُحفظ رسالتكم على الموقع. الخطوط تُحمَّل من خدمة Google Fonts.\n\nلا ننشر أبدًا صورًا أو معلومات تسمح بالتعرف على الأسر والأطفال الذين نساندهم.",
       "fr": "Ce site ne dépose aucun cookie de suivi et n'enregistre aucune donnée personnelle des visiteurs. Le formulaire de contact ouvre simplement WhatsApp : votre message n'est pas conservé sur le site. Les polices de caractères sont chargées depuis Google Fonts.\n\nNous ne publions jamais de photos ni d'informations permettant d'identifier les familles et les enfants que nous aidons.",
       "en": "This site sets no tracking cookies and records no personal data about visitors. The contact form simply opens WhatsApp: your message is not stored on the site. Fonts are loaded from Google Fonts.\n\nWe never publish photos or details that could identify the families and children we help."
+    },
+    "idTitle": {
+      "ar": "بطاقة تعريف الجمعية",
+      "fr": "Fiche d'identité",
+      "en": "Identity"
+    },
+    "rows": [
+      {
+        "k": {
+          "ar": "الاسم",
+          "fr": "Nom",
+          "en": "Name"
+        },
+        "v": {
+          "ar": "جمعية الجوار للأعمال الاجتماعية والثقافة والتنمية",
+          "fr": "Association Al Jiwar pour les œuvres sociales, la culture et le développement",
+          "en": "Al Jiwar Association for social work, culture and development"
+        }
+      },
+      {
+        "k": {
+          "ar": "الصفة القانونية",
+          "fr": "Statut",
+          "en": "Legal status"
+        },
+        "v": {
+          "ar": "جمعية لا تهدف إلى الربح، مستقلة عن كل حزب ونقابة",
+          "fr": "Association à but non lucratif, indépendante de tout parti et de tout syndicat",
+          "en": "Non-profit association, independent of any party or union"
+        }
+      },
+      {
+        "k": {
+          "ar": "التأسيس",
+          "fr": "Création",
+          "en": "Founded"
+        },
+        "v": {
+          "ar": "28 مارس 2016",
+          "fr": "28 mars 2016",
+          "en": "28 March 2016"
+        }
+      },
+      {
+        "k": {
+          "ar": "المقر",
+          "fr": "Siège",
+          "en": "Seat"
+        },
+        "v": {
+          "ar": "دوار البيض، جماعة أولاد دحو، عمالة إنزكان آيت ملول",
+          "fr": "Douar El Bid, commune d'Oulad Dahou, préfecture d'Inezgane-Aït Melloul",
+          "en": "Douar El Bid, Oulad Dahou, Inezgane-Aït Melloul prefecture"
+        }
+      },
+      {
+        "k": {
+          "ar": "الفرع",
+          "fr": "Branche",
+          "en": "Branch"
+        },
+        "v": {
+          "ar": "أكادير، منذ 14 يوليوز 2018",
+          "fr": "Agadir, depuis le 14 juillet 2018",
+          "en": "Agadir, since 14 July 2018"
+        }
+      },
+      {
+        "k": {
+          "ar": "وصل الإيداع",
+          "fr": "Récépissé de déclaration",
+          "en": "Registration receipt"
+        },
+        "reg": true,
+        "v": {
+          "ar": "",
+          "fr": "",
+          "en": ""
+        }
+      },
+      {
+        "k": {
+          "ar": "الفريق",
+          "fr": "Équipe",
+          "en": "Team"
+        },
+        "v": {
+          "ar": "متطوعون: لا أحد يتقاضى أجراً",
+          "fr": "Bénévole : personne n'est rémunéré",
+          "en": "Volunteers: nobody is paid"
+        }
+      }
+    ],
+    "docsTitle": {
+      "ar": "الوثائق",
+      "fr": "Documents",
+      "en": "Documents"
+    },
+    "docsText": {
+      "ar": "نرسلها بالبريد الإلكتروني إلى كل هيئة تطلبها.",
+      "fr": "Nous les envoyons par e-mail à l'organisation qui les demande.",
+      "en": "We send them by email to any organisation that asks."
+    },
+    "onRequest": {
+      "ar": "عند الطلب",
+      "fr": "Sur demande",
+      "en": "On request"
+    },
+    "askDoc": {
+      "ar": "اطلبوا الوثائق",
+      "fr": "Demander les documents",
+      "en": "Ask for the documents"
+    },
+    "askSubject": {
+      "ar": "طلب وثائق",
+      "fr": "Demande de documents",
+      "en": "Request for documents"
+    },
+    "download": {
+      "ar": "تحميل",
+      "fr": "Télécharger",
+      "en": "Download"
+    },
+    "docs": [
+      {
+        "title": {
+          "ar": "القانون الأساسي",
+          "fr": "Statuts",
+          "en": "Statutes"
+        },
+        "url": "",
+        "show": true
+      },
+      {
+        "title": {
+          "ar": "وصل الإيداع",
+          "fr": "Récépissé de déclaration",
+          "en": "Registration receipt"
+        },
+        "url": "",
+        "show": true
+      },
+      {
+        "title": {
+          "ar": "لائحة المكتب المسير",
+          "fr": "Liste du Bureau",
+          "en": "List of Board members"
+        },
+        "url": "",
+        "show": true
+      },
+      {
+        "title": {
+          "ar": "التقرير الأدبي",
+          "fr": "Rapport d'activité",
+          "en": "Activity report"
+        },
+        "url": "",
+        "show": false
+      },
+      {
+        "title": {
+          "ar": "التقرير المالي",
+          "fr": "Comptes annuels",
+          "en": "Annual accounts"
+        },
+        "url": "",
+        "show": false
+      },
+      {
+        "title": {
+          "ar": "شهادة التعريف البنكي",
+          "fr": "Attestation de compte bancaire",
+          "en": "Bank account certificate"
+        },
+        "url": "",
+        "show": false
+      }
+    ],
+    "pathText": {
+      "ar": "لا يبدأ أي نشاط قبل مصادقة المكتب والتصريح لدى السلطة المحلية.",
+      "fr": "Aucune action ne commence sans la validation du Bureau ni la déclaration à l'autorité locale.",
+      "en": "No action starts without the Board's approval and the declaration to the local authority."
+    },
+    "moneyTitle": {
+      "ar": "أين تُصرف مساهمة الشريك",
+      "fr": "Où va l'argent d'un partenaire",
+      "en": "Where a partner's money goes"
+    },
+    "contactTitle": {
+      "ar": "للتواصل بشأن الشراكة",
+      "fr": "Votre contact pour un partenariat",
+      "en": "Your contact for a partnership"
+    },
+    "contactName": "",
+    "contactRole": {
+      "ar": "",
+      "fr": "",
+      "en": ""
+    },
+    "contactText": {
+      "ar": "راسلونا، وسيجيبكم أحد أعضاء المكتب.",
+      "fr": "Écrivez-nous : une personne du Bureau vous répond.",
+      "en": "Write to us: a Board member will answer."
+    },
+    "moneyHead": {
+      "ar": "في المشروع الذي اخترتموه.",
+      "fr": "Vers le projet que vous avez choisi.",
+      "en": "To the project you chose."
+    },
+    "moneyText": {
+      "ar": "تُصرف مساهمتكم في المشروع المتفق عليه معكم دون سواه، ويمكنكم تتبعها من يوم التحويل إلى يوم التسليم.",
+      "fr": "Votre contribution finance le projet convenu avec vous, et lui seul. Elle se suit du versement jusqu'à la remise.",
+      "en": "Your contribution funds the project agreed with you, and nothing else. It can be followed from the transfer to the handover."
+    },
+    "traceTitle": {
+      "ar": "ضمانات التتبع",
+      "fr": "Ce qui assure la traçabilité",
+      "en": "What ensures traceability"
+    },
+    "trace": [
+      {
+        "ar": "اتفاقية موقعة قبل أي تحويل.",
+        "fr": "Une convention signée avant tout versement.",
+        "en": "A signed agreement before any transfer."
+      },
+      {
+        "ar": "فواتير المشتريات.",
+        "fr": "Les factures des achats.",
+        "en": "The purchase invoices."
+      },
+      {
+        "ar": "تقرير مصوَّر بعد النشاط.",
+        "fr": "Un rapport après l'action, avec des photos.",
+        "en": "A report after the action, with photos."
+      }
+    ],
+    "oursTitle": {
+      "ar": "ما نتحمله نحن",
+      "fr": "Ce qui reste à notre charge",
+      "en": "What stays with us"
+    },
+    "oursText": {
+      "ar": "تسيير الجمعية يقوم على متطوعيها وعلى واجبات انخراط أعضائها.",
+      "fr": "Le fonctionnement de l'association repose sur ses bénévoles et sur les cotisations de ses membres.",
+      "en": "The association runs on its volunteers and on its members' dues."
+    },
+    "moneyLink": {
+      "ar": "اطّلعوا على المشروع الحالي",
+      "fr": "Voir le projet en cours",
+      "en": "See the current project"
     }
   },
   "news": [
@@ -525,7 +1535,7 @@
     }
   ],
   "campaign": {
-    "active": "yes",
+    "active": "no",
     "goal": "",
     "current": "0",
     "tag": {
@@ -557,87 +1567,1256 @@
   "faq": [
     {
       "q": {
-        "ar": "كيف يمكنني التبرع؟",
-        "fr": "Comment faire un don ?",
-        "en": "How can I donate?"
+        "ar": "هل تقبلون دعماً من خارج المغرب؟",
+        "fr": "Pouvez-vous recevoir un soutien venu de l'étranger ?",
+        "en": "Can you receive support from abroad?"
       },
       "a": {
-        "ar": "بتحويل بنكي (المعلومات في صفحة «تبرّع» أو عند الطلب)، أو بتبرع عيني يُسلَّم في مخزن الجمعية. راسلونا لتحديد الطريقة الأنسب لكم.",
-        "fr": "Par virement bancaire (coordonnées sur la page « Faire un don » ou sur demande), ou en nature, à déposer à l'entrepôt de l'association. Écrivez-nous pour convenir de la solution la plus simple pour vous.",
-        "en": "By bank transfer (details on the Donate page or on request), or in kind, dropped off at the association's warehouse. Write to us to find the easiest way for you."
+        "ar": "نعم. كل دعم يأتي من الخارج نصرّح به لدى الأمانة العامة للحكومة داخل أجل ثلاثين يوماً، كما يوجب القانون المغربي.",
+        "fr": "Oui. Tout soutien venu de l'étranger est déclaré au Secrétariat général du gouvernement dans les trente jours, comme le prévoit la loi marocaine.",
+        "en": "Yes. Any support from abroad is declared to the General Secretariat of the Government within thirty days, as Moroccan law requires."
       }
     },
     {
       "q": {
-        "ar": "ماذا يمكنني أن أتبرع به عينيًا؟",
-        "fr": "Que puis-je donner en nature ?",
-        "en": "What can I give in kind?"
+        "ar": "ماذا يتسلم الشريك بعد نهاية العمل؟",
+        "fr": "Que reçoit un partenaire après une action commune ?",
+        "en": "What does a partner receive after a joint action?"
       },
       "a": {
-        "ar": "مواد غذائية أساسية (دقيق، زيت، سكر، شاي، قطاني)، ملابس في حالة جيدة، أدوات مدرسية وأغطية. راسلونا قبل التسليم.",
-        "fr": "Des denrées de base (farine, huile, sucre, thé, légumineuses), des vêtements en bon état, des fournitures scolaires et des couvertures. Prévenez-nous avant le dépôt.",
-        "en": "Staple food (flour, oil, sugar, tea, pulses), clothes in good condition, school supplies and blankets. Let us know before dropping off."
+        "ar": "تقريراً يبيّن ما اشتُري وما وُزِّع، مع الفواتير والصور. ونذكر اسم الشريك أو نكتمه، حسب رغبته.",
+        "fr": "Un rapport : ce qui a été acheté et remis, les factures, et des photos. Son nom est cité, ou gardé discret, selon son choix.",
+        "en": "A report: what was bought and handed out, the invoices, and photos. The partner is named or kept discreet, as it chooses."
       }
     },
     {
       "q": {
-        "ar": "كيف أصبح متطوعًا؟",
-        "fr": "Comment devenir bénévole ?",
-        "en": "How do I volunteer?"
+        "ar": "بأي لغة نتواصل معكم؟",
+        "fr": "Dans quelles langues travaillez-vous ?",
+        "en": "Which languages do you work in?"
       },
       "a": {
-        "ar": "راسلونا عبر صفحة «اتصل بنا». نحتاج متطوعين للفرز والتوزيع والتنظيم، خاصة في رمضان.",
-        "fr": "Écrivez-nous depuis la page Contact. Nous cherchons des bénévoles pour le tri, la distribution et l'organisation, surtout pendant Ramadan.",
-        "en": "Write to us from the Contact page. We need volunteers for sorting, distribution and organisation, especially during Ramadan."
+        "ar": "بالعربية أو الفرنسية أو الإنجليزية.",
+        "fr": "En arabe, en français et en anglais.",
+        "en": "Arabic, French and English."
       }
     },
     {
       "q": {
-        "ar": "فيمَ تُستعمل التبرعات؟",
-        "fr": "À quoi servent les dons ?",
-        "en": "What are donations used for?"
+        "ar": "هل للجمعية انتماء حزبي؟",
+        "fr": "L'association est-elle liée à un parti ?",
+        "en": "Is the association linked to a political party?"
       },
       "a": {
-        "ar": "قفف غذائية للأسر المحتاجة، البرنامج الاجتماعي طوال السنة، قفف رمضان وإفطار الأيتام. كل دخول وخروج من المخزن يُسجَّل.",
-        "fr": "Aux paniers alimentaires pour les familles dans le besoin, au programme social de l'année, aux paniers du Ramadan et au ftour des orphelins. Chaque entrée et sortie de stock est enregistrée.",
-        "en": "Food baskets for families in need, the year-round social programme, Ramadan baskets and the orphans' iftar. Every item in and out of stock is recorded."
+        "ar": "لا. قانونها الأساسي ينص على استقلالها عن الأحزاب السياسية والنقابات.",
+        "fr": "Non. Ses statuts posent son indépendance à l'égard des partis politiques et des syndicats.",
+        "en": "No. Its statutes establish its independence from political parties and unions."
       }
     },
     {
       "q": {
-        "ar": "كيف تحمون المستفيدين؟",
-        "fr": "Comment protégez-vous les bénéficiaires ?",
-        "en": "How do you protect the people you help?"
+        "ar": "من أين تمويل الجمعية؟",
+        "fr": "Qui finance l'association ?",
+        "en": "Who funds the association?"
       },
       "a": {
-        "ar": "لا ننشر أبدًا صورًا أو معلومات تسمح بالتعرف على الأسر والأطفال الذين نساندهم. المساعدة تُقدَّم باحترام وسرية.",
-        "fr": "Nous ne publions jamais de photos ni d'informations permettant d'identifier les familles et les enfants aidés. L'aide est donnée avec respect et discrétion.",
-        "en": "We never publish photos or details that could identify the families and children we help. Help is given with respect and discretion."
+        "ar": "من واجبات انخراط أعضائها ومن مساهمات شركائها. وكل العاملين فيها متطوعون.",
+        "fr": "Les cotisations de ses adhérents et les contributions de ses partenaires. Tout le travail est bénévole.",
+        "en": "Its members' dues and its partners' contributions. All the work is done by volunteers."
       }
     },
     {
       "q": {
-        "ar": "هل يمكن لمؤسستي أن تصبح شريكًا؟",
-        "fr": "Mon entreprise peut-elle devenir partenaire ?",
-        "en": "Can my company become a partner?"
+        "ar": "هل يمكن التبرع لقفة رمضان عبر الموقع؟",
+        "fr": "Peut-on donner en ligne pour les paniers de Ramadan ?",
+        "en": "Can I donate online for the Ramadan baskets?"
       },
       "a": {
-        "ar": "نعم: تبرع عيني أو مالي، رعاية إفطار الأيتام، أو توفير فضاء أو وسيلة نقل. راسلونا لنتحدث عن ذلك.",
-        "fr": "Oui : don en nature ou en argent, parrainage du ftour des orphelins, prêt de local ou de transport. Écrivez-nous pour en parler.",
-        "en": "Yes: in-kind or financial donation, sponsoring the orphans' iftar, or lending space or transport. Write to us to talk about it."
-      }
-    },
-    {
-      "q": {
-        "ar": "كيف أتواصل معكم؟",
-        "fr": "Comment vous contacter ?",
-        "en": "How can I contact you?"
-      },
-      "a": {
-        "ar": "كل وسائل التواصل موجودة في صفحة «اتصل بنا»، ويمكنكم أيضًا مراسلتنا على إنستغرام.",
-        "fr": "Tous nos moyens de contact sont sur la page Contact. Vous pouvez aussi nous écrire sur Instagram.",
-        "en": "All our contact details are on the Contact page. You can also message us on Instagram."
+        "ar": "ليس بعد. جمع التبرعات من العموم لا يبدأ إلا بعد الترخيص الذي ينص عليه القانون 18.18. المشروع اليوم موجّه إلى الجمعيات والمؤسسات والمقاولات، في إطار اتفاقية شراكة.",
+        "fr": "Pas encore. La collecte auprès du public ne commencera qu'avec l'autorisation prévue par la loi 18.18. Aujourd'hui, le projet s'adresse aux associations, aux fondations et aux entreprises, par convention.",
+        "en": "Not yet. Public fundraising will only start once the authorisation required by Moroccan law 18.18 is granted. For now the project is open to associations, foundations and companies, under a signed agreement."
       }
     }
-  ]
+  ],
+  "axes": [
+    {
+      "id": "solidarite",
+      "image": "/assets/img/terrain/panier-remis.jpg",
+      "title": {
+        "ar": "العمل الاجتماعي",
+        "fr": "Action sociale",
+        "en": "Social action"
+      },
+      "text": {
+        "ar": "من هنا بدأنا: أن نقف مع اليتيم والأرملة والأسرة المحتاجة، في الدوار وفي الجبل.",
+        "fr": "C'est par là que tout a commencé : être aux côtés de l'orphelin, de la veuve et de la famille dans le besoin, au douar comme en montagne.",
+        "en": "This is where it all began: standing with the orphan, the widow and the family in need, in the village and up in the mountains."
+      },
+      "caption": {
+        "ar": "قافلة فبراير 2021: قفة إحدى الأسر.",
+        "fr": "Caravane de février 2021 : le panier d'une famille.",
+        "en": "February 2021 caravan: one family's basket."
+      }
+    },
+    {
+      "id": "culture",
+      "image": "/assets/img/terrain/fresque.jpg",
+      "caption": {
+        "ar": "مدرسة دوار صبغها المتطوعون خلال إحدى القوافل.",
+        "fr": "Une école de douar repeinte par les bénévoles pendant une caravane.",
+        "en": "A village school repainted by volunteers during a caravan."
+      },
+      "title": {
+        "ar": "الثقافة والتكوين",
+        "fr": "Culture et formation",
+        "en": "Culture and training"
+      },
+      "text": {
+        "ar": "الجمعية مدرسة لأهلها قبل غيرهم. لقاءات وتكوينات وخرجات تجمع الأسر والشباب والأطفال.",
+        "fr": "Une association forme d'abord ceux qui la font vivre. Rencontres, formations et sorties réunissent les familles, les jeunes et les enfants.",
+        "en": "An association first trains the people who keep it going. Talks, training and outings bring families, young people and children together."
+      }
+    },
+    {
+      "id": "famille",
+      "image": "/assets/img/terrain/meres.jpg",
+      "caption": {
+        "ar": "قافلة 2020: متطوعة تنصت لأمهات الدوار.",
+        "fr": "Caravane de 2020 : une bénévole à l'écoute des mères du douar.",
+        "en": "2020 caravan: a volunteer listening to the mothers of the village."
+      },
+      "title": {
+        "ar": "المرأة والأسرة",
+        "fr": "Femme et famille",
+        "en": "Women and family"
+      },
+      "text": {
+        "ar": "للمرأة والطفل لجنة قائمة بذاتها في الجمعية: تكوينات تفتح باب الرزق، وحفل لتكريم النساء.",
+        "fr": "La femme et l'enfant ont leur propre commission dans l'association : des formations qui donnent un métier, et une fête qui met les femmes à l'honneur.",
+        "en": "Women and children have their own committee in the association: training that leads to an income, and a celebration in honour of women."
+      }
+    }
+  ],
+  "who": {
+    "title": {
+      "ar": "من أنتم؟",
+      "fr": "Vous êtes…",
+      "en": "You are…"
+    },
+    "text": {
+      "ar": "لكل شريك انتظاراته. اختاروا الصفة التي تمثلكم لتروا ما نقدمه لكم.",
+      "fr": "Chaque partenaire attend autre chose. Choisissez votre cas : voici ce que nous apportons.",
+      "en": "Every partner expects something different. Pick your case to see what we bring."
+    },
+    "wantLabel": {
+      "ar": "ما تبحثون عنه",
+      "fr": "Ce que vous cherchez",
+      "en": "What you are looking for"
+    },
+    "giveLabel": {
+      "ar": "ما نقدمه",
+      "fr": "Ce que nous apportons",
+      "en": "What we bring"
+    },
+    "cta": {
+      "ar": "راسلونا في الموضوع",
+      "fr": "Nous écrire à ce sujet",
+      "en": "Write to us about it"
+    },
+    "list": [
+      {
+        "id": "ong",
+        "label": {
+          "ar": "منظمة دولية",
+          "fr": "Une ONG internationale",
+          "en": "An international NGO"
+        },
+        "want": {
+          "ar": "أنتم مطالَبون أمام مجلس إدارتكم ببيان أين صُرف المال.",
+          "fr": "Vos administrateurs doivent pouvoir montrer où l'argent est arrivé.",
+          "en": "Your trustees must be able to show where the money ended up."
+        },
+        "give": [
+          {
+            "ar": "شريك محلي منفِّذ، يتكفل بالمساطر لدى السلطات المغربية.",
+            "fr": "Un partenaire d'exécution local, qui porte les démarches auprès des autorités marocaines.",
+            "en": "A local implementing partner that handles the procedures with the Moroccan authorities."
+          },
+          {
+            "ar": "مسار موثَّق من أوله إلى آخره: وصولات، وفواتير، وسندات دخول المخزن، ولوائح للأسر برموز تحفظ هويتها.",
+            "fr": "Une piste complète : reçus, factures, bons d'entrée au magasin, liste des familles par codes.",
+            "en": "A full audit trail: receipts, invoices, warehouse entry slips, and a coded list of families."
+          },
+          {
+            "ar": "تقرير مصوَّر بعد كل توزيع.",
+            "fr": "Un rapport après chaque distribution, avec des photos.",
+            "en": "A report after each distribution, with photos."
+          }
+        ],
+        "subject": {
+          "ar": "شراكة مع منظمة دولية",
+          "fr": "Partenariat ONG",
+          "en": "NGO partnership"
+        }
+      },
+      {
+        "id": "fondation",
+        "label": {
+          "ar": "مؤسسة أو جمعية لمغاربة العالم",
+          "fr": "Une fondation ou une association de la diaspora",
+          "en": "A foundation or a diaspora association"
+        },
+        "want": {
+          "ar": "المتبرعون عندكم يريدون أن يطمئنوا إلى أن القفة وصلت كاملة إلى أهلها.",
+          "fr": "Vos donateurs veulent voir leur colis arriver, sans frais en chemin.",
+          "en": "Your donors want to see their parcel arrive, with nothing lost on the way."
+        },
+        "give": [
+          {
+            "ar": "أنتم تجمعون، ونحن نشتري بالجملة ونُعِدّ ونوزع ونقدم الحساب.",
+            "fr": "Vous collectez ; nous achetons en gros, préparons, distribuons et rendons compte.",
+            "en": "You collect; we buy wholesale, pack, distribute and report."
+          },
+          {
+            "ar": "تبرعكم يُصرف كله في القفف، أما النقل والإعداد فعلينا.",
+            "fr": "Votre don ne paie que les paniers : transport et préparation sont à notre charge.",
+            "en": "Your gift pays for baskets only: transport and packing are on us."
+          },
+          {
+            "ar": "تعالوا أعدّوا ووزعوا معنا، في المقر أو في الجبل.",
+            "fr": "Venez préparer et distribuer avec nous, au siège ou en montagne.",
+            "en": "Come and pack and distribute with us, at headquarters or in the mountains."
+          }
+        ],
+        "subject": {
+          "ar": "شراكة مع مؤسسة أو جمعية",
+          "fr": "Partenariat fondation ou association",
+          "en": "Foundation or association partnership"
+        }
+      },
+      {
+        "id": "entreprise",
+        "label": {
+          "ar": "مقاولة",
+          "fr": "Une entreprise",
+          "en": "A company"
+        },
+        "want": {
+          "ar": "تريدون تبرعاً موثَّقاً، وعملاً ميدانياً يشارك فيه مستخدموكم.",
+          "fr": "Vous voulez un don documenté, et une action où vos salariés ont leur place.",
+          "en": "You want a documented gift, and an action your employees can take part in."
+        },
+        "give": [
+          {
+            "ar": "اتفاقية، وفواتير أصلية، وشهادة بالتبرع.",
+            "fr": "Une convention, des factures réelles et une attestation de don.",
+            "en": "An agreement, real invoices and a donation certificate."
+          },
+          {
+            "ar": "أيام لإعداد القفف مفتوحة لفرقكم.",
+            "fr": "Des journées de préparation ouvertes à vos équipes.",
+            "en": "Packing days open to your teams."
+          },
+          {
+            "ar": "تقرير يمكنكم إدراجه في حصيلة المسؤولية الاجتماعية لمقاولتكم.",
+            "fr": "Un rapport que vous pouvez reprendre dans votre bilan RSE.",
+            "en": "A report you can reuse in your CSR review."
+          }
+        ],
+        "subject": {
+          "ar": "شراكة مع مقاولة",
+          "fr": "Partenariat entreprise",
+          "en": "Company partnership"
+        }
+      },
+      {
+        "id": "bienfaisance",
+        "label": {
+          "ar": "مؤسسة خيرية",
+          "fr": "Une institution de bienfaisance",
+          "en": "A charitable institution"
+        },
+        "want": {
+          "ar": "لكم برامج رمضانية وتبحثون عن جهة موثوقة تنفذها في المغرب.",
+          "fr": "Vous menez des programmes de Ramadan et cherchez un relais sûr au Maroc.",
+          "en": "You run Ramadan programmes and need a reliable relay in Morocco."
+        },
+        "give": [
+          {
+            "ar": "ملف بالعربية، وتنسيق مع السلطة المحلية.",
+            "fr": "Un dossier en arabe et une coordination avec l'autorité locale.",
+            "en": "A file in Arabic and coordination with the local authority."
+          },
+          {
+            "ar": "أسر نعرفها ونتابعها منذ عشر سنوات، في سوس والأطلس الكبير.",
+            "fr": "Des familles que nous suivons depuis dix ans, dans le Souss et le Haut Atlas.",
+            "en": "Families we have followed for ten years, in the Souss and the High Atlas."
+          },
+          {
+            "ar": "تقرير بالعربية مرفق بالوثائق.",
+            "fr": "Un compte rendu en arabe, avec les pièces.",
+            "en": "A report in Arabic, with supporting documents."
+          }
+        ],
+        "subject": {
+          "ar": "شراكة مع مؤسسة خيرية",
+          "fr": "Partenariat institution de bienfaisance",
+          "en": "Charitable institution partnership"
+        }
+      }
+    ]
+  },
+  "ramadan": {
+    "nav": {
+      "ar": "رمضان 1448",
+      "fr": "Ramadan 1448",
+      "en": "Ramadan 1448"
+    },
+    "bar": {
+      "fr": "Ramadan 1448 : 1 000 familles, quatre étapes.",
+      "ar": "رمضان 1448: ألف أسرة على أربع مراحل.",
+      "en": "Ramadan 1448: 1,000 families in four stages."
+    },
+    "tag": {
+      "ar": "الآن",
+      "fr": "En ce moment",
+      "en": "Right now"
+    },
+    "title": {
+      "ar": "ألف أسرة قبل رمضان، على أربع مراحل",
+      "fr": "1 000 familles avant Ramadan, en quatre étapes",
+      "en": "1,000 families before Ramadan, in four stages"
+    },
+    "lead": {
+      "ar": "قفة تزن 40 كيلوغراماً تكفي الأسرة حاجتها من المواد الأساسية طيلة الشهر. نبدأ بمئتي أسرة نخدمها وما زالت تنتظر عوننا، وكلما اكتمل تمويل مرحلة فتحنا التي تليها.",
+      "fr": "Un panier de 40 kg apporte à une famille les produits de base du mois. Nous commençons par les 200 familles que nous servons déjà et qui attendent toujours notre aide. Chaque étape financée en ouvre une autre.",
+      "en": "A 40 kg basket brings a family the staples for the month. We start with the 200 families we already serve, who are still waiting for our help. Each funded stage opens the next."
+    },
+    "image": "/assets/img/terrain/ruelle.jpg",
+    "imageCaption": {
+      "ar": "متطوعان يحملان القفة إلى باب إحدى الأسر.",
+      "fr": "Deux bénévoles portent un panier jusqu'à la porte d'une famille.",
+      "en": "Two volunteers carry a basket to a family's door."
+    },
+    "see": {
+      "ar": "تفاصيل المشروع",
+      "fr": "Voir le projet",
+      "en": "See the project"
+    },
+    "notice": {
+      "ar": "هذه الصفحة موجهة إلى الجمعيات والمؤسسات والمقاولات. وليست دعوة عمومية إلى التبرع: جمع التبرعات من العموم لا يبدأ إلا بعد الترخيص الذي ينص عليه القانون 18.18.",
+      "fr": "Cette page s'adresse aux associations, aux fondations et aux entreprises. Ce n'est pas un appel public aux dons : la collecte auprès du public ne commencera qu'avec l'autorisation prévue par la loi 18.18.",
+      "en": "This page is for associations, foundations and companies. It is not a public appeal for donations: public fundraising will only start once the authorisation required by law 18.18 is granted."
+    },
+    "stepsTitle": {
+      "ar": "ألف أسرة، مرحلة بعد مرحلة",
+      "fr": "1 000 familles, une étape à la fois",
+      "en": "1,000 families, one stage at a time"
+    },
+    "stepWord": {
+      "ar": "المرحلة",
+      "fr": "Étape",
+      "en": "Stage"
+    },
+    "famWord": {
+      "ar": "أسرة",
+      "fr": "familles",
+      "en": "families"
+    },
+    "steps": [
+      {
+        "n": 200,
+        "add": 200,
+        "dh": "100 000",
+        "who": {
+          "ar": "الأسر التي نخدمها",
+          "fr": "Les familles que nous servons déjà",
+          "en": "Families we already serve"
+        }
+      },
+      {
+        "n": 400,
+        "add": 200,
+        "dh": "100 000",
+        "who": {
+          "ar": "دواوير سبق أن اشتغلنا فيها",
+          "fr": "Des douars où nous avons déjà travaillé",
+          "en": "Villages where we have already worked"
+        }
+      },
+      {
+        "n": 600,
+        "add": 200,
+        "dh": "100 000",
+        "who": {
+          "ar": "دواوير سبق أن اشتغلنا فيها",
+          "fr": "Des douars où nous avons déjà travaillé",
+          "en": "Villages where we have already worked"
+        }
+      },
+      {
+        "n": 1000,
+        "add": 400,
+        "dh": "200 000",
+        "who": {
+          "ar": "دواوير سبق أن اشتغلنا فيها",
+          "fr": "Des douars où nous avons déjà travaillé",
+          "en": "Villages where we have already worked"
+        }
+      }
+    ],
+    "stepsNote": {
+      "ar": "لا نشتري إلا بما توصلنا به فعلاً. والدواوير المعنية بالمراحل من 2 إلى 4 هي التي سبق أن حلّت بها قوافلنا، مثل دواوير جماعتَي الدير وأسكاون. المجموع: ألف أسرة، بمبلغ 500 000 درهم (حوالي 46 300 أورو).",
+      "fr": "Nous n'achetons qu'avec l'argent déjà reçu. Les douars des étapes 2 à 4 sont ceux où nos caravanes sont déjà passées, comme dans les communes d'Eddir et d'Askaouen. Au total : 1 000 familles, 500 000 DH (≈ 46 300 €).",
+      "en": "We only buy with money already received. The villages of stages 2 to 4 are those our caravans have already reached, as in Eddir and Askaouen communes. In total: 1,000 families, 500,000 MAD (≈ €46,300)."
+    },
+    "calcTitle": {
+      "ar": "مساهمتكم",
+      "fr": "Votre part",
+      "en": "Your share"
+    },
+    "calcText": {
+      "ar": "اختاروا عدد القفف التي تتكفلون بها. فكل قفة تكفي أسرة مؤونة الشهر.",
+      "fr": "Choisissez un nombre de paniers. Un panier, c'est une famille servie pour le mois.",
+      "en": "Choose a number of baskets. One basket is one family provided for the month."
+    },
+    "calcBaskets": {
+      "ar": "قفة",
+      "fr": "paniers",
+      "en": "baskets"
+    },
+    "calcFamilies": {
+      "ar": "أسرة مستفيدة",
+      "fr": "familles servies",
+      "en": "families served"
+    },
+    "calcShare": {
+      "ar": "من المرحلة الأولى",
+      "fr": "de l'étape 1",
+      "en": "of stage 1"
+    },
+    "calcCta": {
+      "ar": "تكفّلوا بهذه القفف عبر البريد",
+      "fr": "Réserver ces paniers par e-mail",
+      "en": "Reserve these baskets by email"
+    },
+    "calcSubject": {
+      "ar": "رمضان 1448: قفف",
+      "fr": "Ramadan 1448 : paniers",
+      "en": "Ramadan 1448: baskets"
+    },
+    "price": 500,
+    "rate": 10.8,
+    "priceNote": {
+      "ar": "ثمن تقريبي: 500 درهم للقفة، حوالي 46 أورو. يُحسم الثمن بعرض أثمان مكتوب قبل تقديم الطلبية. سعر الصرف التقريبي: 1 أورو ≈ 10,8 دراهم.",
+      "fr": "Prix indicatif : 500 DH le panier, environ 46 €. Il sera arrêté sur devis écrit, avant la commande. Taux indicatif : 1 € ≈ 10,8 DH.",
+      "en": "Indicative price: 500 MAD per basket, about €46. It will be set on a written quote, before the order. Indicative rate: €1 ≈ 10.8 MAD."
+    },
+    "basketTitle": {
+      "ar": "في القفة: 15 مادة، حوالي 40 كيلوغراماً",
+      "fr": "Dans le panier : 15 produits, environ 40 kg",
+      "en": "In the basket: 15 products, about 40 kg"
+    },
+    "basket": [
+      [
+        "10 kg",
+        {
+          "ar": "دقيق «فورص»",
+          "fr": "Farine « force »",
+          "en": "“Force” flour"
+        }
+      ],
+      [
+        "10 kg",
+        {
+          "ar": "دقيق «فينو»",
+          "fr": "Farine « fino »",
+          "en": "“Fino” flour"
+        }
+      ],
+      [
+        "3 kg",
+        {
+          "ar": "سكر",
+          "fr": "Sucre",
+          "en": "Sugar"
+        }
+      ],
+      [
+        "3 kg",
+        {
+          "ar": "بلبولة",
+          "fr": "Belboula (semoule d'orge)",
+          "en": "Belboula (barley semolina)"
+        }
+      ],
+      [
+        "2 kg",
+        {
+          "ar": "سميدة رقيقة",
+          "fr": "Semoule fine",
+          "en": "Fine semolina"
+        }
+      ],
+      [
+        "2 L",
+        {
+          "ar": "زيت الزيتون",
+          "fr": "Huile d'olive",
+          "en": "Olive oil"
+        }
+      ],
+      [
+        "2 L",
+        {
+          "ar": "زيت المائدة",
+          "fr": "Huile de table",
+          "en": "Cooking oil"
+        }
+      ],
+      [
+        "2 kg",
+        {
+          "ar": "عدس",
+          "fr": "Lentilles",
+          "en": "Lentils"
+        }
+      ],
+      [
+        "2 kg",
+        {
+          "ar": "تمر",
+          "fr": "Dattes",
+          "en": "Dates"
+        }
+      ],
+      [
+        "1 kg",
+        {
+          "ar": "حمص",
+          "fr": "Pois chiches",
+          "en": "Chickpeas"
+        }
+      ],
+      [
+        "1 kg",
+        {
+          "ar": "شعرية",
+          "fr": "Vermicelles",
+          "en": "Vermicelli"
+        }
+      ],
+      [
+        "1 kg",
+        {
+          "ar": "معجون الطماطم",
+          "fr": "Concentré de tomate",
+          "en": "Tomato paste"
+        }
+      ],
+      [
+        "750 g",
+        {
+          "ar": "عسل",
+          "fr": "Miel",
+          "en": "Honey"
+        }
+      ],
+      [
+        "500 g",
+        {
+          "ar": "شاي",
+          "fr": "Thé",
+          "en": "Tea"
+        }
+      ],
+      [
+        "200 g",
+        {
+          "ar": "قهوة",
+          "fr": "Café",
+          "en": "Coffee"
+        }
+      ]
+    ],
+    "basketNote": {
+      "ar": "نشتري بالجملة من تجار ومنتجين بالجهة، بعد عروض أثمان مكتوبة.",
+      "fr": "Nous achetons en gros, chez des grossistes et des producteurs de la région, sur devis écrit.",
+      "en": "We buy wholesale from the region's wholesalers and producers, on written quotes."
+    },
+    "askTitle": {
+      "ar": "ما نطلبه منكم",
+      "fr": "Ce que nous vous demandons",
+      "en": "What we ask of you"
+    },
+    "askHead": {
+      "ar": "ثمن القفف، لا أكثر.",
+      "fr": "Payer des paniers. Rien d'autre.",
+      "en": "Pay for baskets. Nothing else."
+    },
+    "askText": {
+      "ar": "مساهمتكم تُصرف كلها في المواد الغذائية.",
+      "fr": "Votre contribution devient entièrement de la nourriture.",
+      "en": "Your contribution becomes food, all of it."
+    },
+    "oursTitle": {
+      "ar": "ما نتكفل به نحن",
+      "fr": "Ce que nous prenons à notre charge",
+      "en": "What we take on ourselves"
+    },
+    "oursText": {
+      "ar": "النقل والتلفيف والإعداد والتوزيع. يقوم بها متطوعونا وتغطيها واجبات انخراط الأعضاء: لا أجور ولا كراء ولا مصاريف تسيير.",
+      "fr": "Le transport, l'emballage, la préparation et la distribution. Ce travail est fait par nos bénévoles et payé par les cotisations de nos membres : ni salaire, ni loyer, ni frais de gestion.",
+      "en": "Transport, packaging, packing and distribution. Our volunteers do the work and members' dues pay for it: no salaries, no rent, no management fees."
+    },
+    "whoTitle": {
+      "ar": "من يستفيد من القفة",
+      "fr": "Qui reçoit le panier",
+      "en": "Who receives the basket"
+    },
+    "whoText": {
+      "ar": "تُوجَّه المرحلة الأولى إلى مئتي أسرة مسجلة عندنا، حسب الأولوية: الأيتام، ثم الأرامل، ثم الأشخاص في وضعية إعاقة، ثم الأسر التي لا تصلها مساعدات أخرى. أما المراحل الموالية فتُوجَّه إلى الدواوير التي سبق أن اشتغلنا فيها، مثل دواوير جماعتَي الدير وأسكاون.",
+      "fr": "L'étape 1 va aux 200 familles déjà inscrites, par ordre de priorité : les orphelins, les veuves, les personnes en situation de handicap, puis les familles que les autres aides n'atteignent pas. Les étapes suivantes vont aux douars où nous avons déjà travaillé, comme ceux des communes d'Eddir et d'Askaouen.",
+      "en": "Stage 1 goes to the 200 families already registered, in order of priority: orphans, widows, people with disabilities, then families that other aid does not reach. The following stages go to the villages where we have already worked, such as those of Eddir and Askaouen communes."
+    },
+    "whoImage": "/assets/img/terrain/porter2.jpg",
+    "calTitle": {
+      "ar": "الجدولة الزمنية",
+      "fr": "Le calendrier",
+      "en": "The timeline"
+    },
+    "cal": [
+      [
+        {
+          "ar": "إلى غاية 10 يناير 2027",
+          "fr": "Jusqu'au 10 janvier 2027",
+          "en": "Until 10 January 2027"
+        },
+        {
+          "ar": "مرحلة البحث عن الشركاء: تختارون عدد القفف التي تتكفلون بها، ثم نوقع الاتفاقية، ثم تحوّلون مساهمتكم.",
+          "fr": "Nous réunissons les partenaires : vous choisissez le nombre de paniers que vous prenez, nous signons la convention, vous versez votre contribution.",
+          "en": "We bring partners together: you choose how many baskets you take, we sign the agreement, you transfer your contribution."
+        }
+      ],
+      [
+        {
+          "ar": "ابتداءً من 12 يناير",
+          "fr": "À partir du 12 janvier",
+          "en": "From 12 January"
+        },
+        {
+          "ar": "نقدّم الطلبيات، ونُشعر السلطات المحلية، ونحصر اللوائح النهائية للأسر.",
+          "fr": "Nous passons les commandes, nous informons les autorités locales et nous arrêtons les listes des familles.",
+          "en": "We place the orders, inform the local authorities and finalise the family lists."
+        }
+      ],
+      [
+        {
+          "ar": "6 و7 فبراير",
+          "fr": "6 et 7 février",
+          "en": "6 and 7 February"
+        },
+        {
+          "ar": "تُسلَّم القفف قبل فاتح رمضان، المرتقب يوم 8 فبراير.",
+          "fr": "Les paniers sont remis, avant le premier jour de Ramadan, attendu le 8 février.",
+          "en": "Baskets are handed over, before the first day of Ramadan, expected on 8 February."
+        }
+      ],
+      [
+        {
+          "ar": "قبل 22 فبراير",
+          "fr": "Avant le 22 février",
+          "en": "Before 22 February"
+        },
+        {
+          "ar": "تتوصلون بالتقرير.",
+          "fr": "Vous recevez le rapport.",
+          "en": "You receive the report."
+        }
+      ]
+    ],
+    "calNote": {
+      "ar": "المراحل من 2 إلى 4: نتوصل بالمساهمات قبل 25 يناير، والتوزيع يومي 13 و14 ثم 20 و21 فبراير.",
+      "fr": "Étapes 2 à 4 : contributions reçues avant le 25 janvier, distributions les 13 et 14, puis les 20 et 21 février.",
+      "en": "Stages 2 to 4: contributions received before 25 January, distributions on 13 and 14, then 20 and 21 February."
+    },
+    "getTitle": {
+      "ar": "ما تتوصلون به",
+      "fr": "Ce que vous recevez",
+      "en": "What you receive"
+    },
+    "get": [
+      {
+        "ar": "اتفاقية موقعة قبل أي تحويل.",
+        "fr": "Une convention signée avant tout versement.",
+        "en": "A signed agreement before any transfer."
+      },
+      {
+        "ar": "فواتير المشتريات.",
+        "fr": "Les factures des achats.",
+        "en": "The purchase invoices."
+      },
+      {
+        "ar": "تقرير مصوَّر عن التوزيع.",
+        "fr": "Un rapport de distribution, avec des photos.",
+        "en": "A distribution report, with photos."
+      },
+      {
+        "ar": "مكان لفرقكم في أيام إعداد القفف.",
+        "fr": "Une place pour vos équipes aux journées de préparation.",
+        "en": "A place for your teams on packing days."
+      }
+    ],
+    "endTitle": {
+      "ar": "كل قفة تكفي أسرة شهراً كاملاً.",
+      "fr": "Un panier, c'est une famille pour tout le mois.",
+      "en": "One basket is one family for the whole month."
+    },
+    "endCta": {
+      "ar": "راسلونا لتساهموا معنا",
+      "fr": "Écrire pour prendre une part",
+      "en": "Write to take a share"
+    },
+    "calcRange": {
+      "fr": "Nombre de paniers",
+      "ar": "عدد القفف",
+      "en": "Number of baskets"
+    },
+    "stepsText": {
+      "ar": "نتقدم مرحلة بعد مرحلة. فكل ما نجمعه يُوجَّه أولاً إلى المرحلة الأولى، أي إلى مئتي أسرة نخدمها. وحين يكتمل تمويلها نفتح المرحلة الموالية، لفائدة الدواوير التي سبق أن اشتغلنا فيها.",
+      "fr": "Nous avançons une étape à la fois. Tout ce que nous réunissons va d'abord à l'étape 1 : les 200 familles que nous servons déjà. Dès qu'elle est financée, nous ouvrons la suivante, pour les douars où nous avons déjà travaillé.",
+      "en": "We move one stage at a time. Everything we raise goes first to stage 1: the 200 families we already serve. Once it is funded, we open the next one, for the villages where we have already worked."
+    },
+    "famMore": {
+      "ar": "{n} أسرة أخرى",
+      "fr": "{n} familles de plus",
+      "en": "{n} more families"
+    }
+  },
+  "ui2": {
+    "axesTitle": {
+      "ar": "ثلاثة محاور وجوار واحد",
+      "fr": "Trois axes, un même voisinage",
+      "en": "Three areas, one neighbourhood"
+    },
+    "axesText": {
+      "ar": "ثلاثة محاور تقوم عليها الجمعية منذ تأسيسها: العمل الاجتماعي، والثقافة والتكوين، والمرأة والأسرة.",
+      "fr": "Trois axes portent l'association depuis sa création : l'action sociale, la culture et la formation, la femme et la famille.",
+      "en": "Three areas have carried the association since it was founded: social action, culture and training, women and family."
+    },
+    "axesAll": {
+      "ar": "محاور عملنا",
+      "fr": "Voir nos axes",
+      "en": "See our areas of work"
+    },
+    "storiesTitle": {
+      "ar": "من الميدان",
+      "fr": "Sur le terrain",
+      "en": "From the field"
+    },
+    "methodTitle": {
+      "ar": "كل نشاط يمر من المراحل نفسها",
+      "fr": "Chaque action suit le même chemin",
+      "en": "Every action follows the same path"
+    },
+    "method": [
+      {
+        "ar": "اقتراح",
+        "fr": "Proposer",
+        "en": "Propose"
+      },
+      {
+        "ar": "تحديد التكلفة",
+        "fr": "Chiffrer",
+        "en": "Cost"
+      },
+      {
+        "ar": "مصادقة المكتب",
+        "fr": "Valider",
+        "en": "Approve"
+      },
+      {
+        "ar": "تصريح للسلطة",
+        "fr": "Déclarer",
+        "en": "Declare"
+      },
+      {
+        "ar": "تنفيذ",
+        "fr": "Agir",
+        "en": "Act"
+      },
+      {
+        "ar": "تقرير",
+        "fr": "Rendre compte",
+        "en": "Report"
+      }
+    ],
+    "methodMore": {
+      "ar": "كيف نشتغل",
+      "fr": "Comment nous fonctionnons",
+      "en": "How we work"
+    },
+    "examples": {
+      "ar": "من أعمالنا",
+      "fr": "Exemples",
+      "en": "Examples"
+    },
+    "whoShort": {
+      "ar": "ثلاث طرق للتعاون",
+      "fr": "Trois façons de collaborer",
+      "en": "Three ways to collaborate"
+    },
+    "fieldIntro": {
+      "ar": "لكل نشاط بطاقته: التاريخ والمكان وما تضمّنه البرنامج.",
+      "fr": "Chaque action a sa fiche : la date, le lieu, ce qui était au programme.",
+      "en": "Every action has its record: the date, the place, what was on the programme."
+    },
+    "mapTitle": {
+      "ar": "أين اشتغلنا",
+      "fr": "Où nous sommes allés",
+      "en": "Where we have been"
+    },
+    "mapNote": {
+      "ar": "خريطة تقريبية، ومواقع الجماعات فيها للاستئناس فقط.",
+      "fr": "Carte schématique. Les communes sont placées approximativement.",
+      "en": "Schematic map. Communes are placed approximately."
+    },
+    "mapAlt": {
+      "ar": "خريطة للجنوب الغربي من المغرب تظهر عليها أماكن العمل: أولاد دحو وأكادير والدير وتيزي نتاست وأسكاون.",
+      "fr": "Carte du sud-ouest du Maroc avec les lieux d'action : Oulad Dahou, Agadir, Eddir, Tizi N'Test et Askaouen.",
+      "en": "Map of south-west Morocco showing the places of action: Oulad Dahou, Agadir, Eddir, Tizi N'Test and Askaouen."
+    },
+    "sea": {
+      "ar": "المحيط الأطلسي",
+      "fr": "Océan Atlantique",
+      "en": "Atlantic Ocean"
+    },
+    "atlas": {
+      "ar": "الأطلس الكبير",
+      "fr": "Haut Atlas",
+      "en": "High Atlas"
+    },
+    "fWhen": {
+      "ar": "التاريخ",
+      "fr": "Dates",
+      "en": "Dates"
+    },
+    "fWhere": {
+      "ar": "المكان",
+      "fr": "Lieu",
+      "en": "Place"
+    },
+    "fDid": {
+      "ar": "برنامج النشاط",
+      "fr": "Au programme",
+      "en": "On the programme"
+    },
+    "fBy": {
+      "ar": "بشراكة مع",
+      "fr": "Avec",
+      "en": "With"
+    },
+    "seeProject": {
+      "ar": "تفاصيل المشروع",
+      "fr": "Voir le projet",
+      "en": "See the project"
+    },
+    "seeRecord": {
+      "ar": "عرض البطاقة",
+      "fr": "Voir la fiche",
+      "en": "See the record"
+    },
+    "allRecords": {
+      "ar": "كل بطاقات الأنشطة",
+      "fr": "Toutes les fiches d'action",
+      "en": "All action records"
+    },
+    "fieldEnd": {
+      "ar": "العشرية المقبلة نكتبها معكم.",
+      "fr": "La prochaine décennie s'écrit avec vous.",
+      "en": "The next decade is written with you."
+    },
+    "verify": {
+      "ar": "ما يمكنكم التحقق منه",
+      "fr": "Ce que vous pouvez vérifier",
+      "en": "What you can verify"
+    },
+    "axesWith": {
+      "ar": "ما نقوم به",
+      "fr": "Ce que nous faisons",
+      "en": "What we do"
+    }
+  },
+  "trust": {
+    "title": {
+      "ar": "ما يمكنكم التحقق منه",
+      "fr": "Ce que vous pouvez vérifier",
+      "en": "What you can verify"
+    },
+    "legal": {
+      "ar": "جمعية لا تهدف إلى الربح، تأسست يوم 28 مارس 2016 بأولاد دحو، مستقلة عن كل حزب ونقابة.",
+      "fr": "Association à but non lucratif, créée le 28 mars 2016 à Oulad Dahou, indépendante de tout parti et de tout syndicat.",
+      "en": "Non-profit association, founded on 28 March 2016 in Oulad Dahou, independent of any party or union."
+    },
+    "items": [
+      {
+        "ar": "قانوننا الأساسي ينص على استقلالنا عن الأحزاب والنقابات، وعلى أننا لا نهدف إلى الربح.",
+        "fr": "Nos statuts : indépendance à l'égard des partis et des syndicats, but non lucratif.",
+        "en": "Our statutes: independence from parties and unions, non-profit purpose."
+      },
+      {
+        "ar": "كل نشاط يصادق عليه المكتب المسير ثم يُصرَّح به للسلطة المحلية.",
+        "fr": "Chaque action est validée par le Bureau, puis déclarée à l'autorité locale.",
+        "en": "Every action is approved by the Board, then declared to the local authority."
+      },
+      {
+        "ar": "تقرير بعد كل نشاط، مرفق بالفواتير.",
+        "fr": "Un rapport après chaque action, factures jointes.",
+        "en": "A report after every action, with invoices attached."
+      },
+      {
+        "ar": "العمل كله تطوعي: لا يتقاضى أحد عنه أجراً.",
+        "fr": "Tout le travail est bénévole : personne n'est rémunéré.",
+        "en": "All the work is voluntary: nobody is paid."
+      },
+      {
+        "ar": "عند الطلب: القانون الأساسي، وصل الإيداع، ولائحة المكتب.",
+        "fr": "Sur demande : statuts, récépissé de déclaration, liste du Bureau.",
+        "en": "On request: statutes, registration receipt, list of Board members."
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "id": "village",
+      "year": "2016",
+      "title": {
+        "ar": "دوار",
+        "fr": "Un village",
+        "en": "A village"
+      },
+      "text": {
+        "ar": "البداية من دوار البيض بجماعة أولاد دحو، حيث مقر الجمعية.",
+        "fr": "Tout commence au douar El Bid, commune d'Oulad Dahou, où l'association a son siège.",
+        "en": "It all starts in Douar El Bid, Oulad Dahou, where the association has its seat."
+      }
+    },
+    {
+      "id": "ville",
+      "year": "2018",
+      "title": {
+        "ar": "مدينة",
+        "fr": "Une ville",
+        "en": "A city"
+      },
+      "text": {
+        "ar": "الجمعية تفتح فرعاً بمدينة أكادير.",
+        "fr": "L'association ouvre une branche à Agadir.",
+        "en": "The association opens a branch in Agadir."
+      }
+    },
+    {
+      "id": "montagne",
+      "year": "2020",
+      "title": {
+        "ar": "الجبل",
+        "fr": "La montagne",
+        "en": "The mountains"
+      },
+      "text": {
+        "ar": "منذ 2020 وقوافل «لمسة حب» تصعد إلى دواوير بإقليم تارودانت.",
+        "fr": "Depuis 2020, les caravanes « لمسة حب » montent vers des douars de la province de Taroudant.",
+        "en": "Since 2020, the “لمسة حب” caravans have gone up to villages in Taroudant province."
+      }
+    },
+    {
+      "id": "haouz",
+      "year": "2023",
+      "title": {
+        "ar": "الحوز",
+        "fr": "Al Haouz",
+        "en": "Al Haouz"
+      },
+      "text": {
+        "ar": "بعد الزلزال قضى المتطوعون ستة أسابيع بين المستودع والجبل.",
+        "fr": "Après le séisme, les bénévoles passent six semaines entre le dépôt et la montagne.",
+        "en": "After the earthquake, volunteers spend six weeks between the depot and the mountains."
+      }
+    },
+    {
+      "id": "aujourdhui",
+      "year": "2026",
+      "title": {
+        "ar": "العشرية الجديدة",
+        "fr": "La nouvelle décennie",
+        "en": "The new decade"
+      },
+      "text": {
+        "ar": "صار الأساس متيناً. وأول مشروع نفتح بابه للشركاء هو قفة رمضان 1448.",
+        "fr": "Les bases sont posées. Le premier projet ouvert aux partenaires est le panier de Ramadan 1448.",
+        "en": "The foundations are in place. The first project open to partners is the Ramadan 1448 basket."
+      }
+    }
+  ],
+  "places": [
+    {
+      "id": "oulad-dahou",
+      "lat": 30.3638,
+      "lng": -9.321,
+      "seat": true,
+      "lp": "b",
+      "first": "premier-panier",
+      "name": {
+        "ar": "أولاد دحو",
+        "fr": "Oulad Dahou",
+        "en": "Oulad Dahou"
+      },
+      "note": {
+        "ar": "المقر، منذ 2016",
+        "fr": "Siège, depuis 2016",
+        "en": "Seat, since 2016"
+      }
+    },
+    {
+      "id": "agadir",
+      "lat": 30.4278,
+      "lng": -9.5981,
+      "lp": "t",
+      "first": "branche-agadir",
+      "name": {
+        "ar": "أكادير",
+        "fr": "Agadir",
+        "en": "Agadir"
+      },
+      "note": {
+        "ar": "الفرع، منذ 2018",
+        "fr": "Branche, depuis 2018",
+        "en": "Branch, since 2018"
+      }
+    },
+    {
+      "id": "askaouen",
+      "lat": 30.7687,
+      "lng": -7.7729,
+      "lp": "b",
+      "first": "lamsat-hob",
+      "name": {
+        "ar": "أسكاون",
+        "fr": "Askaouen",
+        "en": "Askaouen"
+      },
+      "note": {
+        "ar": "قافلتا 2020 وفبراير 2021",
+        "fr": "Caravanes de 2020 et de février 2021",
+        "en": "Caravans of 2020 and February 2021"
+      }
+    },
+    {
+      "id": "eddir",
+      "lat": 30.5585,
+      "lng": -9.2364,
+      "lp": "t",
+      "first": "caravane-3",
+      "name": {
+        "ar": "الدير",
+        "fr": "Eddir",
+        "en": "Eddir"
+      },
+      "note": {
+        "ar": "قافلتا ربيع 2021 و2022",
+        "fr": "Caravanes du printemps 2021 et de 2022",
+        "en": "Caravans of spring 2021 and 2022"
+      }
+    },
+    {
+      "id": "tizi-ntest",
+      "lat": 30.868,
+      "lng": -8.379,
+      "lp": "b",
+      "first": "seisme-2023",
+      "name": {
+        "ar": "تيزي نتاست",
+        "fr": "Tizi N'Test",
+        "en": "Tizi N'Test"
+      },
+      "note": {
+        "ar": "الزلزال، شتنبر وأكتوبر 2023",
+        "fr": "Séisme, septembre et octobre 2023",
+        "en": "Earthquake, September and October 2023"
+      }
+    }
+  ],
+  "mapRefs": [
+    {
+      "lat": 30.4703,
+      "lng": -8.877,
+      "name": {
+        "ar": "تارودانت",
+        "fr": "Taroudant",
+        "en": "Taroudant"
+      }
+    },
+    {
+      "lat": 31.63,
+      "lng": -8,
+      "name": {
+        "ar": "مراكش",
+        "fr": "Marrakech",
+        "en": "Marrakesh"
+      }
+    }
+  ],
+  "lean": {
+    "forcesTitle": {
+      "ar": "ما علّمتنا إياه عشر سنوات",
+      "fr": "Ce que dix ans nous ont appris",
+      "en": "What ten years have taught us"
+    },
+    "forces": [
+      {
+        "title": {
+          "ar": "الميدان كله بأيدينا",
+          "fr": "Tout le terrain, par nous-mêmes",
+          "en": "The whole field, ourselves"
+        },
+        "text": {
+          "ar": "من أول لقاء مع الأسرة إلى التقرير الذي نسلّمه للشريك.",
+          "fr": "Du premier contact avec la famille jusqu'au rapport remis au partenaire.",
+          "en": "From the first contact with the family to the report handed to the partner."
+        }
+      },
+      {
+        "title": {
+          "ar": "متطوعون ذوو خبرة",
+          "fr": "Des bénévoles d'expérience",
+          "en": "Experienced volunteers"
+        },
+        "text": {
+          "ar": "في الفريق نفسه منذ 2016، وقد جاؤوا بخبرتهم في العمل الجمعوي.",
+          "fr": "Dans la même équipe depuis 2016, venus avec leur expérience du travail associatif.",
+          "en": "In the same team since 2016, with their prior experience of associative work."
+        }
+      },
+      {
+        "title": {
+          "ar": "فرق تشتغل يداً في يد",
+          "fr": "Des équipes qui travaillent ensemble",
+          "en": "Teams that work together"
+        },
+        "text": {
+          "ar": "المكتب واللجان يتقدمون جنباً إلى جنب في كل نشاط.",
+          "fr": "Le Bureau et les commissions avancent côte à côte sur chaque action.",
+          "en": "The Board and the committees move side by side on every action."
+        }
+      },
+      {
+        "title": {
+          "ar": "كل الأجيال",
+          "fr": "Toutes les générations",
+          "en": "Every generation"
+        },
+        "text": {
+          "ar": "الشباب والنساء والكبار يعملون في الفرق نفسها.",
+          "fr": "Les jeunes, les femmes et les aînés agissent dans les mêmes équipes.",
+          "en": "Young people, women and elders act in the same teams."
+        }
+      }
+    ],
+    "endTitle": {
+      "ar": "لنكتب الفصل القادم معاً.",
+      "fr": "Écrivons la suite ensemble.",
+      "en": "Let's write the next chapter together."
+    },
+    "story": {
+      "ar": "دوارٌ سنة 2016، مع أول قفة رمضان. ثم مدينة سنة 2018، بفتح فرع أكادير. ثم الجبل سنة 2020، مع القوافل الشتوية. ثم الحوز سنة 2023، بعد الزلزال.\n\nفي هذه السنوات العشر أرسينا الأساس: فريق من المتطوعين ذوي الخبرة، وطريقة عمل متقنة، وأسر ودواوير نعرفها عن قرب. والمسيرة مستمرة، والعشرية المقبلة نريدها عشرية الشراكات.",
+      "fr": "Un douar en 2016, avec le premier panier de Ramadan. Une ville en 2018, avec la branche d'Agadir. La montagne en 2020, avec les caravanes d'hiver. Al Haouz en 2023, après le séisme.\n\nCes dix années ont servi à poser les bases : une équipe de bénévoles d'expérience, une façon de faire maîtrisée, des familles et des douars que nous connaissons. L'histoire continue, et la décennie qui s'ouvre est celle des collaborations.",
+      "en": "One village in 2016, with the first Ramadan basket. One city in 2018, with the Agadir branch. The mountains in 2020, with the winter caravans. Al Haouz in 2023, after the earthquake.\n\nThose ten years laid the foundations: a team of experienced volunteers, a well-tested way of working, families and villages we know. The story goes on, and the decade now opening is for partnerships."
+    },
+    "axesTitle": {
+      "ar": "ثلاثة محاور، وغاية واحدة.",
+      "fr": "Trois axes, une même raison d'agir.",
+      "en": "Three areas, one reason to act."
+    },
+    "visionLabel": {
+      "ar": "غايتنا ثابتة",
+      "fr": "Notre objectif ne change pas",
+      "en": "Our goal does not change"
+    },
+    "vision": {
+      "ar": "مجتمع تكافلي متماسك، يسوده التآخي والعطاء والانخراط في خدمة المحتاجين.",
+      "fr": "Une société solidaire, où chacun s'engage au service de ceux qui en ont besoin.",
+      "en": "A caring society in which everyone commits to those in need."
+    },
+    "stepsTitle": {
+      "ar": "الشراكة في أربع خطوات",
+      "fr": "Une collaboration, en quatre temps",
+      "en": "A partnership in four steps"
+    },
+    "steps": [
+      {
+        "title": {
+          "ar": "مكالمة تعارف",
+          "fr": "Un échange",
+          "en": "A conversation"
+        },
+        "text": {
+          "ar": "عشرون دقيقة نتعرف فيها على بعضنا.",
+          "fr": "Vingt minutes pour faire connaissance.",
+          "en": "Twenty minutes to get to know each other."
+        }
+      },
+      {
+        "title": {
+          "ar": "مشروع مكتوب",
+          "fr": "Un projet écrit",
+          "en": "A written project"
+        },
+        "text": {
+          "ar": "المكان، والفئة المستفيدة، والميزانية، والتواريخ.",
+          "fr": "Le lieu, le public, le budget, le calendrier.",
+          "en": "Place, people, budget, timeline."
+        }
+      },
+      {
+        "title": {
+          "ar": "اتفاقية",
+          "fr": "Une convention",
+          "en": "An agreement"
+        },
+        "text": {
+          "ar": "يوقعها الرئيس بعد رأي المكتب.",
+          "fr": "Signée par le président, après avis du Bureau.",
+          "en": "Signed by the president, after the Board's opinion."
+        }
+      },
+      {
+        "title": {
+          "ar": "التنفيذ ثم التقرير",
+          "fr": "L'action, puis le rapport",
+          "en": "The action, then the report"
+        },
+        "text": {
+          "ar": "مرفقاً بالفواتير والصور.",
+          "fr": "Avec les factures et les photos.",
+          "en": "With invoices and photos."
+        }
+      }
+    ],
+    "aboutFig": {
+      "image": "/assets/img/terrain/village.jpg",
+      "caption": {
+        "fr": "Février 2020, commune d'Askaouen : la caravane arrive au douar.",
+        "ar": "فبراير 2020، جماعة أسكاون: القافلة تصل إلى الدوار.",
+        "en": "February 2020, Askaouen: the caravan reaches the douar."
+      }
+    },
+    "collabFig": {
+      "image": "/assets/img/terrain/remise.jpg",
+      "caption": {
+        "fr": "Février 2020, commune d'Askaouen : une couverture remise en main propre.",
+        "ar": "فبراير 2020، جماعة أسكاون: غطاء يُسلَّم يداً بيد.",
+        "en": "February 2020, Askaouen: a blanket handed over in person."
+      }
+    }
+  }
 }
