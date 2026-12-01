@@ -276,7 +276,7 @@ document.addEventListener("DOMContentLoaded", function () {
 (function () {
   var root = document.documentElement, saved = null;
   try { saved = localStorage.getItem("aj-theme"); } catch (e) { /* private mode */ }
-  var dark = saved ? saved === "dark" : !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  var dark = saved === "dark";   // light on first visit; dark only if the visitor chose it
   root.setAttribute("data-theme", dark ? "dark" : "light");
   document.addEventListener("DOMContentLoaded", function () {
     var b = document.querySelector(".theme-btn"); if (!b) return;
