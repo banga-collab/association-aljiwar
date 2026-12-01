@@ -158,7 +158,7 @@ function layout(c, lang, page, title, body, desc) {
     '<meta property="og:url" content="' + base + "/" + lang + "/" + (SLUG[page] || page) + '"><meta property="og:locale" content="' + LOCALES[lang] + '"><meta property="og:image" content="' + base + '/assets/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' +
     '<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0a3f59">' + alt +
     '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>" +
-    '<link rel="icon" href="/assets/img/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
+    '<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/assets/img/icon-16.png"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png"><link rel="manifest" href="/assets/site.webmanifest"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">' +
     '<link rel="stylesheet" href="/assets/css/site.css?v=47"><script src="/assets/js/site.js?v=38"></script></head><body class="page-' + (page || "home") + '">' +
     '<a class="skip" href="#main">↓</a>' + (c._demo ? '<div class="demo-bar">' + esc(u.demo) + "</div>" : "") + rmBar + '<header class="top"><div class="wrap top-in">' +
@@ -624,7 +624,7 @@ function normalize(c) {
 }
 
 /* ---------------- http ---------------- */
-const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8", ".xml": "application/xml; charset=utf-8" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json", ".txt": "text/plain; charset=utf-8", ".xml": "application/xml; charset=utf-8" };
 const CSP = "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'";
 function send(res, code, body, headers) {
   const isJson = typeof body === "object" && !Buffer.isBuffer(body);
@@ -702,6 +702,7 @@ async function handle(req, res) {
         "\n\n## Pages\n- [About](" + L("about") + ")\n- [What we do](" + L("activities") + ")\n- [From the field](" + L("projects") + ")\n- [" + tr(c.ramadan && c.ramadan.nav, "en") + "](" + L("ramadan") + "): " + tr(c.ramadan && c.ramadan.title, "en") + "\n- [Partners](" + L("partners") + ")\n- [Collaborate](" + L("donate") + ")\n- [FAQ](" + L("faq") + ")\n- [Contact](" + L("contact") + ")" +
         "\n\n## Contact\n" + [s.email, s.phone, tr(s.address, "en")].filter(Boolean).map(x => "- " + x).join("\n") + "\n\nAlso available in Arabic (" + base + "/ar/) and French (" + base + "/fr/).\n", { "Content-Type": "text/plain; charset=utf-8" });
     }
+    if (p === "/favicon.ico") return serveStatic(req, res, "assets/img/favicon.ico") || send(res, 404, "Not found");
     if (p === "/robots.txt") return send(res, 200, "User-agent: *\nDisallow: /admin\nDisallow: /api/\n" + (safeUrl(c.site && c.site.siteUrl) ? "Sitemap: " + safeUrl(c.site.siteUrl).replace(/\/+$/, "") + "/sitemap.xml\n" : ""), { "Content-Type": "text/plain; charset=utf-8" });
     if (p === "/sitemap.xml") {
       const base = safeUrl(c.site && c.site.siteUrl).replace(/\/+$/, "") || ((isHttps(req) ? "https://" : "http://") + req.headers.host);
