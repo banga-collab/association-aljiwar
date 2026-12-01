@@ -10,8 +10,12 @@ const DATA_FILE = path.join(ROOT, "data", "content.json");
 const UPLOADS = path.join(ROOT, "assets", "uploads");
 const SERVERLESS = !!process.env.VERCEL;
 const LANGS = ["ar", "fr", "en"];
-const PAGES = ["", "about", "activities", "projects", "news", "partners", "donate", "contact"];
-const EXTRA = ["faq", "transparency"];                       // reachable from the footer, not in the top menu
+const PAGES = ["", "about", "ramadan", "donate"];
+const NAV = ["", "about", "ramadan", "donate"];   // menu du haut
+const SLUG = { donate: "collaborer" };                       // adresse publique d'une page
+const EXTRA = [];
+const MOVED = { activities: "about", projects: "about", transparency: "donate", contact: "donate", faq: "donate", partners: "donate", news: "" };   // anciennes pages, renvoyées vers les quatre pages
+const FOOT = ["", "about", "ramadan", "donate"];                       // reachable from the footer, not in the top menu
 const DEFAULT_URL = process.env.SITE_URL || "https://www.al-jiwar.com";
 const LANG_NAMES = { ar: "العربية", fr: "Français", en: "English" };
 const LOCALES = { ar: "ar_MA", fr: "fr_FR", en: "en_US" };
@@ -64,39 +68,47 @@ function img(u) { u = String(u || "").trim(); return /^\/assets\/[\w\-./]+\.(jpe
 
 /* ---------------- interface strings ---------------- */
 const UI = {
-  ar: { demo: "بيانات تجريبية للعرض فقط", themeLight: "الوضع الفاتح", themeDark: "الوضع الداكن", news: "المستجدات", latestNews: "آخر المستجدات", allNews: "كل المستجدات", readMore: "اقرأ المقال", backNews: "العودة إلى المستجدات", noNews: "لا توجد مستجدات حاليًا.", faq: "أسئلة شائعة", faqMore: "لم تجدوا جوابكم؟", collected: "تم جمعه", goal: "الهدف", chatOpen: "عندك سؤال؟", chatTitle: "مساعد الجوار", chatHello: "مرحبًا! اختاروا سؤالًا أو اكتبوا سؤالكم.", chatPh: "اكتبوا سؤالكم…", chatSend: "إرسال", chatNo: "لم أجد جوابًا دقيقًا. راسلونا مباشرة وسنرد عليكم:", chatClose: "إغلاق", learnMore: "اقرأ المزيد", support: "ادعم هذا العمل", youSupport: "أنتم تدعمون:", askInsta: "اطلبوا معلومات الحساب البنكي برسالة على إنستغرام.", instaMsg: "راسلونا على إنستغرام", transparency: "الشفافية", legalTitle: "الجمعية في سطور", l_status: "الصفة القانونية", l_registration: "رقم الوصل / الترخيص", l_founded: "سنة التأسيس", l_office: "المكتب المسير", l_report: "التقرير الأدبي والمالي", privacyTitle: "المعطيات الشخصية", download: "تحميل", home: "الرئيسية", about: "من نحن", activities: "أنشطتنا", projects: "مشاريعنا", partners: "شركاؤنا", donate: "تبرّع", contact: "اتصل بنا",
-    donateNow: "تبرّع الآن", seeActivities: "اكتشف أنشطتنا", allActivities: "كل الأنشطة", allProjects: "كل المشاريع", inNumbers: "الجوار بالأرقام",
-    values: "قيمنا", story: "قصتنا", current: "مشاريع جارية", upcoming: "مشاريع قادمة", done: "مشاريع منجزة", needs: "ما نحتاجه", s_current: "جارٍ", s_upcoming: "قادم", s_done: "منجز",
-    ctaTitle: "ساهم معنا في رمضان 1448", ctaText: "قفة واحدة أو مقعد على مائدة إفطار الأيتام: كل مساهمة تصنع الفرق.",
-    partnersSoon: "قائمة الشركاء قيد التحديث.", becomePartner: "كن شريكًا", writeUs: "راسلنا",
-    bank: "التحويل البنكي", bankName: "البنك", holder: "صاحب الحساب", rib: "رقم الحساب (RIB)", swift: "SWIFT", copy: "نسخ", copied: "تم النسخ",
-    bankAsk: "اطلبوا معلومات الحساب البنكي عبر واتساب.", inKind: "تبرع عيني", volunteer: "تطوّع معنا", whatsapp: "واتساب", whatsappMsg: "السلام عليكم، أريد التبرع لجمعية الجوار",
-    phone: "الهاتف", email: "البريد الإلكتروني", address: "العنوان", hours: "أوقات الاستقبال", follow: "تابعونا", gallery: "أنشطتنا بالصور",
+  ar: { demo: "بيانات تجريبية للعرض فقط", themeLight: "الوضع الفاتح", themeDark: "الوضع الداكن", news: "المستجدات", latestNews: "آخر المستجدات", allNews: "كل المستجدات", readMore: "اقرؤوا المقال", backNews: "العودة إلى المستجدات", noNews: "لا مستجدات في الوقت الحالي.", faq: "أسئلة شائعة", faqMore: "لم تجدوا جوابكم؟", collected: "تم جمعه", goal: "الهدف", chatOpen: "عندكم سؤال؟", chatTitle: "مساعد الجوار", chatHello: "مرحبًا! اختاروا سؤالًا أو اكتبوا سؤالكم.", chatPh: "اكتبوا سؤالكم…", chatSend: "إرسال", chatNo: "لم أجد جوابًا دقيقًا. راسلونا مباشرة وسنرد عليكم:", chatClose: "إغلاق", learnMore: "اقرؤوا المزيد", support: "تعاونوا في هذا العمل", youSupport: "موضوع التعاون:", askInsta: "راسلونا: نجيب كل منظمة.", instaMsg: "راسلونا على إنستغرام", transparency: "الشفافية", legalTitle: "الجمعية في سطور", l_status: "الصفة القانونية", l_registration: "رقم الوصل / الترخيص", l_founded: "سنة التأسيس", l_office: "المكتب المسير", l_report: "التقرير الأدبي والمالي", privacyTitle: "المعطيات الشخصية", download: "تحميل", home: "الرئيسية", about: "من نحن", activities: "قضايانا", projects: "قصصنا", partners: "شركاؤنا", donate: "تعاونوا معنا", contact: "اتصلوا بنا",
+    donateNow: "تعاونوا معنا", seeActivities: "اكتشفوا قضايانا", allActivities: "كل قضايانا", allProjects: "كل قصصنا", inNumbers: "الجوار بالأرقام",
+    values: "قيمنا", story: "قصتنا", current: "مشاريع جارية", upcoming: "مشاريع قادمة", done: "ما أنجزناه", needs: "ما نحتاجه", s_current: "جارٍ", s_upcoming: "قادم", s_done: "منجز",
+    ctaTitle: "لنبنِ عملاً مشتركاً", ctaText: "جمعيات ومنظمات من المغرب وخارجه: لنتحدث عشرين دقيقة.",
+    partnersSoon: "قائمة الشركاء قيد التحديث.", becomePartner: "اقترحوا تعاوناً", writeUs: "راسلونا",
+    bank: "دعم برنامج", bankName: "البنك", holder: "صاحب الحساب", rib: "رقم الحساب (RIB)", swift: "SWIFT", copy: "نسخ", copied: "تم النسخ",
+    bankAsk: "في إطار اتفاقية، مع تقرير بعد كل عمل. راسلونا للحديث في الأمر.", inKind: "تنظيم عمل مشترك", volunteer: "تقاسم الخبرة", whatsapp: "واتساب", whatsappMsg: "السلام عليكم، نود دراسة تعاون مع جمعية الجوار",
+    phone: "الهاتف", email: "البريد الإلكتروني", address: "العنوان", hours: "أوقات الاستقبال", follow: "تابعونا", gallery: "أنشطتنا في صور",
     formName: "الاسم", formMsg: "رسالتكم", formSend: "إرسال عبر واتساب", formNoWa: "أسهل طريقة للتواصل معنا حاليًا: رسالة على إنستغرام.",
-    rights: "جميع الحقوق محفوظة", stay: "لنبقَ على تواصل", stayTitle: "سؤال، تبرع أو رغبة في التطوع؟ نحن هنا.", menu: "القائمة", privacy: "لا ننشر أي معطيات شخصية عن المستفيدين." },
-  fr: { demo: "Données de démonstration — aperçu uniquement", themeLight: "Mode clair", themeDark: "Mode sombre", news: "Actualités", latestNews: "Dernières actualités", allNews: "Toutes les actualités", readMore: "Lire l'article", backNews: "Retour aux actualités", noNews: "Aucune actualité pour le moment.", faq: "Questions fréquentes", faqMore: "Vous ne trouvez pas votre réponse ?", collected: "réunis", goal: "objectif", chatOpen: "Une question ?", chatTitle: "Assistant Al Jiwar", chatHello: "Bonjour ! Choisissez une question ou écrivez la vôtre.", chatPh: "Votre question…", chatSend: "Envoyer", chatNo: "Je n'ai pas de réponse précise. Écrivez-nous directement, nous vous répondrons :", chatClose: "Fermer", learnMore: "En savoir plus", support: "Soutenir cette action", youSupport: "Vous soutenez :", askInsta: "Demandez nos coordonnées bancaires par message sur Instagram.", instaMsg: "Écrivez-nous sur Instagram", transparency: "Transparence", legalTitle: "L'association en bref", l_status: "Statut", l_registration: "Récépissé / autorisation", l_founded: "Création", l_office: "Bureau", l_report: "Rapport moral et financier", privacyTitle: "Données personnelles", download: "Télécharger", home: "Accueil", about: "Qui sommes-nous", activities: "Nos activités", projects: "Nos projets", partners: "Partenaires", donate: "Faire un don", contact: "Contact",
-    donateNow: "Faire un don", seeActivities: "Découvrir nos activités", allActivities: "Toutes les activités", allProjects: "Tous les projets", inNumbers: "Al Jiwar en chiffres",
-    values: "Nos valeurs", story: "Notre histoire", current: "Projets en cours", upcoming: "Projets à venir", done: "Projets réalisés", needs: "Nos besoins", s_current: "En cours", s_upcoming: "À venir", s_done: "Réalisé",
-    ctaTitle: "Participez au Ramadan 1448", ctaText: "Un panier, une place à la table du ftour des orphelins : chaque geste compte.",
-    partnersSoon: "La liste de nos partenaires arrive bientôt.", becomePartner: "Devenir partenaire", writeUs: "Nous écrire",
-    bank: "Virement bancaire", bankName: "Banque", holder: "Titulaire", rib: "RIB", swift: "SWIFT", copy: "Copier", copied: "Copié",
-    bankAsk: "Demandez nos coordonnées bancaires sur WhatsApp.", inKind: "Don en nature", volunteer: "Devenir bénévole", whatsapp: "WhatsApp", whatsappMsg: "Bonjour, je souhaite faire un don à l'Association Al Jiwar",
+    rights: "جميع الحقوق محفوظة", stay: "لنبقَ على تواصل", stayTitle: "لديكم فكرة تعاون؟ راسلونا.", menu: "القائمة", privacy: "لا ننشر أي معطيات شخصية عن المستفيدين." },
+  fr: { demo: "Données de démonstration — aperçu uniquement", themeLight: "Mode clair", themeDark: "Mode sombre", news: "Actualités", latestNews: "Dernières actualités", allNews: "Toutes les actualités", readMore: "Lire l'article", backNews: "Retour aux actualités", noNews: "Aucune actualité pour le moment.", faq: "Questions fréquentes", faqMore: "Vous ne trouvez pas votre réponse ?", collected: "réunis", goal: "objectif", chatOpen: "Une question ?", chatTitle: "Assistant Al Jiwar", chatHello: "Bonjour ! Choisissez une question ou écrivez la vôtre.", chatPh: "Votre question…", chatSend: "Envoyer", chatNo: "Je n'ai pas de réponse précise. Écrivez-nous directement, nous vous répondrons :", chatClose: "Fermer", learnMore: "En savoir plus", support: "Collaborer sur cette action", youSupport: "Votre collaboration porte sur :", askInsta: "Écrivez-nous : nous répondons à chaque organisation.", instaMsg: "Écrivez-nous sur Instagram", transparency: "Transparence", legalTitle: "L'association en bref", l_status: "Statut", l_registration: "Récépissé / autorisation", l_founded: "Création", l_office: "Bureau", l_report: "Rapport moral et financier", privacyTitle: "Données personnelles", download: "Télécharger", home: "Accueil", about: "Qui sommes-nous", activities: "Nos causes", projects: "Nos histoires", partners: "Partenaires", donate: "Collaborer", contact: "Contact",
+    donateNow: "Collaborer avec nous", seeActivities: "Découvrir nos causes", allActivities: "Toutes nos causes", allProjects: "Toutes nos histoires", inNumbers: "Al Jiwar en chiffres",
+    values: "Nos valeurs", story: "Notre histoire", current: "Projets en cours", upcoming: "Projets à venir", done: "Ce que nous avons fait", needs: "Nos besoins", s_current: "En cours", s_upcoming: "À venir", s_done: "Réalisé",
+    ctaTitle: "Construisons une action ensemble", ctaText: "Associations et organisations, du Maroc et d'ailleurs : parlons-en vingt minutes.",
+    partnersSoon: "La liste de nos partenaires arrive bientôt.", becomePartner: "Proposer une collaboration", writeUs: "Nous écrire",
+    bank: "Soutenir un programme", bankName: "Banque", holder: "Titulaire", rib: "RIB", swift: "SWIFT", copy: "Copier", copied: "Copié",
+    bankAsk: "Par convention, avec un rapport après chaque action. Écrivez-nous pour en parler.", inKind: "Monter une action commune", volunteer: "Partager un savoir-faire", whatsapp: "WhatsApp", whatsappMsg: "Bonjour, nous souhaitons étudier une collaboration avec l'Association Al Jiwar",
     phone: "Téléphone", email: "E-mail", address: "Adresse", hours: "Horaires", follow: "Suivez-nous", gallery: "Nos actions en images",
     formName: "Votre nom", formMsg: "Votre message", formSend: "Envoyer sur WhatsApp", formNoWa: "Le plus simple pour nous joindre aujourd'hui : un message sur Instagram.",
-    rights: "Tous droits réservés", stay: "Restons en contact", stayTitle: "Une question, un don, l'envie d'aider ? Écrivez-nous.", menu: "Menu", privacy: "Nous ne publions aucune donnée personnelle sur les bénéficiaires." },
-  en: { demo: "Demo data — preview only", themeLight: "Light mode", themeDark: "Dark mode", news: "News", latestNews: "Latest news", allNews: "All news", readMore: "Read more", backNews: "Back to news", noNews: "No news yet.", faq: "FAQ", faqMore: "Didn't find your answer?", collected: "collected", goal: "goal", chatOpen: "Got a question?", chatTitle: "Al Jiwar assistant", chatHello: "Hello! Pick a question or type your own.", chatPh: "Your question…", chatSend: "Send", chatNo: "I don't have a precise answer. Write to us directly and we'll reply:", chatClose: "Close", learnMore: "Learn more", support: "Support this", youSupport: "You are supporting:", askInsta: "Ask us for our bank details by Instagram message.", instaMsg: "Message us on Instagram", transparency: "Transparency", legalTitle: "The association at a glance", l_status: "Legal status", l_registration: "Registration", l_founded: "Founded", l_office: "Board", l_report: "Annual report", privacyTitle: "Personal data", download: "Download", home: "Home", about: "About us", activities: "What we do", projects: "Projects", partners: "Partners", donate: "Donate", contact: "Contact",
-    donateNow: "Donate now", seeActivities: "See what we do", allActivities: "All activities", allProjects: "All projects", inNumbers: "Al Jiwar in numbers",
-    values: "Our values", story: "Our story", current: "Current projects", upcoming: "Upcoming projects", done: "Completed projects", needs: "What we need", s_current: "In progress", s_upcoming: "Upcoming", s_done: "Completed",
-    ctaTitle: "Join us for Ramadan 1448", ctaText: "A food basket, a seat at the orphans' iftar table: every gesture counts.",
-    partnersSoon: "Our partner list is coming soon.", becomePartner: "Become a partner", writeUs: "Write to us",
-    bank: "Bank transfer", bankName: "Bank", holder: "Account holder", rib: "Account number (RIB)", swift: "SWIFT", copy: "Copy", copied: "Copied",
-    bankAsk: "Ask us for our bank details on WhatsApp.", inKind: "In-kind donation", volunteer: "Volunteer with us", whatsapp: "WhatsApp", whatsappMsg: "Hello, I would like to donate to Al Jiwar Association",
+    rights: "Tous droits réservés", stay: "Restons en contact", stayTitle: "Une idée de collaboration ? Écrivez-nous.", menu: "Menu", privacy: "Nous ne publions aucune donnée personnelle sur les bénéficiaires." },
+  en: { demo: "Demo data — preview only", themeLight: "Light mode", themeDark: "Dark mode", news: "News", latestNews: "Latest news", allNews: "All news", readMore: "Read more", backNews: "Back to news", noNews: "No news yet.", faq: "FAQ", faqMore: "Didn't find your answer?", collected: "collected", goal: "goal", chatOpen: "Got a question?", chatTitle: "Al Jiwar assistant", chatHello: "Hello! Pick a question or type your own.", chatPh: "Your question…", chatSend: "Send", chatNo: "I don't have a precise answer. Write to us directly and we'll reply:", chatClose: "Close", learnMore: "Learn more", support: "Collaborate on this", youSupport: "Your collaboration is about:", askInsta: "Write to us: we answer every organisation.", instaMsg: "Message us on Instagram", transparency: "Transparency", legalTitle: "The association at a glance", l_status: "Legal status", l_registration: "Registration", l_founded: "Founded", l_office: "Board", l_report: "Annual report", privacyTitle: "Personal data", download: "Download", home: "Home", about: "About us", activities: "Our causes", projects: "Our stories", partners: "Partners", donate: "Collaborate", contact: "Contact",
+    donateNow: "Collaborate with us", seeActivities: "See our causes", allActivities: "All our causes", allProjects: "All our stories", inNumbers: "Al Jiwar in numbers",
+    values: "Our values", story: "Our story", current: "Current projects", upcoming: "Upcoming projects", done: "What we have done", needs: "What we need", s_current: "In progress", s_upcoming: "Upcoming", s_done: "Completed",
+    ctaTitle: "Let's build an action together", ctaText: "Associations and organisations, in Morocco and abroad: let's talk for twenty minutes.",
+    partnersSoon: "Our partner list is coming soon.", becomePartner: "Propose a collaboration", writeUs: "Write to us",
+    bank: "Support a programme", bankName: "Bank", holder: "Account holder", rib: "Account number (RIB)", swift: "SWIFT", copy: "Copy", copied: "Copied",
+    bankAsk: "Under a signed agreement, with a report after each action. Write to us to discuss it.", inKind: "Run a joint action", volunteer: "Share know-how", whatsapp: "WhatsApp", whatsappMsg: "Hello, we would like to explore a collaboration with Al Jiwar Association",
     phone: "Phone", email: "Email", address: "Address", hours: "Opening hours", follow: "Follow us", gallery: "Our work in pictures",
     formName: "Your name", formMsg: "Your message", formSend: "Send on WhatsApp", formNoWa: "The easiest way to reach us for now: a message on Instagram.",
-    rights: "All rights reserved", stay: "Stay connected", stayTitle: "A question, a donation, want to help? Write to us.", menu: "Menu", privacy: "We never publish personal data about the people we help." }
+    rights: "All rights reserved", stay: "Stay connected", stayTitle: "An idea for a collaboration? Write to us.", menu: "Menu", privacy: "We never publish personal data about the people we help." }
 };
 
 /* ---------------- icons ---------------- */
+Object.assign(UI.fr, { ramadan: "Ramadan 1448", activities: "Nos axes", projects: "Sur le terrain", seeActivities: "Découvrir nos axes", allActivities: "Tous nos axes", support: "Collaborer sur cet axe", formNoWa: "Écrivez-nous par e-mail : nous répondons à chaque organisation." });
+Object.assign(UI.en, { ramadan: "Ramadan 1448", activities: "What we do", projects: "From the field", seeActivities: "See what we do", allActivities: "All our areas of work", support: "Collaborate on this", formNoWa: "Write to us by email: we answer every organisation." });
+Object.assign(UI.ar, { ramadan: "رمضان 1448", activities: "محاور عملنا", projects: "من الميدان", partners: "الشراكة", donate: "تعاونوا معنا", donateNow: "كونوا شركاءنا", contact: "اتصلوا بنا", writeUs: "راسلونا", learnMore: "للمزيد",
+  seeActivities: "تعرفوا على محاور عملنا", allActivities: "كل المحاور", allProjects: "كل الحكايات", story: "حكايتنا", support: "شاركونا في هذا المحور", becomePartner: "اقترحوا شراكة",
+  bankAsk: "في إطار اتفاقية، مع تقرير بعد كل نشاط. راسلونا لنتحدث في الأمر.", ctaText: "جمعيات ومنظمات من المغرب وخارجه: عشرون دقيقة تكفي لنتعارف.", formNoWa: "راسلونا عبر البريد الإلكتروني: نجيب كل هيئة تكتب لنا.", askInsta: "راسلونا: نجيب كل هيئة تكتب لنا." });
+Object.assign(UI.fr, { about: "Notre histoire", donate: "Collaborer", donateNow: "Nous écrire" });
+Object.assign(UI.ar, { about: "قصتنا", donate: "الشراكة", donateNow: "راسلونا" });
+Object.assign(UI.en, { about: "Our story", donate: "Partner with us", donateNow: "Write to us" });
 const ICONS = {
   box: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
   heart: '<path d="M12 20s-7-4.4-9-9.2C1.6 7.4 4 4 7.3 4c2 0 3.4 1.1 4.7 2.8C13.3 5.1 14.7 4 16.7 4 20 4 22.4 7.4 21 10.8 19 15.6 12 20 12 20z"/>',
@@ -118,33 +130,40 @@ const ICONS = {
   moonsm: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
   cal: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   insta: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
-  fb: '<path d="M14 21v-7.5h2.6l.4-3H14V8.7c0-.9.3-1.5 1.5-1.5H17V4.5a20 20 0 0 0-2.3-.1C12.4 4.4 11 5.8 11 8.3v2.2H8.5v3H11V21"/>'
+  fb: '<path d="M14 21v-7.5h2.6l.4-3H14V8.7c0-.9.3-1.5 1.5-1.5H17V4.5a20 20 0 0 0-2.3-.1C12.4 4.4 11 5.8 11 8.3v2.2H8.5v3H11V21"/>',
+  yt: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.3 4.8 2.7L10 14.7z" fill="currentColor"/>'
 };
+const TAB_ICON = { "": "home", about: "book", ramadan: "moonsm", donate: "mail" };
+const SMALL = new Set(["montagne", "ruelle", "porter2", "village", "remise"]);
+const srcset = (s, sizes) => { const m = /^\/assets\/img\/terrain\/([\w-]+)\.jpg$/.exec(String(s || "")); return m && SMALL.has(m[1]) ? ' srcset="/assets/img/terrain/' + m[1] + '-m.jpg 720w, ' + s + ' 1200w" sizes="' + (sizes || "(max-width: 800px) 100vw, 50vw") + '"' : ""; };
 const icon = (n, cls) => '<svg class="ico ' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[n] || ICONS.heart) + "</svg>";
 
 /* ---------------- page rendering ---------------- */
 function layout(c, lang, page, title, body, desc) {
-  const u = UI[lang], s = c.site || {}, name = tr(s.name, lang), href = p => "/" + lang + "/" + (p ? p : "");
-  const nav = PAGES.filter(p => p !== "donate").map(p => '<a href="' + href(p) + '"' + (p === page ? ' aria-current="page"' : "") + ">" + esc(p ? u[p] : u.home) + "</a>").join("");
-  const langs = LANGS.map(l => '<a href="/' + l + "/" + page + '" lang="' + l + '" aria-label="' + LANG_NAMES[l] + '" title="' + LANG_NAMES[l] + '"' + (l === lang ? ' aria-current="true"' : "") + ">" + ({ ar: "ع", fr: "FR", en: "EN" })[l] + "</a>").join("");
+  const u = UI[lang], s = c.site || {}, name = tr(s.name, lang), href = p => "/" + lang + "/" + (p ? (SLUG[p] || p) : "");
+  const nav = NAV.map(p => '<a href="' + href(p) + '"' + (p === "ramadan" ? ' class="nav-now"' : "") + (p === page ? ' aria-current="page"' : "") + ">" + (p === "ramadan" ? '<i aria-hidden="true"></i>' : "") + esc(p ? u[p] : u.home) + "</a>").join("");
+  const rmBar = "";
+  const langs = LANGS.map(l => '<a href="/' + l + "/" + (SLUG[page] || page) + '" lang="' + l + '" aria-label="' + ({ ar: "ع", fr: "FR", en: "EN" })[l] + " " + LANG_NAMES[l] + '" title="' + LANG_NAMES[l] + '"' + (l === lang ? ' aria-current="true"' : "") + ">" + ({ ar: "ع", fr: "FR", en: "EN" })[l] + "</a>").join("");
   const base = (safeUrl(s.siteUrl) || DEFAULT_URL).replace(/\/+$/, "");
-  const alt = LANGS.map(l => '<link rel="alternate" hreflang="' + l + '" href="' + base + "/" + l + "/" + page + '">').join("") + '<link rel="alternate" hreflang="x-default" href="' + base + "/" + (s.defaultLang || "fr") + "/" + page + '">';
+  const alt = LANGS.map(l => '<link rel="alternate" hreflang="' + l + '" href="' + base + "/" + l + "/" + (SLUG[page] || page) + '">').join("") + '<link rel="alternate" hreflang="x-default" href="' + base + "/" + (s.defaultLang || "fr") + "/" + (SLUG[page] || page) + '">';
   const metaDesc = esc(String(desc || tr(c.home && c.home.heroText, lang)).replace(/\s+/g, " ").slice(0, 160));
-  const ld = { "@context": "https://schema.org", "@type": "NGO", name: name, alternateName: [tr(s.name, "ar"), tr(s.name, "fr")].filter(x => x && x !== name), url: base + "/" + lang + "/", logo: base + "/assets/img/logo.png", slogan: tr(s.tagline, lang),
-    sameAs: [safeUrl(s.instagram), safeUrl(s.facebook)].filter(Boolean), email: s.email || undefined, telephone: s.phone || undefined };
+  const ld = { "@context": "https://schema.org", "@type": "NGO", name: name, description: tr(c.about && c.about.intro, lang) || undefined, foundingDate: "2016-03-28", knowsLanguage: ["ar", "fr", "en"],
+    address: { "@type": "PostalAddress", streetAddress: "Douar El Bid", addressLocality: "Oulad Dahou", addressRegion: "Souss-Massa", addressCountry: "MA" }, areaServed: ["Agadir", "Inezgane-Aït Melloul", "Taroudant"], alternateName: [tr(s.name, "ar"), tr(s.name, "fr")].filter(x => x && x !== name), url: base + "/" + lang + "/", logo: base + "/assets/img/logo.png", slogan: tr(s.tagline, lang),
+    sameAs: [safeUrl(s.instagram), safeUrl(s.facebook), safeUrl(s.youtube)].filter(Boolean), email: s.email || undefined, telephone: s.phone || undefined };
   const wa = digits(s.whatsapp);
-  return '<!doctype html><html lang="' + lang + '" dir="' + (lang === "ar" ? "rtl" : "ltr") + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+  return '<!doctype html><html lang="' + lang + '" dir="' + (lang === "ar" ? "rtl" : "ltr") + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">' +
     "<title>" + esc(title ? title + " · " + name : name + " · " + tr(s.tagline, lang)) + "</title>" +
-    '<meta name="description" content="' + metaDesc + '"><link rel="canonical" href="' + base + "/" + lang + "/" + page + '">' +
+    '<meta name="description" content="' + metaDesc + '"><link rel="canonical" href="' + base + "/" + lang + "/" + (SLUG[page] || page) + '">' +
     '<meta property="og:type" content="website"><meta property="og:site_name" content="' + esc(name) + '"><meta property="og:title" content="' + esc(title ? title + " · " + name : name) + '"><meta property="og:description" content="' + metaDesc + '">' +
-    '<meta property="og:url" content="' + base + "/" + lang + "/" + page + '"><meta property="og:locale" content="' + LOCALES[lang] + '"><meta property="og:image" content="' + base + '/assets/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' +
+    '<meta property="og:url" content="' + base + "/" + lang + "/" + (SLUG[page] || page) + '"><meta property="og:locale" content="' + LOCALES[lang] + '"><meta property="og:image" content="' + base + '/assets/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' +
     '<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0a3f59">' + alt +
     '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>" +
     '<link rel="icon" href="/assets/img/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
-    '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&display=swap">' +
-    '<link rel="stylesheet" href="/assets/css/site.css?v=21"><script src="/assets/js/site.js?v=21"></script></head><body class="page-' + (page || "home") + '">' +
-    '<a class="skip" href="#main">↓</a>' + (c._demo ? '<div class="demo-bar">' + esc(u.demo) + "</div>" : "") + '<header class="top"><div class="wrap top-in">' +
+    '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">' +
+    '<link rel="stylesheet" href="/assets/css/site.css?v=47"><script src="/assets/js/site.js?v=38"></script></head><body class="page-' + (page || "home") + '">' +
+    '<a class="skip" href="#main">↓</a>' + (c._demo ? '<div class="demo-bar">' + esc(u.demo) + "</div>" : "") + rmBar + '<header class="top"><div class="wrap top-in">' +
     '<a class="brand" href="' + href("") + '" aria-label="' + esc(name) + '"><img src="/assets/img/logo-sm.png" alt="' + esc(name) + '" width="62" height="56"></a>' +
+    '<div class="langs m-langs">' + langs + "</div>" +
     '<button class="burger" aria-expanded="false" aria-controls="nav" aria-label="' + esc(u.menu) + '"><span></span><span></span><span></span></button>' +
     '<nav id="nav" class="nav"><div class="pill-nav">' + nav + '</div><div class="nav-end"><button class="theme-btn" type="button" data-l="' + esc(u.themeLight) + '" data-d="' + esc(u.themeDark) + '" aria-label="' + esc(u.themeDark) + '"><span class="t-sun">' + icon("sun") + '</span><span class="t-moon">' + icon("moonsm") + '</span></button><div class="langs">' + langs + '</div><a class="btn btn-orange" href="' + href("donate") + '">' + esc(u.donateNow) + "</a></div></nav></div></header>" +
     '<main id="main">' + body + "</main>" +
@@ -152,14 +171,15 @@ function layout(c, lang, page, title, body, desc) {
       '<div class="foot-top"><p class="foot-say">' + esc(tr(s.tagline, lang)) + '</p><a class="btn btn-orange" href="' + href("donate") + '">' + esc(u.donateNow) + "</a></div>" +
       '<div class="foot-grid">' +
         '<div class="foot-brand"><a href="' + href("") + '" aria-label="' + esc(name) + '"><img src="/assets/img/logo-md.png" alt="' + esc(name) + '" width="110" height="100" loading="lazy"></a>' +
-          '<div class="foot-social">' + [["phone", s.phone && "tel:" + s.phone.replace(/\s/g, ""), u.phone], ["wa", wa && "https://wa.me/" + wa, "WhatsApp"], ["mail", s.email && "mailto:" + s.email, u.email], ["insta", safeUrl(s.instagram), "Instagram"], ["fb", safeUrl(s.facebook), "Facebook"]]
+          '<div class="foot-social">' + [["phone", s.phone && "tel:" + s.phone.replace(/\s/g, ""), u.phone], ["wa", wa && "https://wa.me/" + wa, "WhatsApp"], ["mail", s.email && "mailto:" + s.email, u.email], ["phone", s.phone2 && "tel:" + s.phone2.replace(/\s/g, ""), u.phone + " 2"], ["insta", safeUrl(s.instagram), "Instagram"], ["fb", safeUrl(s.facebook), "Facebook"], ["yt", safeUrl(s.youtube), "YouTube"]]
             .filter(x => x[1]).map(x => '<a href="' + esc(x[1]) + '" aria-label="' + esc(x[2]) + '" title="' + esc(x[2]) + '"' + (/^https/.test(x[1]) ? ' target="_blank" rel="noopener"' : "") + ">" + icon(x[0]) + "</a>").join("") + "</div>" +
+          (s.phone ? '<p class="foot-tel" dir="ltr"><a href="tel:' + esc(s.phone.replace(/\s/g, "")) + '">' + esc(s.phone) + "</a>" + (s.phone2 ? ' · <a href="tel:' + esc(s.phone2.replace(/\s/g, "")) + '">' + esc(s.phone2) + "</a>" : "") + "</p>" : "") +
           (tr(s.address, lang) ? '<p class="foot-addr">' + esc(tr(s.address, lang)) + "</p>" : "") + "</div>" +
-        '<nav class="foot-nav" aria-label="' + esc(u.menu) + '">' + PAGES.concat(EXTRA).map(p => '<a href="' + href(p) + '">' + esc(p ? u[p] : u.home) + "</a>").join("") + "</nav>" +
+        '<nav class="foot-nav" aria-label="' + esc(u.menu) + '">' + FOOT.map(p => '<a href="' + href(p) + '">' + esc(p ? u[p] : u.home) + "</a>").join("") + "</nav>" +
       "</div>" +
-      '<div class="foot-end"><span>© ' + new Date().getFullYear() + " " + esc(name) + '</span><span class="foot-langs">' + LANGS.map(l => '<a href="/' + l + "/" + page + '" lang="' + l + '">' + LANG_NAMES[l] + "</a>").join("") + "</span></div>" +
+      '<div class="foot-end"><span>© ' + new Date().getFullYear() + " " + esc(name) + '</span><span class="foot-langs">' + LANGS.map(l => '<a href="/' + l + "/" + (SLUG[page] || page) + '" lang="' + l + '">' + LANG_NAMES[l] + "</a>").join("") + "</span></div>" +
     "</div></footer>" +
-    chatWidget(c, lang, u, href) +
+    '<nav class="tabbar" aria-label="' + esc(u.menu) + '">' + NAV.map(p => '<a href="' + href(p) + '"' + (p === page ? ' aria-current="page"' : "") + ">" + icon(TAB_ICON[p] || "home") + "<span>" + esc(p ? u[p] : u.home) + "</span></a>").join("") + "</nav>" +
     (process.env.VERCEL && s.analytics !== "off" ? '<script defer src="/_vercel/insights/script.js"></script>' : "") +
     '</body></html>';
 }
@@ -170,7 +190,7 @@ function pageHead(title, intro, tone) {
 /* photo, or a brand-coloured panel (blue / orange / green) when no photo has been added yet */
 function media(src, alt, fallbackIcon, cls, tone) {
   const s = img(src);
-  return s ? '<div class="media ' + (cls || "") + '"><img src="' + esc(s) + '" alt="' + esc(alt) + '" loading="lazy"></div>'
+  return s ? '<div class="media ' + (cls || "") + '"><img src="' + esc(s) + '"' + srcset(s) + ' alt="' + esc(alt) + '" loading="lazy" decoding="async"></div>'
            : '<div class="media ph ph-' + (tone || "blue") + " " + (cls || "") + '">' + (fallbackIcon === "logo" ? '<img class="ph-logo" src="/assets/img/symbol.png" alt="">' : '<span class="ph-ico">' + icon(fallbackIcon || "heart") + "</span>") + "</div>";
 }
 const TONES = ["blue", "orange", "green"];
@@ -237,8 +257,189 @@ function partnersGrid(c, lang, u) {
   }).join("") + "</div>";
 }
 
+function doorsHtml(c, lang, href) {
+  const h = c.home || {}, d = h.doors || {}, src = img(h.heroImage); if (!src) return "";
+  return '<div class="doors rv" style="--d:3"><figure class="door d1"><img src="' + esc(src) + '"' + srcset(src, "(max-width: 800px) 55vw, 260px") + ' fetchpriority="high" alt="' + esc(tr(h.heroAlt, lang)) + '"' + (/^\d{1,3}% \d{1,3}%$/.test(String(h.heroPos || "")) ? ' style="object-position:' + h.heroPos + '"' : "") + '><figcaption><span class="door-y" dir="ltr">' + esc(d.y1) + "</span><strong>" + esc(tr(d.t1, lang)) + "</strong></figcaption></figure>" +
+    '<a class="door d2" href="' + href("donate") + '"><span class="door-go" aria-hidden="true">' + icon("arrow", "flip") + '</span><span class="door-y" dir="ltr">' + esc(d.y2) + "</span><strong>" + esc(tr(d.t2, lang)) + '</strong><span class="door-s">' + esc(tr(d.s2, lang)) + "</span></a></div>";
+}
+function ambitionBlock(c, lang) {
+  const a = (c.home || {}).ambition; if (!a) return "";
+  return '<section class="amb"><div class="wrap"><div class="amb-head rv"><h2>' + esc(tr(a.title, lang)) + "</h2><p>" + esc(tr(a.text, lang)) + '</p></div><ul class="amb-items">' + (a.items || []).map((it, i) => '<li class="rv" style="--d:' + i + '"><h3>' + esc(tr(it.title, lang)) + "</h3><p>" + esc(tr(it.text, lang)) + "</p></li>").join("") + "</ul>" +
+    ((a.goals || []).length ? '<div class="amb-goals rv"><h3>' + esc(tr(a.goalsTitle, lang)) + "</h3><ul>" + a.goals.map(g => "<li>" + esc(tr(g, lang)) + "</li>").join("") + "</ul></div>" : "") + "</div></section>";
+}
+function storyBlock(c, lang, u, href) {
+  const st = (c.home || {}).story; if (!st) return "";
+  const pos = y => Math.max(0, Math.min(100, (Number(y) - 2016) * 5));
+  const past = (c.chapters || []).filter(ch => Number(ch.year) < 2026), d = (c.home || {}).doors || {};
+  const marks = past.map(ch => [ch.year, tr(ch.title, lang), ""]).concat([["2026", tr(st.today, lang), "now"], ["2036", tr(d.t2, lang), "end"]]);
+  return '<section class="a-sec soft story"><div class="wrap"><div class="story-head rv"><h2>' + esc(tr(st.title, lang)) + "</h2><p>" + esc(tr(st.text, lang)) + "</p></div>" +
+    '<div class="track rv" role="img" aria-label="' + esc(tr(st.trackAlt, lang)) + '"><div class="track-line" aria-hidden="true"><i class="tl-past"></i><i class="tl-next"></i></div><ol aria-hidden="true">' +
+      marks.map(m => '<li class="' + m[2] + '" style="--x:' + pos(m[0]) + '%"><b>' + esc(m[0]) + "</b><span>" + esc(m[1]) + "</span></li>").join("") + "</ol></div>" +
+    '<ul class="story-items">' + (st.items || []).map((it, i) => '<li class="rv" style="--d:' + i + '"><h3>' + esc(tr(it.title, lang)) + "</h3><p>" + esc(tr(it.text, lang)) + "</p></li>").join("") + "</ul>" +
+    '<p class="story-hinge rv"><strong>' + esc(tr(st.hinge, lang)) + '</strong> <a class="alink" href="#vous">' + esc(tr(st.cta, lang)) + '<span aria-hidden="true">' + (lang === "ar" ? "‹" : "›") + "</span></a></p></div></section>";
+}
+/* ---- v4 : carte des lieux, fiches d'action ---- */
+const COAST = [[31.80, -9.58], [31.65, -9.67], [31.51, -9.77], [31.39, -9.83], [31.10, -9.83], [30.84, -9.82], [30.70, -9.85], [30.63, -9.89], [30.54, -9.72], [30.43, -9.63], [30.36, -9.60], [30.20, -9.64], [30.08, -9.67], [29.95, -9.71]];
+const RIDGE = [[30.72, -9.25], [30.85, -8.75], [30.90, -8.38], [31.06, -7.92], [31.25, -7.45]];
+function mapXY(lat, lng) { return [((Number(lng) + 10.25) * 227.6).toFixed(1), ((31.80 - Number(lat)) * 264.9).toFixed(1)]; }
+function fieldMap(c, lang) {
+  const x = c.ui2 || {}, pl = (c.places || []).filter(p => isFinite(p.lat) && isFinite(p.lng)); if (!pl.length) return "";
+  const line = a => a.map(p => mapXY(p[0], p[1]).join(",")).join(" ");
+  const lab = (t, px, py, cls) => '<text class="' + cls + '" x="' + px + '" y="' + py + '">' + esc(t) + "</text>";
+  return '<svg class="map" viewBox="0 0 660 490" role="img" aria-label="' + esc(tr(x.mapAlt, lang)) + '">' +
+    '<polygon class="map-sea" points="0,0 ' + line(COAST) + ' 0,490"/><polyline class="map-coast" points="' + line(COAST) + '"/>' +
+    '<polyline class="map-ridge" points="' + line(RIDGE) + '"/>' +
+    '<text class="map-area" transform="translate(46 300) rotate(-90)">' + esc(tr(x.sea, lang)) + "</text>" + lab(tr(x.atlas, lang), 470, 168, "map-area") +
+    (c.mapRefs || []).map(r => { const [px, py] = mapXY(r.lat, r.lng); return '<circle class="map-ref" cx="' + px + '" cy="' + py + '" r="4"/>' + lab(tr(r.name, lang), px, Number(py) - 12, "map-ref-t"); }).join("") +
+    pl.map(p => { const [px, py] = mapXY(p.lat, p.lng); return '<g class="pin' + (p.seat ? " seat" : "") + '" data-pin="' + esc(p.id) + '" data-first="' + esc(p.first) + '" transform="translate(' + px + " " + py + ')">' + (p.seat ? '<circle class="pin-halo" r="17"/>' : "") + '<circle class="pin-dot" r="9"/>' + lab(tr(p.name, lang), 0, p.lp === "t" ? -17 : 30, "pin-t") + "</g>"; }).join("") + "</svg>";
+}
+function placesList(c, lang, href) {
+  return '<ul class="places">' + (c.places || []).map(p => '<li><a href="' + href("projects") + "#" + esc(p.first) + '" data-p="' + esc(p.id) + '"><strong>' + esc(tr(p.name, lang)) + "</strong><span>" + esc(tr(p.note, lang)) + "</span></a></li>").join("") + "</ul>";
+}
+function fieldPanel(c, lang, href, wide) {
+  const x = c.ui2 || {};
+  return '<div class="field-map rv' + (wide ? ' wide" data-field data-href="' + href("projects") : "") + '"><h3 class="field-t">' + esc(tr(x.mapTitle, lang)) + "</h3>" + fieldMap(c, lang) + (wide ? placesList(c, lang, href) : "") + '<p class="field-note">' + esc(tr(x.mapNote, lang)) + "</p></div>";
+}
+function fieldBlock(c, lang, u, href) {
+  const x = c.ui2 || {}, l = (c.projects || []).filter(p => p.featured).slice(0, 3); if (!l.length) return "";
+  const first = t => String(t || "").split(/\n\s*\n/)[0];
+  return '<section class="a-sec soft"><div class="wrap"><div class="a-head rv"><h2>' + esc(tr(x.storiesTitle, lang)) + '</h2><a class="alink" href="' + href("projects") + '">' + esc(tr(x.allRecords, lang)) + '<span aria-hidden="true">' + (lang === "ar" ? "‹" : "›") + '</span></a></div><div class="field" data-field data-href="' + href("projects") + '">' + fieldPanel(c, lang, href) +
+    '<div class="field-list">' + l.map((p, i) => '<a class="frow rv" data-p="' + esc(p.place || "") + '" style="--d:' + i + '" href="' + href("projects") + "#" + esc(p.id) + '">' + (img(p.image) ? '<img src="' + esc(img(p.image)) + '" alt="" loading="lazy">' : "") + '<span><small>' + esc(tr(p.when, lang)) + "</small><strong>" + esc(tr(p.title, lang)) + "</strong><em>" + esc(first(tr(p.text, lang))) + "</em></span></a>").join("") + "</div></div></div></section>";
+}
+function ficheHtml(p, lang, u, href, x) {
+  const did = (p.did || []).map(d => tr(d, lang)).filter(Boolean), by = tr(p.by, lang);
+  const pics = [[p.image, p.imageCaption], [p.image2, p.image2Caption]].filter(a => img(a[0])).map(a => '<figure class="fiche-fig"><img src="' + esc(img(a[0])) + '" alt="' + esc(tr(a[1], lang) || tr(p.title, lang)) + '" loading="lazy">' + (tr(a[1], lang) ? "<figcaption>" + esc(tr(a[1], lang)) + "</figcaption>" : "") + "</figure>").join("");
+  return '<article class="fiche rv' + (p.kind ? " k-" + esc(p.kind) : "") + (pics ? "" : " no-pic") + '" id="' + esc(p.id) + '"><div class="fiche-body"><p class="fiche-when">' + esc(tr(p.when, lang)) + "</p><h3>" + esc(tr(p.title, lang)) + '</h3><p class="fiche-where">' + icon("pin") + "<span>" + esc(tr(p.where, lang)) + "</span></p>" + paras(tr(p.text, lang)) +
+    (did.length || by ? '<dl class="fiche-facts">' + (did.length ? "<div><dt>" + esc(tr(p.didLabel, lang) || tr(x.fDid, lang)) + "</dt><dd><ul>" + did.map(d => "<li>" + esc(d) + "</li>").join("") + "</ul></dd></div>" : "") + (by ? "<div><dt>" + esc(tr(x.fBy, lang)) + "</dt><dd>" + esc(by) + "</dd></div>" : "") + "</dl>" : "") +
+    (p.kind === "next" ? '<a class="btn btn-orange" href="' + href("ramadan") + '">' + esc(tr(x.seeProject, lang)) + "</a>" : "") + "</div>" + (pics ? '<div class="fiche-pics">' + pics + "</div>" : "") + "</article>";
+}
+/* ---- v2 : Ramadan, profils de partenaires, axes ---- */
+function mailto(c, subject) { const e = c.site && c.site.email; return e ? "mailto:" + e + "?subject=" + encodeURIComponent(subject) : ""; }
+function num(v, lang) { return String(v).replace(/[\s\u202f\u00a0]/g, lang === "en" ? "," : "\u00a0"); }
+function cur(lang) { return lang === "en" ? "MAD" : lang === "ar" ? "درهم" : "DH"; }
+function eur(v, lang) { return lang === "en" ? "≈ €" + num(v, lang) : "≈ " + num(v, lang) + (lang === "ar" ? " أورو" : " €"); }
+function figure(src, cap, cls) { const s = img(src); return s ? '<figure class="' + cls + '"><img src="' + esc(s) + '"' + srcset(s) + ' alt="' + esc(cap) + '" loading="lazy" decoding="async">' + (cap ? "<figcaption>" + esc(cap) + "</figcaption>" : "") + "</figure>" : ""; }
+function stepsTrack(rm, lang) {
+  const fam = x => esc(num(Number(x).toLocaleString("fr-FR"), lang));
+  return '<ol class="rm-track rv">' + (rm.steps || []).map((x, i) => '<li class="' + (i === 0 ? "on" : "") + '"><small>' + esc(tr(rm.stepWord, lang)) + " " + (i + 1) + "</small><strong>" + (i === 0 || !tr(rm.famMore, lang) ? fam(x.n) + " " + esc(tr(rm.famWord, lang)) : esc(tr(rm.famMore, lang)).replace("{n}", fam(x.add || x.n))) + "</strong>" + (tr(x.who, lang) ? '<span class="rm-who">' + esc(tr(x.who, lang)) + "</span>" : "") + "<span>" + esc(num(x.dh, lang)) + " " + cur(lang) + "</span></li>").join("") + "</ol>";
+}
+function nowBlock(c, lang, u, href) {
+  const rm = c.ramadan || {}; if (!tr(rm.title, lang)) return "";
+  return '<section class="block tight"><div class="wrap"><div class="rm-now rv"><div class="rm-now-text"><span class="pill-label">' + esc(tr(rm.nav, lang)) + "</span><h2>" + esc(tr(rm.title, lang)) + "</h2><p>" + esc(tr(rm.lead, lang)) + "</p>" + stepsTrack(rm, lang) +
+    '<a class="btn btn-night" href="' + href("ramadan") + '">' + esc(tr(rm.see, lang)) + "</a></div>" + figure(rm.image, tr(rm.imageCaption, lang), "rm-now-fig") + "</div></div></section>";
+}
+function whoBlock(c, lang, u, href) {
+  const w = c.who || {}, list = w.list || []; if (!list.length) return "";
+  return '<section class="block" id="vous"><div class="wrap"><div class="who rv" data-tabs><div class="who-head"><h2>' + esc(tr(w.title, lang)) + "</h2><p>" + esc(tr(w.text, lang)) + '</p></div><div class="who-tabs" role="tablist" aria-label="' + esc(tr(w.title, lang)) + '">' +
+    list.map((p, i) => '<button type="button" role="tab" id="who-t-' + esc(p.id) + '" aria-controls="who-p-' + esc(p.id) + '" aria-selected="' + (i === 0) + '">' + esc(tr(p.label, lang)) + "</button>").join("") + "</div>" +
+    list.map(p => '<div class="who-panel" role="tabpanel" id="who-p-' + esc(p.id) + '" aria-labelledby="who-t-' + esc(p.id) + '"><div class="who-want"><small>' + esc(tr(w.wantLabel, lang)) + "</small><p>" + esc(tr(p.want, lang)) + '</p></div><div class="who-give"><small>' + esc(tr(w.giveLabel, lang)) + "</small><ul>" + (p.give || []).map(g => "<li>" + esc(tr(g, lang)) + "</li>").join("") + "</ul>" +
+      '<a class="btn btn-orange" href="' + esc(mailto(c, tr(p.subject, lang)) || href("contact")) + '">' + esc(tr(w.cta, lang)) + "</a></div></div>").join("") + "</div></div></section>";
+}
+function axesTiles(c, lang, u, href) {
+  const ax = c.axes || [], x = c.ui2 || {}; if (!ax.length) return "";
+  return '<section class="a-sec"><div class="wrap"><div class="a-head rv"><h2>' + esc(tr(x.axesTitle, lang)) + '</h2><a class="alink" href="' + href("activities") + '">' + esc(tr(x.axesAll, lang)) + '<span aria-hidden="true">' + (lang === "ar" ? "‹" : "›") + '</span></a></div><p class="ax-lead rv">' + esc(tr(x.axesText, lang)) + '</p><div class="ax-grid">' +
+    ax.map((a, i) => '<a class="ax-tile rv" style="--d:' + i + '" href="' + href("activities") + "#axe-" + esc(a.id) + '"><span class="ax-pic"><img src="' + esc(img(a.image)) + '" alt="" loading="lazy"></span><span class="ax-txt"><strong>' + esc(tr(a.title, lang)) + "</strong><span>" +
+      esc((c.activities || []).filter(t => t.axis === a.id).map(t => tr(t.title, lang)).join(lang === "ar" ? "، " : ", ")) + "</span></span></a>").join("") + "</div></div></section>";
+}
+function storiesBlock(c, lang, u, href) {
+  const l = (c.projects || []).slice(0, 3), x = c.ui2 || {}; if (!l.length) return "";
+  const first = t => String(t || "").split(/\n\s*\n/)[0];
+  return '<section class="a-sec soft"><div class="wrap"><div class="a-head rv"><h2>' + esc(tr(x.storiesTitle, lang)) + '</h2><a class="alink" href="' + href("projects") + '">' + esc(u.allProjects) + '<span aria-hidden="true">' + (lang === "ar" ? "‹" : "›") + '</span></a></div><div class="grid grid-3">' +
+    l.map((p, i) => '<article class="card news rv" style="--d:' + i + '"><a class="news-link" href="' + href("projects") + "#" + esc(p.id) + '">' + media(p.image, tr(p.title, lang), "home", "", TONES[i % 3]) + '<div class="card-body"><h3>' + esc(tr(p.title, lang)) + "</h3><p>" + esc(first(tr(p.text, lang))) + "</p></div></a></article>").join("") + "</div></div></section>";
+}
+function proofStrip(c, lang, stats, href) {
+  const t = c.trust || {};
+  return '<div class="wrap"><div class="proof rv">' + (stats || []).map(x => "<div><strong data-count>" + esc(x.value) + "</strong><span>" + esc(tr(x.label, lang)) + "</span></div>").join("") + "</div>" +
+    (tr(t.legal, lang) ? '<p class="proof-legal rv">' + esc(tr(t.legal, lang)) + (href ? ' <a class="alink" href="' + href("transparency") + '">' + esc(tr(t.title, lang)) + '<span aria-hidden="true">' + (lang === "ar" ? "‹" : "›") + "</span></a>" : "") + "</p>" : "") + "</div>";
+}
+function methodBlock(c, lang, u, href) {
+  const x = c.ui2 || {}, m = x.method || [], t = c.trust || {}, items = t.items || []; if (!m.length && !items.length) return "";
+  return '<section class="a-sec"><div class="wrap"><div class="a-head rv"><h2>' + esc(tr(t.title, lang) || tr(x.methodTitle, lang)) + '</h2><a class="alink" href="' + href("transparency") + '">' + esc(tr(x.methodMore, lang)) + '<span aria-hidden="true">' + (lang === "ar" ? "‹" : "›") + "</span></a></div>" +
+    (items.length ? '<ul class="trust rv">' + items.map(i => "<li>" + esc(tr(i, lang)) + "</li>").join("") + "</ul>" : "") +
+    (m.length ? (items.length ? '<h3 class="method-t rv">' + esc(tr(x.methodTitle, lang)) + "</h3>" : "") + '<ol class="method rv">' + m.map(k => "<li>" + esc(tr(k, lang)) + "</li>").join("") + "</ol>" : "") + "</div></section>";
+}
+function ramadanPage(c, lang, u, href) {
+  const rm = c.ramadan || {}, nb = x => String(x).replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(/ (DH|€|%)/g, "\u00a0$1").replace(/≈ /g, "≈\u00a0"), t = k => nb(esc(tr(rm[k], lang))), unit = q => lang === "ar" ? String(q).replace("kg", "كلغ").replace(/ L$/, " لتر").replace(/ g$/, " غ") : q;
+  const mail = mailto(c, tr(rm.calcSubject, lang)), loc = lang === "en" ? "en-GB" : "fr-FR";
+  return '<section class="rm-hero"><div class="wrap rm-hero-in"><div><span class="pill-label">' + t("nav") + '</span><h1 class="rv">' + t("title") + '</h1><p class="lead rv" style="--d:1">' + t("lead") + '</p><a class="btn btn-orange btn-lg" href="#part">' + t("calcTitle") + "</a></div>" + figure(rm.image, tr(rm.imageCaption, lang), "rm-fig") + "</div></section>" +
+    '<section class="block tight"><div class="wrap"><p class="rm-notice">' + t("notice") + "</p></div></section>" +
+    '<section class="block"><div class="wrap"><h2>' + t("stepsTitle") + "</h2>" + (tr(rm.stepsText, lang) ? '<p class="rm-steps-t">' + t("stepsText") + "</p>" : "") + stepsTrack(rm, lang) + '<p class="muted">' + t("stepsNote") + "</p></div></section>" +
+    '<section class="block soft" id="part"><div class="wrap"><div class="rm-calc" data-calc data-price="' + esc(rm.price) + '" data-rate="' + esc(rm.rate) + '" data-step="' + esc((rm.steps && rm.steps[0] && rm.steps[0].n) || 200) + '" data-loc="' + loc + '" data-mail="' + esc(mail) + '"><div><h2>' + t("calcTitle") + "</h2><p>" + t("calcText") + '</p><div class="rm-presets">' +
+      [1, 10, 20, 50, 200].map(n => '<button type="button" data-n="' + n + '" aria-pressed="' + (n === 20) + '">' + n + "</button>").join("") + '</div><input type="range" min="1" max="200" value="20" aria-label="' + t("calcRange") + '"><p class="muted small">' + t("priceNote") + '</p></div>' +
+      '<div class="rm-out" aria-live="polite"><span class="big" data-o="n">20</span><span class="unit">' + t("calcBaskets") + '</span><dl><div><dt>' + cur(lang) + '</dt><dd data-o="dh">10 000</dd></div><div><dt>' + (lang === "ar" ? "أورو" : "€") + '</dt><dd data-o="eur">≈ 930</dd></div><div><dt>' + t("calcFamilies") + '</dt><dd data-o="fam">20</dd></div><div><dt>' + t("calcShare") + '</dt><dd data-o="pct">10 %</dd></div></dl>' +
+      '<a class="btn btn-orange" data-o="cta" href="' + esc(mail || href("contact")) + '">' + t("calcCta") + "</a></div></div></div></section>" +
+    '<section class="block"><div class="wrap"><h2>' + t("basketTitle") + '</h2><ul class="rm-basket">' + (rm.basket || []).map(b => "<li><strong>" + esc(unit(b[0])) + "</strong><span>" + esc(tr(b[1], lang)) + "</span></li>").join("") + '</ul><p class="muted">' + t("basketNote") + "</p></div></section>" +
+    '<section class="block soft"><div class="wrap rm-two"><div class="card pad rm-ask"><small>' + t("askTitle") + "</small><h2>" + t("askHead") + "</h2><p>" + t("askText") + '</p></div><div class="card pad"><small>' + t("oursTitle") + "</small><p>" + t("oursText") + "</p></div></div></section>" +
+    '<section class="block"><div class="wrap split"><div><h2>' + t("whoTitle") + "</h2><p>" + t("whoText") + "</p></div>" + media(rm.whoImage, tr(rm.whoTitle, lang), "box", "tall", "blue") + "</div></section>" +
+    '<section class="block soft"><div class="wrap narrow"><h2>' + t("calTitle") + '</h2><ol class="rm-cal">' + (rm.cal || []).map(r => "<li><strong>" + esc(tr(r[0], lang)) + "</strong><span>" + esc(tr(r[1], lang)) + "</span></li>").join("") + '</ol><p class="muted">' + t("calNote") + "</p></div></section>" +
+    '<section class="block"><div class="wrap narrow"><h2>' + t("getTitle") + '</h2><ul class="rm-get">' + (rm.get || []).map(g => "<li>" + esc(tr(g, lang)) + "</li>").join("") + "</ul></div></section>" +
+    '<section class="a-end"><div class="wrap a-center rv"><h2>' + t("endTitle") + '</h2><div class="a-ctas"><a class="btn btn-orange btn-lg" href="' + esc(mail || href("contact")) + '">' + t("endCta") + '</a><a class="alink" href="' + href("contact") + '">' + esc(u.contact) + '<span aria-hidden="true">' + (lang === "ar" ? "‹" : "›") + "</span></a></div></div></section>";
+}
+/* ---- v6 : site court, quatre pages ---- */
+function leanTrack(c, lang) {
+  const st = (c.home || {}).story; if (!st) return "";
+  const pos = y => Math.max(0, Math.min(100, (Number(y) - 2016) * 5));
+  const past = (c.chapters || []).filter(ch => Number(ch.year) < 2026), d = (c.home || {}).doors || {};
+  const marks = past.map(ch => [ch.year, tr(ch.title, lang), ""]).concat([["2026", tr(st.today, lang), "now"], ["2036", tr(d.t2, lang), "end"]]);
+  return '<section class="a-sec soft story"><div class="wrap"><div class="story-head rv"><h2>' + esc(tr(st.title, lang)) + "</h2><p>" + esc(tr(st.text, lang)) + "</p></div>" +
+    '<div class="track rv" role="img" aria-label="' + esc(tr(st.trackAlt, lang)) + '"><div class="track-line" aria-hidden="true"><i class="tl-past"></i><i class="tl-next"></i></div><ol aria-hidden="true">' +
+    marks.map(m => '<li class="' + m[2] + '" style="--x:' + pos(m[0]) + '%"><b>' + esc(m[0]) + "</b><span>" + esc(m[1]) + "</span></li>").join("") + "</ol></div></div></section>";
+}
+function leanForces(c, lang) {
+  const L = c.lean || {}; if (!(L.forces || []).length) return "";
+  return '<section class="a-sec m-night"><div class="wrap"><h2 class="rv">' + esc(tr(L.forcesTitle, lang)) + '</h2><ul class="forces rail" tabindex="0">' + L.forces.map((f, i) => '<li class="rv" style="--d:' + i + '"><span class="f-ico">' + icon(["pin", "users", "hands", "heart"][i % 4]) + '</span><h3>' + esc(tr(f.title, lang)) + "</h3><p>" + esc(tr(f.text, lang)) + "</p></li>").join("") + "</ul></div></section>";
+}
+function leanEnd(c, lang, u, href) {
+  return '<section class="a-end"><div class="wrap a-center rv"><h2>' + esc(tr((c.lean || {}).endTitle, lang)) + '</h2><div class="a-ctas"><a class="btn btn-orange btn-lg" href="' + href("donate") + '">' + esc(u.writeUs) + "</a></div></div></section>";
+}
+function leanHome(c, lang, u, href) {
+  const h = c.home || {};
+  const hm = String(img(h.heroImage) || "");
+  return '<section class="a-hero"' + (hm ? ' style="--hero:url(' + esc(hm) + ')"' : "") + '><div class="wrap a-hero-in"><div class="a-hero-text"><h1 class="a-title">' + String(tr(h.heroTitle, lang)).split(/(?<=[.!?؟])\s+/).map(t => '<span class="s">' + esc(t) + "</span>").join(" ") + "</h1>" +
+    '<p class="a-sub rv" style="--d:2">' + esc(tr(h.heroText, lang)) + '</p><div class="a-ctas rv" style="--d:3"><a class="btn btn-orange btn-lg" href="' + href("donate") + '">' + esc(u.writeUs) + "</a></div></div>" + doorsHtml(c, lang, href) + "</div></section>" +
+    leanForces(c, lang) + leanTrack(c, lang) + nowBlock(c, lang, u, href) + leanEnd(c, lang, u, href);
+}
+function leanFig(f, lang) {
+  const s = f && img(f.image); if (!s) return "";
+  const cap = tr(f.caption, lang);
+  return '<section class="block lean-figwrap"><div class="wrap"><figure class="lean-fig"><img src="' + esc(s) + '"' + srcset(s, "(max-width: 800px) 100vw, 1100px") + ' alt="' + esc(cap) + '" loading="lazy" decoding="async"><figcaption>' + esc(cap) + "</figcaption></figure></div></section>";
+}
+function leanAbout(c, lang, u, href) {
+  const a = c.about || {}, L = c.lean || {}, am = (c.home || {}).ambition || {};
+  return pageHead(u.about, tr(a.intro, lang)) +
+    '<section class="block"><div class="wrap split"><div>' + paras(tr(L.story, lang) || tr(a.story, lang)) + "</div>" + media(a.image, u.about, "logo", "tall", "blue") + "</div></section>" + leanFig(L.aboutFig, lang) +
+    '<section class="block soft"><div class="wrap"><h2>' + esc(tr(L.axesTitle, lang)) + '</h2><ul class="forces three rail" tabindex="0">' + (c.axes || []).map((x, i) => '<li><span class="f-ico">' + icon(["heart", "book", "users"][i % 3]) + "</span><h3>" + esc(tr(x.title, lang)) + "</h3><p>" + esc(tr(x.text, lang)) + "</p></li>").join("") + "</ul></div></section>" +
+    '<section class="block"><div class="wrap narrow"><p class="pill-label">' + esc(tr(L.visionLabel, lang)) + '</p><p class="lean-vision">' + esc(tr(L.vision, lang)) + "</p>" +
+      ((am.goals || []).length ? "<h3>" + esc(tr(am.goalsTitle, lang)) + '</h3><ul class="rm-get">' + am.goals.map(g => "<li>" + esc(tr(g, lang)) + "</li>").join("") + "</ul>" : "") + "</div></section>" +
+    leanEnd(c, lang, u, href);
+}
+function leanRamadan(c, lang, u, href) {
+  const rm = c.ramadan || {}, nb = x => String(x).replace(/(\d) (?=\d{3}(?!\d))/g, "$1 ").replace(/ (DH|€|%)/g, " $1").replace(/≈ /g, "≈ "), t = k => nb(esc(tr(rm[k], lang)));
+  return '<section class="rm-hero"><div class="wrap rm-hero-in"><div><span class="pill-label">' + t("nav") + '</span><h1 class="rv">' + t("title") + '</h1><p class="lead rv" style="--d:1">' + t("lead") + '</p><a class="btn btn-orange btn-lg" href="' + href("donate") + '">' + esc(u.writeUs) + "</a></div>" + figure(rm.image, tr(rm.imageCaption, lang), "rm-fig") + "</div></section>" +
+    '<section class="block"><div class="wrap"><h2>' + t("stepsTitle") + "</h2>" + (tr(rm.stepsText, lang) ? '<p class="rm-steps-t">' + t("stepsText") + "</p>" : "") + stepsTrack(rm, lang) + '<p class="muted">' + t("stepsNote") + "</p></div></section>" +
+    '<section class="block soft"><div class="wrap rm-two"><div class="card pad rm-ask"><small>' + t("askTitle") + "</small><h2>" + t("askHead") + "</h2><p>" + t("askText") + '</p></div><div class="card pad"><small>' + t("oursTitle") + "</small><p>" + t("oursText") + "</p></div></div></section>" +
+    '<section class="block"><div class="wrap narrow"><h2>' + t("calTitle") + '</h2><ol class="rm-cal">' + (rm.cal || []).map(r => "<li><strong>" + esc(tr(r[0], lang)) + "</strong><span>" + esc(tr(r[1], lang)) + "</span></li>").join("") + "</ol></div></section>" +
+    '<section class="block tight"><div class="wrap"><p class="rm-notice">' + t("notice") + "</p></div></section>" +
+    leanEnd(c, lang, u, href);
+}
+function leanCollab(c, lang, u, href) {
+  const L = c.lean || {}, h = c.home || {}, rm = c.ramadan || {}, t = c.trust || {}, s = c.site || {}, wa = digits(s.whatsapp), items = t.items || [];
+  return pageHead(u.donate, tr(h.cardText, lang)) +
+    '<section class="block"><div class="wrap"><h2>' + esc(tr(L.stepsTitle, lang)) + '</h2><ol class="forces steps4 rail" tabindex="0">' + (L.steps || []).map(x => "<li><h3>" + esc(tr(x.title, lang)) + "</h3><p>" + esc(tr(x.text, lang)) + "</p></li>").join("") + "</ol></div></section>" + leanFig(L.collabFig, lang) +
+    '<section class="block soft"><div class="wrap narrow"><h2>' + esc(tr(rm.getTitle, lang)) + '</h2><ul class="rm-get">' + (rm.get || []).map(g => "<li>" + esc(tr(g, lang)) + "</li>").join("") + "</ul></div></section>" +
+    '<section class="a-end" id="ecrire"><div class="wrap a-center"><h2>' + esc(u.writeUs) + '</h2><p class="lean-id">' + esc(tr(t.legal, lang)) + (items.length ? " " + esc(tr(items[items.length - 1], lang)) : "") + '</p><div class="a-ctas">' +
+      (s.email ? '<a class="btn btn-orange btn-lg" href="mailto:' + esc(s.email) + '">' + icon("mail") + esc(s.email) + "</a>" : "") +
+      (wa ? '<a class="btn btn-green btn-lg" href="https://wa.me/' + wa + '" target="_blank" rel="noopener">' + icon("wa") + "WhatsApp</a>" : "") +
+      (s.phone ? '<a class="btn btn-tel btn-lg" href="tel:' + esc(s.phone.replace(/\s/g, "")) + '">' + icon("phone") + '<span dir="ltr">' + esc(s.phone) + "</span></a>" : "") +
+      (s.phone2 ? '<a class="btn btn-tel btn-lg" href="tel:' + esc(s.phone2.replace(/\s/g, "")) + '">' + icon("phone") + '<span dir="ltr">' + esc(s.phone2) + "</span></a>" : "") + "</div>" +
+      '<div class="lean-social">' + [["fb", s.facebook, "Facebook"], ["insta", s.instagram, "Instagram"], ["yt", s.youtube, "YouTube"]].filter(x => safeUrl(x[1])).map(x => '<a href="' + esc(safeUrl(x[1])) + '" target="_blank" rel="noopener">' + icon(x[0]) + "<span>" + x[2] + "</span></a>").join("") + "</div></div></section>";
+}
 function render(c, lang, page, query) {
-  const u = UI[lang], h = c.home || {}, s = c.site || {}, href = p => "/" + lang + "/" + p;
+  const u = UI[lang], h = c.home || {}, s = c.site || {}, href = p => "/" + lang + "/" + (SLUG[p] || p);
+  if (page === "") return layout(c, lang, page, "", leanHome(c, lang, u, href));
+  if (page === "about") return layout(c, lang, page, u.about, leanAbout(c, lang, u, href), tr(c.about && c.about.intro, lang));
+  if (page === "ramadan") return layout(c, lang, page, tr(c.ramadan && c.ramadan.nav, lang), leanRamadan(c, lang, u, href), tr(c.ramadan && c.ramadan.lead, lang));
+  if (page === "donate") return layout(c, lang, page, u.donate, leanCollab(c, lang, u, href), tr(h.cardText, lang));
   if (page === "") {
     const st = c.stats || [], vals = (c.about && c.about.values) || [], acts = c.activities || [];
     const gal = (c.gallery || []).filter(g => img(g.image));
@@ -249,26 +450,17 @@ function render(c, lang, page, query) {
     const first = t => String(t || "").split(/\n\s*\n/).map(x => x.trim()).find(x => x && !isTodo(x)) || "";
     const body =
       /* HERO: centred headline, two actions, photos rising beneath */
-      '<section class="a-hero"><div class="wrap a-center">' +
-        '<p class="a-eyebrow rv">' + esc(tr(s.tagline, lang)) + '</p><h1 class="a-title">' + esc(tr(h.heroTitle, lang)) + "</h1>" +
+      '<section class="a-hero"><div class="wrap a-hero-in"><div class="a-hero-text">' +
+        '<p class="a-eyebrow rv">' + esc(tr(s.tagline, lang)) + '</p><h1 class="a-title">' + String(tr(h.heroTitle, lang)).split(/(?<=[.!?؟])\s+/).map(t => '<span class="s">' + esc(t) + "</span>").join(" ") + "</h1>" +
         '<p class="a-sub rv" style="--d:2">' + esc(first(tr(h.heroText, lang))) + "</p>" +
         '<div class="a-ctas rv" style="--d:3"><a class="btn btn-orange btn-lg" href="' + href("donate") + '">' + esc(u.donateNow) + "</a>" + alink(u.seeActivities, href("activities")) + "</div></div>" +
-        (cards.length ? '<div class="a-visual"><div class="a-stack">' + cards.map((src, i) => '<figure class="a-shot s' + i + '"><img src="' + esc(src) + '" alt="" loading="' + (i === 1 ? "eager" : "lazy") + '"></figure>').join("") + "</div></div>" : "") +
-      "</section>" +
-      campaignBlock(c, lang, u, href, true) +
-      /* TILES: one big tile per activity */
-      '<section class="a-tiles"><div class="wrap"><div class="tile-grid">' +
-        acts.slice(0, 4).map((a, i) => '<article class="a-tile t' + (i % 4) + ' rv" style="--d:' + (i % 2) + '"><div class="a-tile-text"><h2>' + esc(tr(a.title, lang)) + "</h2><p>" + esc(first(tr(a.text, lang))) + '</p><div class="a-links">' +
-          alink(u.learnMore, href("activities") + "#" + a.id) + alink(u.support, href("donate") + "?pour=" + encodeURIComponent(a.id)) + '</div></div><div class="a-tile-visual">' +
-          (img(a.image) ? '<img src="' + esc(img(a.image)) + '" alt="" loading="lazy">' : '<span class="a-ico">' + icon(a.icon) + "</span>") + "</div></article>").join("") +
-      "</div></div></section>" +
-      /* STATEMENT: black band, big gradient words, values or numbers */
-      '<section class="a-dark"><div class="wrap a-center"><p class="a-eyebrow">' + esc(tr(h.missionTitle, lang)) + '</p><h2 class="a-grad rv">' + esc(tr(s.tagline, lang)) + '</h2><p class="a-sub rv" style="--d:1">' + esc(first(tr(h.missionText, lang))) + "</p>" +
-        (stats.length ? '<div class="a-stats">' + stats.map((x, i) => '<div class="rv" style="--d:' + i + '"><strong>' + esc(x.value) + "</strong><span>" + esc(tr(x.label, lang)) + "</span></div>").join("") + "</div>"
-          : '<div class="a-values">' + vals.slice(0, 3).map((v, i) => '<div class="rv" style="--d:' + i + '"><span class="a-vi">' + icon(["users", "heart", "box"][i]) + "</span><h3>" + esc(tr(v.title, lang)) + "</h3><p>" + esc(first(tr(v.text, lang))) + "</p></div>").join("") + "</div>") +
-      "</div></section>" +
+        doorsHtml(c, lang, href) + (false && cards.length ? '<div class="a-visual"><div class="a-stack">' + cards.map((src, i) => '<figure class="a-shot s' + i + '"><img src="' + esc(src) + '" alt="" loading="' + (i === 1 ? "eager" : "lazy") + '"></figure>').join("") + "</div></div>" : "") +
+      "</div>" + proofStrip(c, lang, stats, href) + "</section>" +
+      storyBlock(c, lang, u, href) + ambitionBlock(c, lang) + whoBlock(c, lang, u, href) + nowBlock(c, lang, u, href) +
+      axesTiles(c, lang, u, href) +
+      fieldBlock(c, lang, u, href) + methodBlock(c, lang, u, href) +
       /* NEWS */
-      (news.length ? '<section class="a-sec"><div class="wrap"><div class="a-head rv"><h2>' + esc(u.latestNews) + "</h2>" + alink(u.allNews, href("news")) + '</div><div class="grid grid-3">' + news.slice(0, 3).map((n, i) => newsCard(n, lang, u, href, i)).join("") + "</div></div></section>" : "") +
+      (false && news.length ? '<section class="a-sec"><div class="wrap"><div class="a-head rv"><h2>' + esc(u.latestNews) + "</h2>" + alink(u.allNews, href("news")) + '</div><div class="grid grid-3">' + news.slice(0, 3).map((n, i) => newsCard(n, lang, u, href, i)).join("") + "</div></div></section>" : "") +
       /* GALLERY */
       (gal.length ? '<section class="a-sec soft"><div class="wrap"><div class="a-head rv"><h2>' + esc(u.gallery) + "</h2>" + (insta ? alink(u.follow, insta, true) : "") + "</div></div>" +
         '<div class="gallery-wrap"><div class="gallery" tabindex="0">' + gal.map((g, i) => '<figure class="g-item rv" style="--d:' + (i % 4) + '"><img src="' + esc(img(g.image)) + '" alt="' + esc(tr(g.caption, lang)) + '" loading="lazy">' + (tr(g.caption, lang) ? "<figcaption>" + esc(tr(g.caption, lang)) + "</figcaption>" : "") + "</figure>").join("") + "</div></div></section>" : "") +
@@ -281,20 +473,34 @@ function render(c, lang, page, query) {
   if (page === "about") {
     const a = c.about || {};
     const body = pageHead(u.about, tr(a.intro, lang)) +
-      '<section class="block"><div class="wrap split"><div><h2>' + esc(u.story) + "</h2>" + paras(tr(a.story, lang)) + "</div>" + media(a.image, u.story, "logo", "tall", "blue") + "</div></section>" +
+      '<section class="block"><div class="wrap split"><div><h2>' + esc(u.story) + "</h2>" + paras(tr(a.story, lang)) + "</div>" + media(a.image, u.story, "logo", "tall", "blue") + "</div></section>" + ambitionBlock(c, lang) +
       '<section class="block soft"><div class="wrap"><h2 class="center">' + esc(u.values) + '</h2><div class="grid grid-4">' +
         (a.values || []).map((v, i) => '<div class="value v' + (i % 3) + '"><h3>' + esc(tr(v.title, lang)) + "</h3>" + paras(tr(v.text, lang)) + "</div>").join("") + "</div></div></section>";
     return layout(c, lang, page, u.about, body, tr(a.intro, lang));
   }
   if (page === "activities") {
-    const body = pageHead(u.activities, tr(h.missionText, lang)) + '<section class="block"><div class="wrap rows">' +
-      '<div class="causes">' + (c.activities || []).map((a, i) => causeRow(a, lang, u, i, href, "h2")).join("") + "</div>" +
-      '</div></section><section class="cta"><div class="wrap cta-in"><div><h2>' + esc(u.volunteer) + "</h2><p>" + esc(tr(c.donate && c.donate.volunteer, lang)) + '</p></div><a class="btn btn-white" href="' + href("contact") + '">' + esc(u.writeUs) + "</a></div></section>";
-    return layout(c, lang, page, u.activities, body);
+    const ax = c.axes || [], acts = c.activities || [], x = c.ui2 || {};
+    const chips = '<nav class="ax-chips" aria-label="' + esc(u.activities) + '"><div class="wrap">' + ax.map(a => '<a href="#axe-' + esc(a.id) + '">' + esc(tr(a.title, lang)) + "</a>").join("") + "</div></nav>";
+    const sections = ax.map(a => {
+      const items = acts.filter(t => t.axis === a.id);
+      return '<section class="block ax-sec" id="axe-' + esc(a.id) + '"><div class="wrap"><div class="ax-head rv"><div><h2>' + esc(tr(a.title, lang)) + "</h2>" + paras(tr(a.text, lang)) + "</div>" + figure(a.image, tr(a.caption, lang), "ax-fig") + "</div>" +
+        '<p class="ax-sub">' + esc(tr(x.axesWith, lang)) + '</p><div class="grid ' + (items.length === 4 ? "grid-4" : "grid-3") + ' minis">' + items.map(t => '<article class="mini rv" id="' + esc(t.id) + '">' + (img(t.image) ? '<img class="mini-pic" src="' + esc(img(t.image)) + '" alt="" loading="lazy">' : '<span class="icon-dot">' + icon(t.icon) + "</span>") + "<h3>" + esc(tr(t.title, lang)) + "</h3>" + paras(tr(t.text, lang)) + "</article>").join("") +
+        '</div><p class="ax-cta"><a class="btn btn-pill" href="' + href("donate") + "?pour=" + encodeURIComponent(a.id) + '">' + esc(u.support) + "</a></p></div></section>";
+    }).join("");
+    const body = pageHead(u.activities, tr(x.axesText, lang)) + chips + sections +
+      '<section class="cta"><div class="wrap cta-in"><div><h2>' + esc(u.ctaTitle) + "</h2><p>" + esc(u.ctaText) + '</p></div><a class="btn btn-white" href="' + href("donate") + '">' + esc(u.donateNow) + "</a></div></section>";
+    return layout(c, lang, page, u.activities, body, tr(x.axesText, lang));
   }
+  if (page === "ramadan") return layout(c, lang, page, tr(c.ramadan && c.ramadan.nav, lang), ramadanPage(c, lang, u, href), tr(c.ramadan && c.ramadan.lead, lang));
   if (page === "projects") {
-    const groups = ["current", "upcoming", "done"].map(st => { const l = (c.projects || []).filter(p => p.status === st); return l.length ? '<section class="block"><div class="wrap"><h2>' + esc(u[st]) + '</h2><div class="grid grid-3">' + l.map((p, i) => projectCard(Object.assign({ _i: i, _href: href }, p), lang, u)).join("") + "</div></div></section>" : ""; }).join("");
-    return layout(c, lang, page, u.projects, pageHead(u.projects, "") + groups);
+    const x = c.ui2 || {}, list = c.projects || [];
+    const chapters = (c.chapters || []).map(ch => { const l = list.filter(p => p.chapter === ch.id); return l.length ? '<section class="block chap" id="ch-' + esc(ch.id) + '"><div class="wrap chap-in"><header class="chap-head rv"><p class="chap-year">' + esc(ch.year) + "</p><h2>" + esc(tr(ch.title, lang)) + "</h2><p>" + esc(tr(ch.text, lang)) + '</p></header><div class="chap-list">' + l.map(p => ficheHtml(p, lang, u, href, x)).join("") + "</div></div></section>" : ""; }).join("");
+    const rest = list.filter(p => !(c.chapters || []).some(ch => ch.id === p.chapter));
+    const body = pageHead(u.projects, tr(x.fieldIntro, lang)) +
+      '<section class="block"><div class="wrap">' + fieldPanel(c, lang, href, true) + "</div></section>" + chapters +
+      (rest.length ? '<section class="block"><div class="wrap chap-list">' + rest.map(p => ficheHtml(p, lang, u, href, x)).join("") + "</div></section>" : "") +
+      '<section class="cta"><div class="wrap cta-in"><div><h2>' + esc(tr(x.fieldEnd, lang)) + "</h2><p>" + esc(u.ctaText) + '</p></div><a class="btn btn-white" href="' + href("donate") + '">' + esc(u.donateNow) + "</a></div></section>";
+    return layout(c, lang, page, u.projects, body, tr(x.fieldIntro, lang));
   }
   if (page === "partners") {
     const p = c.partners || {};
@@ -305,16 +511,16 @@ function render(c, lang, page, query) {
   if (page === "donate") {
     const d = c.donate || {}, insta = safeUrl(s.instagram);
     const pourId = String((query && query.get("pour")) || "").slice(0, 60);
-    const target = pourId && (c.activities || []).concat(c.projects || []).find(x => x && x.id === pourId);
+    const target = pourId && (c.activities || []).concat(c.projects || [], c.axes || []).find(x => x && x.id === pourId);
     const tTitle = target ? tr(target.title, lang) : "";
     const wa = waLink(c, u.whatsappMsg + (tTitle ? " (" + tTitle + ")" : ""));
     const rows = [["bankName", d.bankName], ["holder", d.holder], ["rib", d.rib], ["swift", d.swift]].filter(r => String(r[1] || "").trim());
     const bank = rows.length ? '<dl class="bank">' + rows.map(([k, v]) => "<div><dt>" + esc(u[k]) + '</dt><dd><span dir="ltr">' + esc(v) + "</span>" + (k === "rib" || k === "swift" ? '<button class="copy" data-copy="' + esc(v) + '" data-done="' + esc(u.copied) + '">' + esc(u.copy) + "</button>" : "") + "</dd></div>").join("") + "</dl>"
-      : (digits(s.whatsapp) || !insta ? '<p class="muted">' + esc(u.bankAsk) + "</p>" : '<p class="muted">' + esc(u.askInsta) + '</p><a class="btn btn-ghost" href="' + esc(insta) + '" target="_blank" rel="noopener">' + icon("insta") + "Instagram</a>");
+      : (digits(s.whatsapp) || !insta ? '<p class="muted">' + esc(u.bankAsk) + "</p>" : '<p class="muted">' + esc(u.bankAsk) + '</p><a class="btn btn-ghost" href="' + href("contact") + '">' + esc(u.writeUs) + "</a>");
     const waBtn = wa ? '<a class="btn btn-green" href="' + esc(wa) + '" rel="noopener" target="_blank">' + icon("wa") + esc(u.whatsapp) + "</a>"
-      : insta ? '<a class="btn btn-ghost" href="' + esc(insta) + '" target="_blank" rel="noopener">' + icon("insta") + esc(u.instaMsg) + "</a>" : "";
+      : '<a class="btn btn-ghost" href="' + href("contact") + '">' + esc(u.writeUs) + "</a>";
     const body = pageHead(u.donate, tr(d.intro, lang), "orange") +
-      campaignBlock(c, lang, u, href, false) +
+      whoBlock(c, lang, u, href) +
       (tTitle ? '<section class="block tight"><div class="wrap"><p class="pour">' + icon(target.icon && ICONS[target.icon] ? target.icon : "heart") + "<span>" + esc(u.youSupport) + " <strong>" + esc(tTitle) + "</strong></span></p></div></section>" : "") +
       '<section class="block"><div class="wrap grid grid-3 donate">' +
         '<div class="card pad"><div class="badge">' + icon("heart") + "</div><h2>" + esc(u.bank) + "</h2>" + bank + "</div>" +
@@ -366,14 +572,26 @@ function render(c, lang, page, query) {
     return layout(c, lang, page, u.faq, body);
   }
   if (page === "transparency") {
-    const lg = c.legal || {};
-    const rows = [["l_status", tr(lg.status, lang)], ["l_registration", lg.registration], ["l_founded", lg.founded], ["l_office", tr(lg.office, lang)]].filter(r => String(r[1] || "").trim());
-    const report = safeUrl(lg.reportUrl) || (img(lg.reportUrl) ? lg.reportUrl : (/^\/assets\/uploads\/[\w.-]+\.pdf$/i.test(String(lg.reportUrl || "")) ? lg.reportUrl : ""));
+    const lg = c.legal || {}, x = c.ui2 || {}, t = c.trust || {}, rm = c.ramadan || {};
+    const rows = (lg.rows || []).map(r => [tr(r.k, lang), r.reg ? String(lg.registration || "") : tr(r.v, lang)]).filter(r => r[0] && String(r[1]).trim());
+    const docUrl = d => safeUrl(d.url) || (/^\/assets\/uploads\/[\w.-]+\.pdf$/i.test(String(d.url || "")) ? d.url : "");
+    const docs = (lg.docs || []).filter(d => d && (d.show || docUrl(d)));
+    const ask = mailto(c, tr(lg.askSubject, lang));
+    const m = x.method || [], items = t.items || [];
+    const name = String(lg.contactName || "").trim();
     const body = pageHead(u.transparency, tr(lg.intro, lang)) +
-      '<section class="block"><div class="wrap split top">' +
-        (rows.length || report ? '<div class="card pad"><h2>' + esc(u.legalTitle) + "</h2>" + (rows.length ? '<dl class="bank">' + rows.map(([k, v]) => "<div><dt>" + esc(u[k]) + "</dt><dd><span>" + esc(v).replace(/\n/g, "<br>") + "</span></dd></div>").join("") + "</dl>" : "") +
-          (report ? '<a class="btn btn-ghost" href="' + esc(report) + '" target="_blank" rel="noopener">' + esc(u.l_report) + " · " + esc(u.download) + "</a>" : "") + "</div>" : "") +
-        '<div class="card pad"><h2>' + esc(u.privacyTitle) + "</h2>" + paras(tr(lg.privacy, lang)) + "</div>" +
+      '<section class="block"><div class="wrap split tsplit">' +
+        '<div class="card pad"><h2>' + esc(tr(lg.idTitle, lang) || u.legalTitle) + '</h2><dl class="idcard">' + rows.map(([k, v]) => "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>").join("") + "</dl></div>" +
+        '<div class="card pad"><h2>' + esc(tr(lg.docsTitle, lang)) + "</h2><p>" + esc(tr(lg.docsText, lang)) + '</p><ul class="docs">' + docs.map(d => "<li><span>" + esc(tr(d.title, lang)) + "</span>" + (docUrl(d) ? '<a href="' + esc(docUrl(d)) + '" target="_blank" rel="noopener">' + esc(tr(lg.download, lang)) + "</a>" : "<em>" + esc(tr(lg.onRequest, lang)) + "</em>") + "</li>").join("") + "</ul>" +
+          (ask ? '<a class="btn btn-night" href="' + esc(ask) + '">' + esc(tr(lg.askDoc, lang)) + "</a>" : "") + "</div>" +
+      "</div></section>" +
+      '<section class="block soft"><div class="wrap"><div class="a-head rv"><h2>' + esc(tr(x.methodTitle, lang)) + "</h2></div><p class=\"path-t rv\">" + esc(tr(lg.pathText, lang)) + "</p>" +
+        (m.length ? '<ol class="method on-soft rv">' + m.map(k => "<li>" + esc(tr(k, lang)) + "</li>").join("") + "</ol>" : "") +
+        (items.length ? '<ul class="trust rv">' + items.map(i => "<li>" + esc(tr(i, lang)) + "</li>").join("") + "</ul>" : "") + "</div></section>" +
+      '<section class="block"><div class="wrap split tsplit">' +
+        '<div class="card pad"><h2>' + esc(tr(lg.moneyTitle, lang)) + '</h2><p class="money-h">' + esc(tr(lg.moneyHead, lang)) + "</p><p>" + esc(tr(lg.moneyText, lang)) + "</p><h3>" + esc(tr(lg.traceTitle, lang)) + '</h3><ul class="trace">' + (lg.trace || []).map(i => "<li>" + esc(tr(i, lang)) + "</li>").join("") + "</ul><h3>" + esc(tr(lg.oursTitle, lang)) + "</h3><p>" + esc(tr(lg.oursText, lang)) + '</p><a class="alink" href="' + href("ramadan") + '">' + esc(tr(lg.moneyLink, lang)) + '<span aria-hidden="true">' + (lang === "ar" ? "‹" : "›") + "</span></a></div>" +
+        '<div class="card pad"><h2>' + esc(tr(lg.contactTitle, lang)) + "</h2>" + (name ? '<p class="money-h">' + esc(name) + "</p>" + (tr(lg.contactRole, lang) ? "<p>" + esc(tr(lg.contactRole, lang)) + "</p>" : "") : "<p>" + esc(tr(lg.contactText, lang)) + "</p>") +
+          '<ul class="contact-list">' + (s.email ? "<li>" + icon("mail") + "<div><small>" + esc(u.email) + '</small><a href="mailto:' + esc(s.email) + '">' + esc(s.email) + "</a></div></li>" : "") + (s.phone ? "<li>" + icon("phone") + "<div><small>" + esc(u.phone) + '</small><a href="tel:' + esc(s.phone.replace(/\s/g, "")) + '" dir="ltr">' + esc(s.phone) + "</a></div></li>" : "") + "</ul></div>" +
       "</div></section>";
     return layout(c, lang, page, u.transparency, body, tr(lg.intro, lang));
   }
@@ -477,16 +695,24 @@ async function handle(req, res) {
     const c = loadPublic();
     if (p === "/") return send(res, 302, "", { Location: "/" + ((c.site && c.site.defaultLang) || "ar") + "/" });
     if (p === "/admin" || p === "/admin/") return serveStatic(req, res, "admin/index.html") || send(res, 404, "Not found");
+    if (p === "/llms.txt") {
+      const s = c.site || {}, base = safeUrl(s.siteUrl).replace(/\/+$/, "") || ((isHttps(req) ? "https://" : "http://") + req.headers.host), L = k => base + "/en/" + (SLUG[k] || k);
+      const axes = (c.axes || []).map(a => "- " + tr(a.title, "en") + ": " + (c.activities || []).filter(t => t.axis === a.id).map(t => tr(t.title, "en")).join(", ") + ".").join("\n");
+      return send(res, 200, "# " + tr(s.name, "en") + " (" + tr(s.name, "ar") + ", " + tr(s.name, "fr") + ")\n\n> " + tr(c.about && c.about.intro, "en") + " " + tr(c.partners && c.partners.intro, "en") + "\n\n## Areas of work\n" + axes +
+        "\n\n## Pages\n- [About](" + L("about") + ")\n- [What we do](" + L("activities") + ")\n- [From the field](" + L("projects") + ")\n- [" + tr(c.ramadan && c.ramadan.nav, "en") + "](" + L("ramadan") + "): " + tr(c.ramadan && c.ramadan.title, "en") + "\n- [Partners](" + L("partners") + ")\n- [Collaborate](" + L("donate") + ")\n- [FAQ](" + L("faq") + ")\n- [Contact](" + L("contact") + ")" +
+        "\n\n## Contact\n" + [s.email, s.phone, tr(s.address, "en")].filter(Boolean).map(x => "- " + x).join("\n") + "\n\nAlso available in Arabic (" + base + "/ar/) and French (" + base + "/fr/).\n", { "Content-Type": "text/plain; charset=utf-8" });
+    }
     if (p === "/robots.txt") return send(res, 200, "User-agent: *\nDisallow: /admin\nDisallow: /api/\n" + (safeUrl(c.site && c.site.siteUrl) ? "Sitemap: " + safeUrl(c.site.siteUrl).replace(/\/+$/, "") + "/sitemap.xml\n" : ""), { "Content-Type": "text/plain; charset=utf-8" });
     if (p === "/sitemap.xml") {
       const base = safeUrl(c.site && c.site.siteUrl).replace(/\/+$/, "") || ((isHttps(req) ? "https://" : "http://") + req.headers.host);
-      return send(res, 200, '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + LANGS.flatMap(l => PAGES.concat(EXTRA).concat(newsList(c).map(n => "news/" + n.id)).map(pg => "<url><loc>" + esc(base + "/" + l + "/" + pg) + "</loc></url>")).join("") + "</urlset>", { "Content-Type": "application/xml; charset=utf-8" });
+      return send(res, 200, '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + LANGS.flatMap(l => PAGES.concat(EXTRA).concat(newsList(c).map(n => "news/" + n.id)).map(pg => "<url><loc>" + esc(base + "/" + l + "/" + (SLUG[pg] || pg)) + "</loc></url>")).join("") + "</urlset>", { "Content-Type": "application/xml; charset=utf-8" });
     }
     const na = /^\/(ar|fr|en)\/news\/([a-z0-9-]{1,60})\/?$/.exec(p);
     if (na) { const html = render(c, na[1], "news/" + na[2], url.searchParams); if (html) return send(res, 200, html, { "Cache-Control": "public, max-age=0, s-maxage=60, stale-while-revalidate=86400" }); }
     const m = /^\/(ar|fr|en)(?:\/([a-z]*))?\/?$/.exec(p);
     if (m) {
-      const page = m[2] || "";
+      const page = m[2] === "collaborer" ? "donate" : (m[2] || "");
+      if (Object.prototype.hasOwnProperty.call(MOVED, page)) return send(res, 302, "", { Location: "/" + m[1] + "/" + (SLUG[MOVED[page]] || MOVED[page]) });
       if (PAGES.includes(page) || EXTRA.includes(page)) return send(res, 200, render(c, m[1], page, url.searchParams), { "Cache-Control": url.search ? "no-store" : "public, max-age=0, s-maxage=60, stale-while-revalidate=86400" });
     }
     if (serveStatic(req, res, p.replace(/^\/+/, ""))) return;
