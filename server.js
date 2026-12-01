@@ -134,7 +134,7 @@ const ICONS = {
   yt: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.3 4.8 2.7L10 14.7z" fill="currentColor"/>'
 };
 const TAB_ICON = { "": "home", about: "book", ramadan: "moonsm", donate: "mail" };
-const SMALL = new Set(["montagne", "ruelle", "porter2", "village", "remise"]);
+const SMALL = new Set(["montagne", "ruelle", "porter2", "village", "porter"]);
 const srcset = (s, sizes) => { const m = /^\/assets\/img\/terrain\/([\w-]+)\.jpg$/.exec(String(s || "")); return m && SMALL.has(m[1]) ? ' srcset="/assets/img/terrain/' + m[1] + '-m.jpg 720w, ' + s + ' 1200w" sizes="' + (sizes || "(max-width: 800px) 100vw, 50vw") + '"' : ""; };
 const icon = (n, cls) => '<svg class="ico ' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[n] || ICONS.heart) + "</svg>";
 
