@@ -10,6 +10,74 @@
     var b = document.querySelector(".burger"), nav = document.getElementById("nav");
     if (b && nav) b.addEventListener("click", function () { var o = nav.classList.toggle("open"); b.setAttribute("aria-expanded", o ? "true" : "false"); });
 
+
+    /* v2 : onglets « Vous êtes… » */
+    Array.prototype.forEach.call(document.querySelectorAll("[data-tabs]"), function (box) {
+      var tabs = box.querySelectorAll("[role=tab]"), panels = box.querySelectorAll("[role=tabpanel]");
+      var show = function (i, focus) {
+        Array.prototype.forEach.call(tabs, function (t, k) { t.setAttribute("aria-selected", k === i ? "true" : "false"); t.tabIndex = k === i ? 0 : -1; panels[k].hidden = k !== i; });
+        if (focus) tabs[i].focus();
+      };
+      Array.prototype.forEach.call(tabs, function (t, i) {
+        t.addEventListener("click", function () { show(i); });
+        t.addEventListener("keydown", function (e) {
+          var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
+          if (root.dir === "rtl") d = -d; e.preventDefault(); show((i + d + tabs.length) % tabs.length, true);
+        });
+      });
+      show(0);
+    });
+
+    /* v2 : calcul de la part d'un partenaire (page Ramadan) */
+    var calc = document.querySelector("[data-calc]");
+    if (calc) {
+      var range = calc.querySelector("input[type=range]"), price = +calc.getAttribute("data-price"), rate = +calc.getAttribute("data-rate"), stepN = +calc.getAttribute("data-step"),
+          loc = calc.getAttribute("data-loc"), mail = calc.getAttribute("data-mail"), presets = calc.querySelectorAll("[data-n]");
+      var out = function (k) { return calc.querySelector('[data-o="' + k + '"]'); };
+      var fmt = function (n) { try { return Math.round(n).toLocaleString(loc); } catch (e) { return String(Math.round(n)); } };
+      var setN = function (n) {
+        n = Math.max(1, Math.min(+range.max, Math.round(+n) || 1)); range.value = n;
+        var e = n * price / rate; e = e >= 1000 ? Math.round(e / 100) * 100 : e >= 100 ? Math.round(e / 10) * 10 : Math.round(e);
+        out("n").textContent = fmt(n); out("dh").textContent = fmt(n * price); out("eur").textContent = "≈ " + fmt(e);
+        out("fam").textContent = fmt(n); out("pct").textContent = fmt(n / stepN * 100) + " %";
+        if (mail) out("cta").setAttribute("href", mail + encodeURIComponent(" (" + n + ")"));
+        Array.prototype.forEach.call(presets, function (b) { b.setAttribute("aria-pressed", +b.getAttribute("data-n") === n ? "true" : "false"); });
+      };
+      range.addEventListener("input", function () { setN(range.value); });
+      Array.prototype.forEach.call(presets, function (b) { b.addEventListener("click", function () { setN(b.getAttribute("data-n")); }); });
+      setN(range.value);
+    }
+
+    /* v3 : les chiffres de preuve comptent une fois, quand ils entrent à l'écran (600 ms, exception voulue aux durées courtes) */
+    var counts = document.querySelectorAll("[data-count]");
+    if (counts.length && "IntersectionObserver" in window && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      var cio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return; cio.unobserve(e.target);
+          var el = e.target, txt = el.textContent, m = txt.match(/\d+/); if (!m) return;
+          var end = +m[0], t0 = null;
+          var step = function (ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 600), v = Math.round(end * (1 - Math.pow(1 - p, 3))); el.textContent = txt.replace(/\d+/, v); if (p < 1) requestAnimationFrame(step); };
+          requestAnimationFrame(step);
+        });
+      }, { threshold: .6 });
+      Array.prototype.forEach.call(counts, function (el) { cio.observe(el); });
+    }
+
+    /* carte : un lieu de la liste allume son point ; un point ouvre sa fiche */
+    Array.prototype.forEach.call(document.querySelectorAll("[data-field]"), function (f) {
+      var set = function (id, on) { var p = f.querySelector('[data-pin="' + id + '"]'); if (p) p.classList.toggle("on", on); };
+      Array.prototype.forEach.call(f.querySelectorAll("[data-p]"), function (a) {
+        var id = a.getAttribute("data-p");
+        a.addEventListener("mouseenter", function () { set(id, true); }); a.addEventListener("mouseleave", function () { set(id, false); });
+        a.addEventListener("focus", function () { set(id, true); }); a.addEventListener("blur", function () { set(id, false); });
+      });
+      Array.prototype.forEach.call(f.querySelectorAll("[data-pin]"), function (g) {
+        var id = g.getAttribute("data-pin");
+        g.addEventListener("mouseenter", function () { set(id, true); }); g.addEventListener("mouseleave", function () { set(id, false); });
+        g.addEventListener("click", function () { var h = f.getAttribute("data-href"), t = g.getAttribute("data-first"); if (h && t) location.href = h + "#" + t; });
+      });
+    });
+
     /* header shadow once scrolled */
     var top = document.querySelector(".top");
     var onScroll = function () { if (top) top.classList.toggle("scrolled", window.scrollY > 10); };
@@ -133,15 +201,19 @@ document.addEventListener("DOMContentLoaded", function () {
 document.addEventListener("DOMContentLoaded", function () {
   var reduce = document.documentElement.classList.contains("reduce");
 
-  /* headline words rise one after another */
+  /* headline words rise one after another (a title cut into sentences keeps one block per sentence) */
   if (!reduce) document.querySelectorAll(".a-hero h1, .phead h1, .article h1").forEach(function (h) {
-    var words = h.textContent.trim().split(/\s+/);
-    h.textContent = "";
-    words.forEach(function (w, i) {
-      var o = document.createElement("span"), n = document.createElement("span");
-      o.className = "w"; n.className = "wi"; n.style.setProperty("--i", i); n.textContent = w;
-      o.appendChild(n); h.appendChild(o); if (i < words.length - 1) h.appendChild(document.createTextNode(" "));
-    });
+    var parts = h.querySelectorAll(":scope > span.s"), i = 0;
+    var split = function (el) {
+      var words = el.textContent.trim().split(/\s+/);
+      el.textContent = "";
+      words.forEach(function (w, k) {
+        var o = document.createElement("span"), n = document.createElement("span");
+        o.className = "w"; n.className = "wi"; n.style.setProperty("--i", i++); n.textContent = w;
+        o.appendChild(n); el.appendChild(o); if (k < words.length - 1) el.appendChild(document.createTextNode(" "));
+      });
+    };
+    if (parts.length) Array.prototype.forEach.call(parts, split); else split(h);
     h.classList.add("words");
   });
 
