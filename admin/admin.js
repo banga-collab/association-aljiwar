@@ -9,17 +9,67 @@
 
   var TABS = [
     { id: "dashboard", icon: "◫", page: "", label: "Tableau de bord", hint: "Vue d'ensemble du site : ce qui est prêt, ce qui manque, la cagnotte.", custom: true },
+{ id: "ramadan", icon: "☾", page: "ramadan", label: "Ramadan 1448", hint: "Page Ramadan : titre, étapes, calendrier et ce que reçoit le partenaire.", fields: [
+      { obj: "ramadan", k: "nav", label: "Nom dans le menu", type: "ml" },
+      { obj: "ramadan", k: "title", label: "Titre", type: "ml" },
+      { obj: "ramadan", k: "lead", label: "Introduction", type: "mlarea" },
+      { obj: "ramadan", k: "image", label: "Photo principale", type: "image" },
+      { obj: "ramadan", k: "imageCaption", label: "Légende de la photo", type: "ml" },
+      { obj: "ramadan", k: "see", label: "Lien « Voir le projet »", type: "ml" },
+      { section: "Les étapes" },
+      { obj: "ramadan", k: "stepsText", label: "Texte au-dessus des étapes", type: "mlarea" },
+      { obj: "ramadan", k: "steps", label: "Étapes", type: "list", title: function (x) { return "Étape " + (x.n || "?") + " · +" + (x.add || 0) + " familles · " + (x.dh || ""); }, blank: function () { return { n: 0, add: 0, dh: "", who: {} }; }, fields: [
+        { k: "n", label: "Numéro", type: "number" }, { k: "add", label: "Familles ajoutées", type: "number" }, { k: "dh", label: "Montant", hint: "ex. 100 000 DH", type: "text" }, { k: "who", label: "Qui finance", type: "ml" } ] },
+      { obj: "ramadan", k: "stepWord", label: "Mot « Étape »", type: "ml" },
+      { obj: "ramadan", k: "famWord", label: "Mot « familles »", type: "ml" },
+      { obj: "ramadan", k: "famMore", label: "Texte « {n} familles de plus »", hint: "gardez {n}, il est remplacé par le nombre", type: "ml" },
+      { section: "Calendrier" },
+      { obj: "ramadan", k: "cal", label: "Dates", type: "list", title: function (x) { return (x && x[0] && (x[0].fr || x[0].ar)) || ""; }, blank: function () { return [{}, {}]; }, fields: [
+        { k: 0, label: "Date", type: "ml" }, { k: 1, label: "Ce qui se passe", type: "mlarea" } ] },
+      { section: "Ce que reçoit le partenaire (affiché aussi sur la page Collaborer)" },
+      { obj: "ramadan", k: "getTitle", label: "Titre", type: "ml" },
+      { obj: "ramadan", k: "get", label: "Points", type: "list", title: function (x) { return (x && (x.fr || x.ar)) || ""; }, blank: function () { return {}; }, prim: { label: "Texte", type: "mlarea", rows: 2 } }
+    ] },
+    { id: "histoire", icon: "❧", page: "about", label: "Notre histoire", hint: "Page « Notre histoire » : résumé, chapitres, leçons, axes et vision.", fields: [
+      { obj: "lean", k: "story", label: "Résumé de l'histoire", type: "mlarea" },
+      { root: "chapters", label: "Chapitres (frise des années)", type: "list", title: function (x) { return (x.year || "") + " · " + ((x.title && x.title.fr) || ""); }, blank: function () { return { id: "", year: "", title: {}, text: {} }; }, fields: [
+        { k: "year", label: "Année", type: "text" }, { k: "title", label: "Titre", type: "ml" }, { k: "text", label: "Texte", type: "mlarea", rows: 3 } ] },
+      { section: "Ce que dix ans nous ont appris" },
+      { obj: "lean", k: "forcesTitle", label: "Titre", type: "ml" },
+      { obj: "lean", k: "forces", label: "Leçons", type: "list", title: function (x) { return (x.title && x.title.fr) || ""; }, blank: function () { return { title: {}, text: {} }; }, fields: [ { k: "title", label: "Titre", type: "ml" }, { k: "text", label: "Texte", type: "mlarea" } ] },
+      { section: "Les axes et la vision" },
+      { obj: "lean", k: "axesTitle", label: "Titre des axes", type: "ml" },
+      { root: "axes", label: "Axes", type: "list", title: function (x) { return (x.title && x.title.fr) || ""; }, blank: function () { return { id: "", image: "", title: {}, text: {}, caption: {} }; }, fields: [
+        { k: "title", label: "Titre", type: "ml" }, { k: "text", label: "Texte", type: "mlarea" }, { k: "image", label: "Photo", type: "image" } ] },
+      { obj: "lean", k: "visionLabel", label: "Libellé « notre objectif »", type: "ml" },
+      { obj: "lean", k: "vision", label: "Vision", type: "mlarea" },
+      { section: "Photo de la page" },
+      { obj: "lean.aboutFig", k: "image", label: "Photo", type: "image" },
+      { obj: "lean.aboutFig", k: "caption", label: "Légende", type: "ml" }
+    ] },
+    { id: "collaborer", icon: "⇄", page: "collaborer", label: "Collaborer", hint: "Page Collaborer : introduction, étapes d'une collaboration, photo, phrase légale. Les coordonnées viennent de l'onglet Général.", fields: [
+      { obj: "home", k: "cardText", label: "Introduction de la page", type: "mlarea" },
+      { obj: "lean", k: "stepsTitle", label: "Titre « une collaboration en quatre temps »", type: "ml" },
+      { obj: "lean", k: "steps", label: "Étapes d'une collaboration", type: "list", title: function (x) { return (x.title && x.title.fr) || ""; }, blank: function () { return { title: {}, text: {} }; }, fields: [ { k: "title", label: "Titre", type: "ml" }, { k: "text", label: "Texte", type: "mlarea" } ] },
+      { obj: "lean.collabFig", k: "image", label: "Photo de la page", type: "image" },
+      { obj: "lean.collabFig", k: "caption", label: "Légende", type: "ml" },
+      { section: "Phrase de fin (au-dessus des boutons de contact)" },
+      { obj: "trust", k: "legal", label: "Statut légal", type: "mlarea" },
+      { obj: "trust", k: "items", label: "Engagements", hint: "seul le dernier point s'affiche, à la suite du statut légal", type: "list", title: function (x) { return (x && (x.fr || x.ar)) || ""; }, blank: function () { return {}; }, prim: { label: "Texte", type: "mlarea", rows: 2 } }
+    ] },
     { id: "general", icon: "⚙", page: "", label: "Général", hint: "Nom, coordonnées et réseaux. Les champs vides ne s'affichent pas sur le site.", fields: [
       { obj: "site", k: "name", label: "Nom de l'association", type: "ml" },
       { obj: "site", k: "tagline", label: "Slogan", type: "ml" },
       { obj: "site", k: "defaultLang", label: "Langue d'accueil", type: "select", opts: [["ar", "Arabe"], ["fr", "Français"], ["en", "Anglais"]] },
       { obj: "site", k: "phone", label: "Téléphone", type: "text", ph: "+212 6 00 00 00 00" },
+      { obj: "site", k: "phone2", label: "Deuxième téléphone", hint: "facultatif", type: "text" },
       { obj: "site", k: "whatsapp", label: "WhatsApp", hint: "numéro au format international, ex. 212600000000", type: "text" },
       { obj: "site", k: "email", label: "E-mail", type: "text" },
       { obj: "site", k: "address", label: "Adresse", type: "ml" },
       { obj: "contact", k: "hours", label: "Horaires d'accueil", type: "ml" },
       { obj: "site", k: "facebook", label: "Page Facebook (lien)", type: "text", ph: "https://facebook.com/..." },
       { obj: "site", k: "instagram", label: "Instagram (lien)", type: "text", ph: "https://instagram.com/..." },
+      { obj: "site", k: "youtube", label: "YouTube (lien)", type: "text", ph: "https://youtube.com/@..." },
       { obj: "site", k: "mapEmbed", label: "Carte Google Maps", hint: "Google Maps › Partager › Intégrer une carte › copier seulement le lien src=\"https://www.google.com/maps/embed?...\"", type: "text" },
       { obj: "site", k: "siteUrl", label: "Adresse du site", hint: "ex. https://www.al-jiwar.com", type: "text" },
       { obj: "site", k: "analytics", label: "Statistiques de visite (Vercel)", hint: "à activer aussi dans Vercel › Analytics", type: "select", opts: [["on", "Activées"], ["off", "Désactivées"]] }
@@ -128,7 +178,12 @@
   function label(f) { return el("span", { class: "lbl" }, [f.label, f.hint ? el("small", { text: " — " + f.hint }) : null]); }
   function widget(f, obj) {
     var box = el("div", { class: "field" }, [label(f)]);
-    if (f.type === "text") {
+    if (f.type === "number") {
+      box.appendChild(el("input", { type: "number", step: "any", value: obj[f.k] === undefined || obj[f.k] === null ? "" : obj[f.k], placeholder: f.ph || "", oninput: function (e) { var v = e.target.value; obj[f.k] = v === "" ? "" : Number(v); touch(); } }));
+    } else if (f.type === "bool") {
+      var sb = el("select", { onchange: function (e) { obj[f.k] = e.target.value === "1"; touch(); } }, [el("option", { value: "1", text: f.yes || "Oui" }), el("option", { value: "0", text: f.no || "Non" })]);
+      sb.value = obj[f.k] ? "1" : "0"; box.appendChild(sb);
+    } else if (f.type === "text") {
       box.appendChild(el("input", { value: obj[f.k] || "", placeholder: f.ph || "", oninput: function (e) { obj[f.k] = e.target.value; touch(); } }));
     } else if (f.type === "select") {
       var s = el("select", { onchange: function (e) { obj[f.k] = e.target.value; touch(); } }, f.opts.map(function (o) { return el("option", { value: o[0], text: o[1] }); }));
@@ -164,20 +219,20 @@
       zone.addEventListener("drop", function (e) { e.preventDefault(); zone.classList.remove("over"); upload(e.dataTransfer.files[0]); });
       box.appendChild(zone);
     } else if (f.type === "list") {
-      var arr = f.root ? data[f.root] : (obj[f.k] = Array.isArray(obj[f.k]) ? obj[f.k] : []);
+      var arr = f._arr || (f.root ? data[f.root] : (obj[f.k] = Array.isArray(obj[f.k]) ? obj[f.k] : []));
       var wrap = el("div");
       var draw = function (openIdx) {
         wrap.innerHTML = "";
         arr.forEach(function (item, i) {
-          var t = el("span", { class: "t", text: (f.title(item) || "").trim() || "(sans titre)" });
+          var t = el("span", { class: "t", text: (f.title(item, i) || "").trim() || "(sans titre)" });
           var tools = el("span", { class: "tools" }, [
             el("button", { class: "btn small", type: "button", title: "Monter", text: "↑", onclick: function (e) { e.preventDefault(); if (i > 0) { arr.splice(i - 1, 0, arr.splice(i, 1)[0]); touch(); draw(i - 1); } } }),
             el("button", { class: "btn small", type: "button", title: "Descendre", text: "↓", onclick: function (e) { e.preventDefault(); if (i < arr.length - 1) { arr.splice(i + 1, 0, arr.splice(i, 1)[0]); touch(); draw(i + 1); } } }),
             el("button", { class: "btn small danger", type: "button", title: "Supprimer", text: "✕", onclick: function (e) { e.preventDefault(); if (confirm("Supprimer « " + t.textContent + " » ?")) { arr.splice(i, 1); touch(); draw(); } } })
           ]);
-          var body = el("div", { class: "body" }, f.fields.map(function (sf) { return widget(sf, item); }));
-          body.addEventListener("input", function () { t.textContent = (f.title(item) || "").trim() || "(sans titre)"; });
-          var pic = item.image || item.logo || "", th = el("span", { class: "thumb", text: pic ? "" : String(i + 1) });
+          var body = el("div", { class: "body" }, f.prim ? [widget(Object.assign({}, f.prim, { k: i }), arr)] : f.fields.map(function (sf) { return widget(sf, item); }));
+          body.addEventListener("input", function () { t.textContent = (f.title(arr[i], i) || "").trim() || "(sans titre)"; });
+          var pic = (item && (item.image || item.logo)) || "", th = el("span", { class: "thumb", text: pic ? "" : String(i + 1) });
           if (pic) th.style.backgroundImage = "url(\"" + String(pic).replace(/"/g, "") + "\")";
           wrap.appendChild(el("details", { class: "item", open: i === openIdx ? "" : null }, [el("summary", {}, [el("span", { class: "chev", text: "›" }), th, t, tools]), body]));
         });
@@ -223,7 +278,13 @@
     var p = $("#panel"); p.innerHTML = ""; p.style.animation = "none"; void p.offsetWidth; p.style.animation = "";
     if (t.custom) { dashboard(p); return; }
     var box = el("div", { class: "box" });
-    t.fields.forEach(function (f) { if (f.obj && (!data[f.obj] || typeof data[f.obj] !== "object")) data[f.obj] = {}; if (f.root && !Array.isArray(data[f.root])) data[f.root] = []; box.appendChild(widget(f, f.obj ? data[f.obj] : data)); });
+    var objAt = function (path) { var o = data; path.split(".").forEach(function (p) { if (!o[p] || typeof o[p] !== "object" || Array.isArray(o[p])) o[p] = {}; o = o[p]; }); return o; };
+    var rootAt = function (path) { var parts = path.split("."), last = parts.pop(), o = parts.length ? objAt(parts.join(".")) : data; if (!Array.isArray(o[last])) o[last] = []; return o[last]; };
+    t.fields.forEach(function (f) {
+      if (f.section) { box.appendChild(el("h3", { class: "sect", text: f.section })); return; }
+      if (f.root) { var arr0 = rootAt(f.root); box.appendChild(widget(Object.assign({}, f, { root: null, _arr: arr0 }), data)); return; }
+      box.appendChild(widget(f, f.obj ? objAt(f.obj) : data));
+    });
     p.appendChild(box);
   }
 
