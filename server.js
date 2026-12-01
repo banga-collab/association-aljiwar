@@ -12,7 +12,7 @@ const SERVERLESS = !!process.env.VERCEL;
 const LANGS = ["ar", "fr", "en"];
 const PAGES = ["", "about", "activities", "projects", "news", "partners", "donate", "contact"];
 const EXTRA = ["faq", "transparency"];                       // reachable from the footer, not in the top menu
-const DEFAULT_URL = process.env.SITE_URL || "https://association-aljiwar.vercel.app";
+const DEFAULT_URL = process.env.SITE_URL || "https://www.al-jiwar.com";
 const LANG_NAMES = { ar: "العربية", fr: "Français", en: "English" };
 const LOCALES = { ar: "ar_MA", fr: "fr_FR", en: "en_US" };
 

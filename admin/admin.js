@@ -21,7 +21,7 @@
       { obj: "site", k: "facebook", label: "Page Facebook (lien)", type: "text", ph: "https://facebook.com/..." },
       { obj: "site", k: "instagram", label: "Instagram (lien)", type: "text", ph: "https://instagram.com/..." },
       { obj: "site", k: "mapEmbed", label: "Carte Google Maps", hint: "Google Maps › Partager › Intégrer une carte › copier seulement le lien src=\"https://www.google.com/maps/embed?...\"", type: "text" },
-      { obj: "site", k: "siteUrl", label: "Adresse du site", hint: "ex. https://association-aljiwar.vercel.app", type: "text" },
+      { obj: "site", k: "siteUrl", label: "Adresse du site", hint: "ex. https://www.al-jiwar.com", type: "text" },
       { obj: "site", k: "analytics", label: "Statistiques de visite (Vercel)", hint: "à activer aussi dans Vercel › Analytics", type: "select", opts: [["on", "Activées"], ["off", "Désactivées"]] }
     ] },
     { id: "home", icon: "⌂", page: "", label: "Accueil", fields: [
