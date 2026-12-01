@@ -2811,11 +2811,11 @@
       }
     },
     "collabFig": {
-      "image": "/assets/img/terrain/remise.jpg",
+      "image": "/assets/img/terrain/porter.jpg",
       "caption": {
-        "fr": "Février 2020, commune d'Askaouen : une couverture remise en main propre.",
-        "ar": "فبراير 2020، جماعة أسكاون: غطاء يُسلَّم يداً بيد.",
-        "en": "February 2020, Askaouen: a blanket handed over in person."
+        "fr": "Le chargement d'une caravane.",
+        "ar": "شحن قافلة.",
+        "en": "Loading a caravan."
       }
     }
   }
