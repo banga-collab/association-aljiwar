@@ -554,7 +554,17 @@
         "ar": "الجماعة والسلطة المحلية",
         "fr": "La commune et l'autorité locale",
         "en": "The commune and the local authority"
-      }
+      },
+      "gallery": [
+        {
+          "image": "/assets/img/terrain/equipe.jpg",
+          "caption": {}
+        },
+        {
+          "image": "/assets/img/terrain/benevole.jpg",
+          "caption": {}
+        }
+      ]
     },
     {
       "id": "ramadan-2024-2025",
@@ -619,7 +629,17 @@
         "ar": "كل سنة",
         "fr": "Chaque année",
         "en": "Every year"
-      }
+      },
+      "gallery": [
+        {
+          "image": "/assets/img/terrain/panier.jpg",
+          "caption": {}
+        },
+        {
+          "image": "/assets/img/terrain/benevole.jpg",
+          "caption": {}
+        }
+      ]
     },
     {
       "id": "sante-2016-2019",
@@ -819,7 +839,21 @@
         "ar": "",
         "fr": "",
         "en": ""
-      }
+      },
+      "gallery": [
+        {
+          "image": "/assets/img/terrain/ecole.jpg",
+          "caption": {}
+        },
+        {
+          "image": "/assets/img/terrain/fresque.jpg",
+          "caption": {}
+        },
+        {
+          "image": "/assets/img/terrain/meres.jpg",
+          "caption": {}
+        }
+      ]
     },
     {
       "id": "caravane-2",
@@ -891,7 +925,29 @@
         "fr": "",
         "en": ""
       },
-      "featured": true
+      "featured": true,
+      "gallery": [
+        {
+          "image": "/assets/img/terrain/caravane.jpg",
+          "caption": {}
+        },
+        {
+          "image": "/assets/img/terrain/carton.jpg",
+          "caption": {}
+        },
+        {
+          "image": "/assets/img/terrain/panier-remis.jpg",
+          "caption": {}
+        },
+        {
+          "image": "/assets/img/terrain/convoi-neige.jpg",
+          "caption": {}
+        },
+        {
+          "image": "/assets/img/terrain/porteurs-neige.jpg",
+          "caption": {}
+        }
+      ]
     },
     {
       "id": "caravane-3",
@@ -996,7 +1052,17 @@
         "fr": "",
         "en": ""
       },
-      "featured": false
+      "featured": false,
+      "gallery": [
+        {
+          "image": "/assets/img/terrain/porter.jpg",
+          "caption": {}
+        },
+        {
+          "image": "/assets/img/terrain/remise.jpg",
+          "caption": {}
+        }
+      ]
     },
     {
       "id": "seisme-2023",
@@ -1063,7 +1129,29 @@
         "ar": "",
         "fr": "",
         "en": ""
-      }
+      },
+      "gallery": [
+        {
+          "image": "/assets/img/terrain/seisme.jpg",
+          "caption": {}
+        },
+        {
+          "image": "/assets/img/terrain/sentier-soldats.jpg",
+          "caption": {}
+        },
+        {
+          "image": "/assets/img/terrain/tente-tri.jpg",
+          "caption": {}
+        },
+        {
+          "image": "/assets/img/terrain/tente-benevoles.jpg",
+          "caption": {}
+        },
+        {
+          "image": "/assets/img/terrain/dechargement.jpg",
+          "caption": {}
+        }
+      ]
     },
     {
       "id": "ramadan-1448",

@@ -271,7 +271,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var show = function (i) {
       cur = (i + items.length) % items.length;
       var src = items[cur].querySelector("img"), fc = items[cur].querySelector("figcaption");
-      im.src = src.currentSrc || src.src; im.alt = src.alt; cap.textContent = fc ? fc.textContent : "";
+      im.src = src.getAttribute("src") || src.currentSrc; im.alt = src.alt; cap.textContent = fc ? fc.textContent : "";
     };
     items.forEach(function (it, i) {
       it.tabIndex = 0; it.setAttribute("role", "button");

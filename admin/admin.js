@@ -124,7 +124,9 @@
     { id: "projects", icon: "◆", page: "projects", label: "Projets", fields: [
       { root: "projects", label: "Projets", type: "list", title: function (x) { return (x.title && x.title.fr) + " · " + ((STATUS.filter(function (s) { return s[0] === x.status; })[0] || [0, ""])[1]); }, blank: function () { return { id: "", status: "current", image: "", title: {}, text: {}, needs: {} }; }, fields: [
         { k: "title", label: "Titre", type: "ml" }, { k: "status", label: "État", type: "select", opts: STATUS }, { k: "icon", label: "Icône (si pas de photo)", type: "select", opts: ICONS },
-        { k: "text", label: "Description", type: "mlarea", rows: 4 }, { k: "needs", label: "Besoins", hint: "facultatif", type: "ml" }, { k: "image", label: "Photo", type: "image" } ] }
+        { k: "text", label: "Description", type: "mlarea", rows: 4 }, { k: "needs", label: "Besoins", hint: "facultatif", type: "ml" }, { k: "image", label: "Photo", type: "image" },
+        { k: "gallery", label: "Galerie de la page du projet", hint: "de 2 à 6 photos, la première s'affiche en grand", type: "list", title: function (x) { return (x.caption && x.caption.fr) || String(x.image || "").split("/").pop(); }, blank: function () { return { image: "", caption: {} }; }, fields: [
+          { k: "image", label: "Photo", type: "image" }, { k: "caption", label: "Légende", hint: "facultatif, visible quand la photo est agrandie", type: "ml" } ] } ] }
     ] },
     { id: "news", icon: "✎", page: "news", label: "Actualités", hint: "Articles courts : distribution, ftour, partenariat… Les plus récents s'affichent en premier (selon la date).", fields: [
       { root: "news", label: "Articles", type: "list", title: function (x) { return (x.date || "") + " · " + ((x.title && x.title.fr) || ""); }, blank: function () { return { id: "", date: new Date().toISOString().slice(0, 10), image: "", title: {}, text: {} }; }, fields: [
