@@ -1,0 +1,193 @@
+/* Association Al Jiwar — futuristic layer (on top of site.css + taste.css)
+   Frosted glass, brand aurora, gradient type, light that follows the pointer, things that arrive as you scroll.
+   Light by default, deep night in dark mode. Everything rests under prefers-reduced-motion. */
+
+:root {
+  --fx-bg: #f4f7fb;
+  --fx-a1: rgba(19, 126, 173, .20);   /* brand blue */
+  --fx-a2: rgba(95, 184, 224, .22);   /* sky */
+  --fx-a3: rgba(242, 156, 43, .16);   /* orange */
+  --fx-glass: rgba(255, 255, 255, .62);
+  --fx-glass-2: rgba(255, 255, 255, .78);
+  --fx-edge: rgba(255, 255, 255, .85);
+  --fx-line: rgba(10, 63, 89, .10);
+  --fx-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 20px 50px -28px rgba(10, 63, 89, .35);
+  --fx-spot: rgba(19, 126, 173, .16);
+  --fx-grad: linear-gradient(120deg, #0a3f59 0%, #137ead 55%, #2a9bd0 100%);
+  --fx-warm: linear-gradient(120deg, #f29c2b, #ffb94f 60%, #f6c768);
+  --fx-ease: cubic-bezier(.16, 1, .3, 1);
+}
+[data-theme="dark"] {
+  --fx-bg: #04080e;
+  --fx-a1: rgba(19, 126, 173, .34);
+  --fx-a2: rgba(95, 184, 224, .18);
+  --fx-a3: rgba(242, 156, 43, .14);
+  --fx-glass: rgba(255, 255, 255, .045);
+  --fx-glass-2: rgba(255, 255, 255, .07);
+  --fx-edge: rgba(255, 255, 255, .10);
+  --fx-line: rgba(255, 255, 255, .09);
+  --fx-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 24px 60px -30px rgba(0, 0, 0, .8);
+  --fx-spot: rgba(95, 184, 224, .16);
+  --fx-grad: linear-gradient(120deg, #ffffff 0%, #bfe6f7 45%, #5fb8e0 100%);
+  --bg: #04080e; --soft: rgba(255, 255, 255, .03); --surface: rgba(255, 255, 255, .05);
+}
+
+/* ---------- the ground: a slow aurora and a faint grid ---------- */
+html { background: var(--fx-bg); }
+body { background: transparent; position: relative; isolation: isolate; }
+body::before {
+  content: ""; position: fixed; inset: -20vmax; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(38vmax 32vmax at 12% 8%, var(--fx-a1), transparent 70%),
+    radial-gradient(34vmax 30vmax at 88% 18%, var(--fx-a2), transparent 70%),
+    radial-gradient(30vmax 26vmax at 70% 92%, var(--fx-a3), transparent 70%),
+    radial-gradient(28vmax 24vmax at 18% 80%, var(--fx-a2), transparent 70%);
+  filter: blur(10px) saturate(120%);
+  animation: fx-aurora 28s var(--fx-ease) infinite alternate;
+}
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(var(--fx-line) 1px, transparent 1px), linear-gradient(90deg, var(--fx-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 10%, transparent 75%);
+  opacity: .55;
+}
+@keyframes fx-aurora {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  50% { transform: translate3d(3vmax, -2vmax, 0) rotate(6deg) scale(1.06); }
+  100% { transform: translate3d(-3vmax, 2vmax, 0) rotate(-4deg) scale(1.03); }
+}
+
+/* sections lose their flat greys: the aurora shows through, a thin glass where a section needs a ground */
+.block, .a-sec, .a-hero, .phead-wrap { background: transparent !important; }
+.block.soft, .a-sec.soft, .a-end, main > .a-sec.m-night {
+  background: linear-gradient(180deg, transparent, var(--fx-glass) 18%, var(--fx-glass) 82%, transparent) !important;
+}
+.foot { background: transparent; border-top: 1px solid var(--fx-line); position: relative; }
+.foot::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, transparent, #137ead, #f29c2b, transparent); opacity: .6; }
+
+/* ---------- header: deep glass, a light hairline, the scroll progress ---------- */
+.top { background: color-mix(in oklab, var(--fx-bg) 62%, transparent) !important; backdrop-filter: saturate(180%) blur(22px); -webkit-backdrop-filter: saturate(180%) blur(22px); border-bottom: 1px solid var(--fx-line) !important; }
+.fx-progress { position: fixed; inset: 0 0 auto; height: 2px; z-index: 60; pointer-events: none; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, #137ead, #5fb8e0 50%, #f29c2b); box-shadow: 0 0 12px rgba(95, 184, 224, .7); }
+[dir="rtl"] .fx-progress { transform-origin: 100% 50%; }
+.pill-nav a[aria-current] { box-shadow: none !important; position: relative; }
+.pill-nav a[aria-current]::after { content: ""; position: absolute; inset: auto 18% -3px; height: 2px; border-radius: 2px; background: var(--fx-warm); box-shadow: 0 0 10px rgba(242, 156, 43, .8); }
+
+/* ---------- type: gradient display, a technical label ---------- */
+:is(main h1, main h2):not(.rm-hero *):not(.mo-ph *):not(.a-end *) {
+  background: var(--fx-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  letter-spacing: -.035em;
+}
+[lang="ar"] :is(main h1, main h2) { letter-spacing: 0; }
+.a-hero-text .a-title { font-size: clamp(2.6rem, 5.6vw, 4.8rem); line-height: 1.02; font-weight: 600; }
+[lang="ar"] .a-hero-text .a-title { line-height: 1.3; }
+.pill-label, .proj-y, .act-also, .one-goals li, .proj-facts h2 {
+  font-feature-settings: "tnum" 1;
+}
+.pill-label { display: inline-flex; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: .16em; font-size: .74rem; font-weight: 600; color: var(--orange-t); }
+[lang="ar"] .pill-label { letter-spacing: 0; text-transform: none; font-size: .9rem; }
+.pill-label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #f29c2b; box-shadow: 0 0 0 4px rgba(242, 156, 43, .18), 0 0 14px rgba(242, 156, 43, .9); animation: fx-pulse 2.4s ease-in-out infinite; }
+@keyframes fx-pulse { 50% { box-shadow: 0 0 0 7px rgba(242, 156, 43, 0), 0 0 18px rgba(242, 156, 43, .5); } }
+.proj-y { background: var(--fx-warm); -webkit-background-clip: text; background-clip: text; color: transparent !important; text-shadow: none; font-weight: 700; }
+
+/* ---------- glass surfaces with a light that follows the pointer ---------- */
+.act-card, .card, .proj-facts, .proj-nav-a, .split > div:first-child:not(.media), .door.d2, .forces li, .act-mini li, .rm-cal li, .one-goals li {
+  --mx: 50%; --my: 50%;
+}
+.act-card, .card, .proj-facts, .proj-nav-a, .split > div:first-child:not(.media) {
+  background: var(--fx-glass) !important; border: 1px solid var(--fx-edge) !important;
+  box-shadow: var(--fx-shadow); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+  position: relative; overflow: hidden;
+}
+.act-card::before, .card::before, .proj-facts::before, .proj-nav-a::before, .split > div:first-child:not(.media)::before, .proj-row::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s var(--fx-ease);
+  background: radial-gradient(420px circle at var(--mx) var(--my), var(--fx-spot), transparent 60%);
+}
+:is(.act-card, .card, .proj-facts, .proj-nav-a, .split > div:first-child:not(.media), .proj-row):hover::before { opacity: 1; }
+.act-card:hover, .proj-nav-a:hover { border-color: color-mix(in oklab, #5fb8e0 55%, transparent) !important; }
+.act-body .icon-dot, .act-mini .icon-dot, .icon-dot { background: var(--fx-glass-2) !important; box-shadow: 0 0 0 1px var(--fx-edge), 0 8px 24px -10px rgba(19, 126, 173, .6); color: #137ead; }
+[data-theme="dark"] .icon-dot { color: #7fd0f2; }
+
+/* the four lessons and the steps: lit top edges */
+.forces li { border-top: 0 !important; position: relative; padding-top: 1.1rem !important; }
+.forces li::after { content: ""; position: absolute; inset: 0 0 auto; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #f29c2b, rgba(242, 156, 43, 0)); box-shadow: 0 0 12px rgba(242, 156, 43, .6); transform-origin: 0 50%; }
+[dir="rtl"] .forces li::after { background: linear-gradient(270deg, #f29c2b, rgba(242, 156, 43, 0)); transform-origin: 100% 50%; }
+
+/* projects: a timeline with a glowing spine */
+.proj-list { border-top: 0 !important; position: relative; }
+.proj-row { border-bottom: 1px solid var(--fx-line) !important; border-radius: 18px; padding-inline: 18px !important; overflow: hidden; }
+.proj-row:hover { background: var(--fx-glass) !important; }
+
+/* photographs: a fine lit edge */
+:is(.act-card figure, .proj-pic, .lean-fig, .proj-fig2, .media, .door.d1, .rm-fig, .mo-pc__visuals, .mo-ph__pic) { box-shadow: 0 0 0 1px var(--fx-edge), 0 30px 60px -35px rgba(10, 63, 89, .55); }
+
+/* ---------- buttons: warm light, a shine, a magnetic pull (JS) ---------- */
+.btn-orange { background: var(--fx-warm) !important; color: #1d1d1f !important; box-shadow: 0 10px 30px -10px rgba(242, 156, 43, .75), 0 0 0 1px rgba(255, 255, 255, .35) inset; position: relative; overflow: hidden; }
+.btn-orange::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .55) 50%, transparent 70%); transform: translateX(-120%); transition: transform .8s var(--fx-ease); }
+.btn-orange:hover::after { transform: translateX(120%); }
+.btn-line { border: 1px solid var(--fx-edge) !important; background: var(--fx-glass) !important; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.fx .btn { transition: transform .35s var(--fx-ease), box-shadow .3s, background .2s; will-change: transform; }
+
+/* ---------- hero: particles, a tilting pair of cards, a title that resolves ---------- */
+.a-hero { position: relative; }
+.fx-net { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .9; }
+.a-hero > .wrap { position: relative; z-index: 1; }
+.doors { perspective: 1100px; }
+.doors > * { transition: transform .6s var(--fx-ease); transform-style: preserve-3d; }
+.fx .doors .door.d1 { transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)) translateZ(0); }
+.fx .doors .door.d2 { transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)) translateZ(30px); }
+.door.d2 { border: 1.5px solid rgba(242, 156, 43, .6) !important; background: var(--fx-glass) !important; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 0 40px -12px rgba(242, 156, 43, .6), var(--fx-shadow); }
+.fx .a-title .s { display: inline-block; opacity: 0; filter: blur(14px); transform: translateY(.4em); transition: opacity 1s var(--fx-ease), filter 1.1s var(--fx-ease), transform 1.1s var(--fx-ease); transition-delay: calc(var(--i, 0) * 160ms + 120ms); }
+.fx.fx-ready .a-title .s { opacity: 1; filter: none; transform: none; }
+
+/* Ramadan's own ground: a moving mesh in the brand night */
+.rm-hero { position: relative; overflow: hidden; background: #062f42 !important; }
+.rm-hero::before { content: ""; position: absolute; inset: -30%; background: radial-gradient(40% 50% at 20% 30%, rgba(95, 184, 224, .45), transparent 70%), radial-gradient(35% 45% at 80% 70%, rgba(242, 156, 43, .35), transparent 70%), radial-gradient(30% 40% at 60% 10%, rgba(19, 126, 173, .6), transparent 70%); animation: fx-aurora 18s ease-in-out infinite alternate; pointer-events: none; }
+.rm-hero > .wrap { position: relative; }
+
+/* ---------- arriving with the scroll (JS adds .fx and [data-fx]) ---------- */
+.fx [data-fx] { opacity: 0; transform: translateY(34px) scale(.985); filter: blur(10px); transition: opacity 1s var(--fx-ease), transform 1.1s var(--fx-ease), filter 1s var(--fx-ease); transition-delay: calc(var(--i, 0) * 90ms); }
+.fx [data-fx].fx-on { opacity: 1; transform: none; filter: none; }
+.fx [data-fx="wipe"] { opacity: 1; filter: none; transform: none; clip-path: inset(12% 12% 12% 12% round 24px); transition: clip-path 1.4s var(--fx-ease); }
+.fx [data-fx="wipe"].fx-on { clip-path: inset(0 0 0 0 round 0px); }
+.fx [data-fx="wipe"] img { transform: scale(1.18); transition: transform 1.8s var(--fx-ease); }
+.fx [data-fx="wipe"].fx-on img { transform: none; }
+.fx .forces li[data-fx]::after { transform: scaleX(0); transition: transform 1.2s var(--fx-ease) .3s; }
+.fx .forces li[data-fx].fx-on::after { transform: scaleX(1); }
+
+/* the pointer's aura (desktop only) */
+.fx-aura { position: fixed; left: 0; top: 0; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; pointer-events: none; z-index: -1; background: radial-gradient(circle, rgba(95, 184, 224, .20), transparent 62%); transform: translate3d(var(--ax, -999px), var(--ay, -999px), 0); }
+[data-theme="dark"] .fx-aura { background: radial-gradient(circle, rgba(95, 184, 224, .16), rgba(242, 156, 43, .05) 40%, transparent 65%); }
+
+/* ---------- small screens: lighter glass, no aura ---------- */
+@media (max-width: 760px) {
+  body::after { background-size: 40px 40px; }
+  .act-card, .card, .proj-facts, .proj-nav-a, .split > div:first-child:not(.media) { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--fx-glass-2) !important; }
+  [data-theme="dark"] :is(.act-card, .card, .proj-facts, .proj-nav-a, .split > div:first-child:not(.media)) { background: rgba(255, 255, 255, .05) !important; }
+  .fx-aura { display: none; }
+  .tabbar { background: color-mix(in oklab, var(--fx-bg) 80%, transparent) !important; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+}
+
+/* ---------- reduced motion: the look stays, nothing moves ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body::before, .rm-hero::before, .pill-label::before { animation: none; }
+  .fx [data-fx], .fx [data-fx="wipe"], .fx [data-fx] img, .fx .a-title .s { opacity: 1 !important; filter: none !important; transform: none !important; clip-path: none !important; transition: none !important; }
+  .fx-net, .fx-aura { display: none; }
+  .btn-orange::after { display: none; }
+}
+
+/* gradient text survives the per-sentence animation: each sentence carries its own clip */
+.a-title .s { background: var(--fx-grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
+
+/* hero title: solid ink, the second sentence in the brand gradient (clip on the span only) */
+main h1.a-title { background: none !important; color: var(--ink) !important; -webkit-background-clip: border-box; background-clip: border-box; }
+.a-title .s { background: none; color: var(--ink); -webkit-background-clip: border-box; background-clip: border-box; }
+.a-title .s + .s { background: var(--fx-grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.fx.fx-ready .a-title .s + .s { filter: none; }
+/* the pair of hero cards tilts flat (no 3D layers: they hid the glass card) */
+.doors > * { transform-style: flat; }
+.fx .doors .door.d1, .fx .doors .door.d2 { transform: perspective(1100px) rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); }
+.rm-hero .pill-label { color: #ffc56b; }
+.rm-hero h2 { color: #fff; }
+.btn-line { border-radius: 980px; }
