@@ -191,3 +191,46 @@ main h1.a-title { background: none !important; color: var(--ink) !important; -we
 .rm-hero .pill-label { color: #ffc56b; }
 .rm-hero h2 { color: #fff; }
 .btn-line { border-radius: 980px; }
+
+/* ---------- mobile: a shorter page (the essentials stay, the rest swipes or opens on its own page) ---------- */
+@media (max-width: 760px) {
+  /* story: the intro and the first paragraph; the photographs are carried by the axes and activities */
+  #histoire .split > .media, #histoire .split > div > p:nth-of-type(n+2) { display: none; }
+  #histoire .split > div:first-child { padding: 24px !important; }
+  .lean-figwrap { display: none; }
+  .axes-pc:not(.is-live) .mo-pc__visual { display: none; }
+  .axes-pc:not(.is-live) { min-height: 0 !important; }
+  .statement .mo-wh__text { font-size: 1.55rem; }
+  .one-goals { grid-template-columns: 1fr 1fr; gap: 10px 14px; font-size: .9rem; margin-top: 20px; }
+  main .block, main .a-sec { padding-block: 40px; }
+
+  /* activities: the four cards swipe sideways, the others in two short columns */
+  .act-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: -20px; padding: 4px 20px 14px; scrollbar-width: none; }
+  .act-grid::-webkit-scrollbar { display: none; }
+  .act-grid > li { flex: 0 0 78%; scroll-snap-align: center; }
+  .act-card figure { aspect-ratio: 16 / 10; }
+  .act-body { padding: 16px; }
+  .act-body p + p { display: none; }
+  .act-also { margin: 22px 0 12px; }
+  .act-mini { grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+  .act-mini p { display: none; }
+  .act-mini .icon-dot { width: 32px; height: 32px; }
+  .act-mini h4 { font-size: .92rem; margin-top: 5px; }
+
+  /* projects: a compact list — year, title, place; the whole story is one tap away */
+  .proj-row, .proj-row.has-pic { grid-template-columns: 52px minmax(0, 1fr) 76px !important; gap: 12px !important; padding: 14px 6px !important; align-items: center; }
+  .proj-row:not(.has-pic) { grid-template-columns: 52px minmax(0, 1fr) !important; }
+  .proj-y { font-size: 1rem; }
+  .proj-txt h3 { font-size: 1rem; margin: 0 0 2px; line-height: 1.3; }
+  .proj-meta { font-size: .8rem; margin: 0; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .proj-txt > p:not(.proj-meta), .proj-more { display: none !important; }
+  .proj-row.has-pic .proj-pic { grid-column: 3 !important; aspect-ratio: 1; border-radius: 12px; }
+  .one-head { margin-bottom: 20px; gap: 8px; }
+  .one-head p { font-size: 1rem; }
+
+  /* Ramadan steps: the same photo chapters over a shorter scroll */
+  .rm-chapters.is-live { height: calc(2.4 * 100svh) !important; }
+}
+@media (max-width: 760px) {
+  .fx [data-fx] { filter: none; transform: translateY(18px); transition-duration: .6s, .7s, 0s; }
+}
