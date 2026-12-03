@@ -234,3 +234,17 @@ main h1.a-title { background: none !important; color: var(--ink) !important; -we
 @media (max-width: 760px) {
   .fx [data-fx] { filter: none; transform: translateY(18px); transition-duration: .6s, .7s, 0s; }
 }
+
+/* mobile hero: the full-screen photograph comes back, with its own night gradient and white title */
+@media (max-width: 760px) {
+  main > .a-hero { background: #062636 var(--hero) 62% 30% / cover no-repeat !important; }
+  .a-hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(80% 50% at 85% 0%, rgba(95, 184, 224, .35), transparent 70%); pointer-events: none; }
+  .a-hero .fx-net { opacity: .55; z-index: 1; }
+  .a-hero > .wrap { z-index: 2; }
+  main h1.a-title, .a-title .s { color: #fff !important; }
+  .a-title .s + .s { background: linear-gradient(120deg, #ffffff, #bfe6f7 50%, #ffc56b) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; }
+  .a-hero .a-sub { color: rgba(255, 255, 255, .92) !important; }
+  .a-hero .btn-line { color: #fff !important; background: rgba(255, 255, 255, .12) !important; border-color: rgba(255, 255, 255, .35) !important; }
+  main > .a-sec.m-night { background: #062636 !important; }
+  main > .a-sec.m-night h2 { background: none !important; color: #fff !important; }
+}
