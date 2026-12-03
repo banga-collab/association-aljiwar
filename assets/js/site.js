@@ -85,6 +85,19 @@
     var onScroll = function () { if (top) top.classList.toggle("scrolled", window.scrollY > 10); };
     window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
+    /* arriving on a #section: the scroll moments change the page height while they start, so land again once they have */
+    if (location.hash.length > 1) window.addEventListener("load", function () { setTimeout(function () { var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView({ behavior: "instant", block: "start" }); }, 700); });
+
+    /* one page: the menu marks the section on screen, and a menu tap closes the mobile menu */
+    var secLinks = document.querySelectorAll("a[data-sec]");
+    if (secLinks.length && "IntersectionObserver" in window) {
+      var mark = function (id) { secLinks.forEach(function (l) { if (l.getAttribute("data-sec") === id) l.setAttribute("aria-current", "page"); else l.removeAttribute("aria-current"); }); };
+      var ids = []; secLinks.forEach(function (l) { var id = l.getAttribute("data-sec"); if (ids.indexOf(id) < 0 && document.getElementById(id)) ids.push(id); });
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); }); }, { rootMargin: "-45% 0px -50% 0px" });
+      ids.forEach(function (id) { io.observe(document.getElementById(id)); });
+      secLinks.forEach(function (l) { l.addEventListener("click", function () { var n = document.getElementById("nav"), b = document.querySelector(".burger"); if (n && n.classList.contains("open")) { n.classList.remove("open"); if (b) b.setAttribute("aria-expanded", "false"); document.body.classList.remove("nav-open"); } }); });
+    }
+
     /* reveal on scroll (staggered with --d) */
     var items = document.querySelectorAll(".rv");
     if (!reduce && "IntersectionObserver" in window) {

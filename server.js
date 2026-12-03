@@ -10,12 +10,15 @@ const DATA_FILE = path.join(ROOT, "data", "content.json");
 const UPLOADS = path.join(ROOT, "assets", "uploads");
 const SERVERLESS = !!process.env.VERCEL;
 const LANGS = ["ar", "fr", "en"];
-const PAGES = ["", "about", "ramadan", "donate"];
-const NAV = ["", "about", "ramadan", "donate"];   // menu du haut
+const PAGES = [""];
+const NAV = ["", "about", "activities", "projects", "ramadan", "donate"];   // menu du haut : les sections de la page unique
+const TABS = ["", "activities", "projects", "ramadan", "donate"];           // barre du bas sur mobile
+const ANCHOR = { "": "top", about: "histoire", activities: "activites", projects: "projets", ramadan: "ramadan", donate: "collaborer" };
+const sec = (lang, p) => "/" + lang + "/" + (p ? "#" + (ANCHOR[p] || p) : "");
 const SLUG = { donate: "collaborer" };                       // adresse publique d'une page
 const EXTRA = [];
-const MOVED = { activities: "about", projects: "about", transparency: "donate", contact: "donate", faq: "donate", partners: "donate", news: "" };   // anciennes pages, renvoyées vers les quatre pages
-const FOOT = ["", "about", "ramadan", "donate"];                       // reachable from the footer, not in the top menu
+const MOVED = { about: "about", histoire: "about", activities: "activities", activites: "activities", projects: "projects", projets: "projects", ramadan: "ramadan", donate: "donate", transparency: "donate", contact: "donate", faq: "donate", partners: "donate", news: "" };   // anciennes pages, renvoyées vers les quatre pages
+const FOOT = ["", "about", "activities", "projects", "ramadan", "donate"];                       // reachable from the footer, not in the top menu
 const DEFAULT_URL = process.env.SITE_URL || "https://www.al-jiwar.com";
 const LANG_NAMES = { ar: "العربية", fr: "Français", en: "English" };
 const LOCALES = { ar: "ar_MA", fr: "fr_FR", en: "en_US" };
@@ -106,9 +109,9 @@ Object.assign(UI.en, { ramadan: "Ramadan 1448", activities: "What we do", projec
 Object.assign(UI.ar, { ramadan: "رمضان 1448", activities: "محاور عملنا", projects: "من الميدان", partners: "الشراكة", donate: "تعاونوا معنا", donateNow: "كونوا شركاءنا", contact: "اتصلوا بنا", writeUs: "راسلونا", learnMore: "للمزيد",
   seeActivities: "تعرفوا على محاور عملنا", allActivities: "كل المحاور", allProjects: "كل الحكايات", story: "حكايتنا", support: "شاركونا في هذا المحور", becomePartner: "اقترحوا شراكة",
   bankAsk: "في إطار اتفاقية، مع تقرير بعد كل نشاط. راسلونا لنتحدث في الأمر.", ctaText: "جمعيات ومنظمات من المغرب وخارجه: عشرون دقيقة تكفي لنتعارف.", formNoWa: "راسلونا عبر البريد الإلكتروني: نجيب كل هيئة تكتب لنا.", askInsta: "راسلونا: نجيب كل هيئة تكتب لنا." });
-Object.assign(UI.fr, { about: "Notre histoire", donate: "Collaborer", donateNow: "Nous écrire" });
-Object.assign(UI.ar, { about: "قصتنا", donate: "الشراكة", donateNow: "راسلونا" });
-Object.assign(UI.en, { about: "Our story", donate: "Partner with us", donateNow: "Write to us" });
+Object.assign(UI.fr, { about: "Notre histoire", donate: "Collaborer", donateNow: "Nous écrire", activities: "Nos activités", projects: "Nos projets", actIntro: "Ce que l'association fait, toute l'année, avec ses bénévoles.", projIntro: "Dix ans d'actions, de la première remise de paniers à la route du séisme.", alsoAct: "Et aussi" });
+Object.assign(UI.ar, { about: "قصتنا", donate: "الشراكة", donateNow: "راسلونا", activities: "أنشطتنا", projects: "مشاريعنا", actIntro: "ما تقوم به الجمعية طوال السنة مع متطوعيها.", projIntro: "عشر سنوات من العمل، من أول توزيع للقفف إلى طريق الزلزال.", alsoAct: "وأيضاً" });
+Object.assign(UI.en, { about: "Our story", donate: "Partner with us", donateNow: "Write to us", activities: "Our activities", projects: "Our projects", actIntro: "What the association does all year round, with its volunteers.", projIntro: "Ten years of action, from the first food baskets to the earthquake road.", alsoAct: "Also" });
 const ICONS = {
   box: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
   heart: '<path d="M12 20s-7-4.4-9-9.2C1.6 7.4 4 4 7.3 4c2 0 3.4 1.1 4.7 2.8C13.3 5.1 14.7 4 16.7 4 20 4 22.4 7.4 21 10.8 19 15.6 12 20 12 20z"/>',
@@ -133,15 +136,15 @@ const ICONS = {
   fb: '<path d="M14 21v-7.5h2.6l.4-3H14V8.7c0-.9.3-1.5 1.5-1.5H17V4.5a20 20 0 0 0-2.3-.1C12.4 4.4 11 5.8 11 8.3v2.2H8.5v3H11V21"/>',
   yt: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.3 4.8 2.7L10 14.7z" fill="currentColor"/>'
 };
-const TAB_ICON = { "": "home", about: "book", ramadan: "moonsm", donate: "mail" };
+const TAB_ICON = { "": "home", about: "book", activities: "hands", projects: "pin", ramadan: "moonsm", donate: "mail" };
 const SMALL = new Set(["montagne", "ruelle", "porter2", "village", "porter", "poing", "porteurs-neige", "douar-neige", "convoi-neige", "tente-tri", "tente-benevoles", "dechargement", "sentier-soldats", "douar-familles"]);
 const srcset = (s, sizes) => { const m = /^\/assets\/img\/terrain\/([\w-]+)\.jpg$/.exec(String(s || "")); return m && SMALL.has(m[1]) ? ' srcset="/assets/img/terrain/' + m[1] + '-m.jpg 720w, ' + s + ' 1200w" sizes="' + (sizes || "(max-width: 800px) 100vw, 50vw") + '"' : ""; };
 const icon = (n, cls) => '<svg class="ico ' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[n] || ICONS.heart) + "</svg>";
 
 /* ---------------- page rendering ---------------- */
 function layout(c, lang, page, title, body, desc) {
-  const u = UI[lang], s = c.site || {}, name = tr(s.name, lang), href = p => "/" + lang + "/" + (p ? (SLUG[p] || p) : "");
-  const nav = NAV.map(p => '<a href="' + href(p) + '"' + (p === "ramadan" ? ' class="nav-now"' : "") + (p === page ? ' aria-current="page"' : "") + ">" + (p === "ramadan" ? '<i aria-hidden="true"></i>' : "") + esc(p ? u[p] : u.home) + "</a>").join("");
+  const u = UI[lang], s = c.site || {}, name = tr(s.name, lang), href = p => sec(lang, p);
+  const nav = NAV.map(p => '<a href="' + href(p) + '"' + (p === "ramadan" ? ' class="nav-now"' : "") + (p === "" && page === "" ? ' aria-current="page"' : "") + ' data-sec="' + ANCHOR[p] + '">' + (p === "ramadan" ? '<i aria-hidden="true"></i>' : "") + esc(p ? u[p] : u.home) + "</a>").join("");
   const rmBar = "";
   const langs = LANGS.map(l => '<a href="/' + l + "/" + (SLUG[page] || page) + '" lang="' + l + '" aria-label="' + ({ ar: "ع", fr: "FR", en: "EN" })[l] + " " + LANG_NAMES[l] + '" title="' + LANG_NAMES[l] + '"' + (l === lang ? ' aria-current="true"' : "") + ">" + ({ ar: "ع", fr: "FR", en: "EN" })[l] + "</a>").join("");
   const base = (safeUrl(s.siteUrl) || DEFAULT_URL).replace(/\/+$/, "");
@@ -160,7 +163,7 @@ function layout(c, lang, page, title, body, desc) {
     '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>" +
     '<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/assets/img/icon-16.png"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png"><link rel="manifest" href="/assets/site.webmanifest"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">' +
-    '<link rel="stylesheet" href="/assets/css/site.css?v=48"><link rel="stylesheet" href="/assets/kit/motion/motion.css?v=1"><link rel="stylesheet" href="/assets/css/taste.css?v=2"><script src="/assets/js/site.js?v=40"></script>' +
+    '<link rel="stylesheet" href="/assets/css/site.css?v=48"><link rel="stylesheet" href="/assets/kit/motion/motion.css?v=1"><link rel="stylesheet" href="/assets/css/taste.css?v=4"><script src="/assets/js/site.js?v=42"></script>' +
     '<link rel="modulepreload" href="/assets/kit/moments/moments.js"><link rel="modulepreload" href="/assets/kit/moments/lib.js"></head><body class="page-' + (page || "home") + '">' +
     '<a class="skip" href="#main">↓</a>' + (c._demo ? '<div class="demo-bar">' + esc(u.demo) + "</div>" : "") + rmBar + '<header class="top"><div class="wrap top-in">' +
     '<a class="brand" href="' + href("") + '" aria-label="' + esc(name) + '"><img src="/assets/img/logo-sm.png" alt="' + esc(name) + '" width="62" height="56"></a>' +
@@ -180,7 +183,7 @@ function layout(c, lang, page, title, body, desc) {
       "</div>" +
       '<div class="foot-end"><span>© ' + new Date().getFullYear() + " " + esc(name) + '</span><span class="foot-langs">' + LANGS.map(l => '<a href="/' + l + "/" + (SLUG[page] || page) + '" lang="' + l + '">' + LANG_NAMES[l] + "</a>").join("") + "</span></div>" +
     "</div></footer>" +
-    '<nav class="tabbar" aria-label="' + esc(u.menu) + '">' + NAV.map(p => '<a href="' + href(p) + '"' + (p === page ? ' aria-current="page"' : "") + ">" + icon(TAB_ICON[p] || "home") + "<span>" + esc(p ? u[p] : u.home) + "</span></a>").join("") + "</nav>" +
+    '<nav class="tabbar" aria-label="' + esc(u.menu) + '">' + TABS.map(p => '<a href="' + href(p) + '"' + (p === "" && page === "" ? ' aria-current="page"' : "") + ' data-sec="' + ANCHOR[p] + '">' + icon(TAB_ICON[p] || "home") + "<span>" + esc(p ? u[p] : u.home) + "</span></a>").join("") + "</nav>" +
     (process.env.VERCEL && s.analytics !== "off" ? '<script defer src="/_vercel/insights/script.js"></script>' : "") +
     '<script type="module" src="/assets/kit/motion/motion.js?v=1"></script><script type="module" src="/assets/kit/moments/moments.js?v=1"></script></body></html>';
 }
@@ -376,6 +379,48 @@ function ramadanPage(c, lang, u, href) {
     '<section class="block"><div class="wrap narrow"><h2>' + t("getTitle") + '</h2><ul class="rm-get">' + (rm.get || []).map(g => "<li>" + esc(tr(g, lang)) + "</li>").join("") + "</ul></div></section>" +
     '<section class="a-end"><div class="wrap a-center rv"><h2>' + t("endTitle") + '</h2><div class="a-ctas"><a class="btn btn-orange btn-lg" href="' + esc(mail || href("contact")) + '">' + t("endCta") + '</a><a class="alink" href="' + href("contact") + '">' + esc(u.contact) + '<span aria-hidden="true">' + (lang === "ar" ? "‹" : "›") + "</span></a></div></div></section>";
 }
+/* ---- the one page: hero, story, activities, projects, Ramadan 1448, collaborate ---- */
+function onePage(c, lang, u, href) {
+  const h = c.home || {}, a = c.about || {}, L = c.lean || {}, am = h.ambition || {}, rm = c.ramadan || {};
+  /* a photograph is shown once on the page: the sections that need theirs keep them, the cards take what is left */
+  const used = new Set([h.heroImage, a.image, L.aboutFig && L.aboutFig.image, rm.image, L.collabFig && L.collabFig.image].concat((c.axes || []).map(x => x.image), (rm.steps || []).map(x => x.image)).map(img).filter(Boolean));
+  const pic = x => { const p = img(x); if (!p || used.has(p)) return ""; used.add(p); return p; };
+  const first = t => paras(String(tr(t, lang) || "").split(/\n\s*\n/)[0]);
+  const hm = String(img(h.heroImage) || "");
+  const hero = '<section class="a-hero hero" id="top" data-enter' + (hm ? ' style="--hero:url(' + esc(hm) + ')"' : "") + '><div class="wrap a-hero-in"><div class="a-hero-text"><h1 class="a-title">' + String(tr(h.heroTitle, lang)).split(/(?<=[.!?؟])\s+/).map(t => '<span class="s">' + esc(t) + "</span>").join(" ") + "</h1>" +
+    '<p class="a-sub">' + esc(tr(h.heroText, lang)) + '</p><div class="a-ctas"><a class="btn btn-orange btn-lg" href="' + href("donate") + '">' + esc(u.writeUs) + '</a><a class="btn btn-line btn-lg" href="' + href("projects") + '">' + esc(u.projects) + "</a></div></div>" + doorsHtml(c, lang, href) + "</div></section>";
+
+  const story = '<section class="block one-sec" id="histoire"><div class="wrap split"><div><h2>' + esc(u.about) + '</h2><div class="one-lead">' + paras(tr(a.intro, lang)) + "</div>" + paras(tr(L.story, lang) || tr(a.story, lang)) + "</div>" + media(a.image, u.about, "logo", "tall", "blue") + "</div></section>" +
+    leanForces(c, lang) + leanTrack(c, lang) +
+    '<section class="block soft axes-pc" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="axes-h"><div class="wrap mo-pc__grid"><div class="mo-pc__text"><h2 id="axes-h">' + esc(tr(L.axesTitle, lang)) + '</h2><ol class="mo-pc__steps">' +
+      (c.axes || []).map(x => '<li class="mo-pc__step"><h3>' + esc(tr(x.title, lang)) + "</h3><p>" + esc(tr(x.text, lang)) + "</p>" + (img(x.image) ? '<figure class="mo-pc__visual"><img src="' + esc(img(x.image)) + '"' + srcset(img(x.image)) + ' alt="' + esc(tr(x.title, lang)) + '" loading="lazy" decoding="async"></figure>' : "") + "</li>").join("") +
+      '</ol></div><div class="mo-pc__visuals frame"></div></div></section>' +
+    '<section class="a-sec statement"><div class="wrap"><p class="pill-label">' + esc(tr(L.visionLabel, lang)) + '</p><p class="mo-wh__text">' + esc(tr(L.vision, lang)) + "</p>" +
+      ((am.goals || []).length ? '<ul class="one-goals">' + am.goals.map(g => "<li>" + esc(tr(g, lang)) + "</li>").join("") + "</ul>" : "") + "</div></section>" + leanFig(L.aboutFig, lang);
+
+  const acts = (c.activities || []).filter(x => tr(x.title, lang)), big = [], small = [];
+  acts.forEach(x => { const p = pic(x.image); (p && big.length < 4 ? big : small).push(Object.assign({}, x, { _p: p })); });
+  const activities = '<section class="block one-sec" id="activites"><div class="wrap"><div class="one-head"><h2>' + esc(u.activities) + "</h2><p>" + esc(u.actIntro) + "</p></div>" +
+    '<ul class="act-grid">' + big.map(x => '<li class="act-card"><figure><img src="' + esc(x._p) + '"' + srcset(x._p, "(max-width: 800px) 80vw, 280px") + ' alt="' + esc(tr(x.title, lang)) + '" loading="lazy" decoding="async"></figure><div class="act-body"><span class="icon-dot">' + icon(x.icon) + "</span><h3>" + esc(tr(x.title, lang)) + "</h3>" + paras(tr(x.text, lang)) + "</div></li>").join("") + "</ul>" +
+    (small.length ? '<h3 class="act-also">' + esc(u.alsoAct) + '</h3><ul class="act-mini">' + small.map(x => '<li><span class="icon-dot">' + icon(ICONS[x.icon] ? x.icon : "heart") + "</span><div><h4>" + esc(tr(x.title, lang)) + "</h4><p>" + esc(String(tr(x.text, lang)).split(/\n\s*\n/)[0]) + "</p></div></li>").join("") + "</ul>" : "") + "</div></section>";
+
+  const year = p => (String(tr(p.when, "fr")).match(/\b(20\d\d)\b/) || [])[1] || "";
+  const projs = (c.projects || []).filter(p => tr(p.title, lang) && p.status !== "current");
+  const projects = '<section class="block soft one-sec" id="projets"><div class="wrap"><div class="one-head"><h2>' + esc(u.projects) + "</h2><p>" + esc(u.projIntro) + "</p></div>" +
+    '<ol class="proj-list">' + projs.map(p => { const ph = pic(p.image); return '<li class="proj-row' + (ph ? " has-pic" : "") + '" id="' + esc(p.id) + '"><span class="proj-y" dir="ltr">' + esc(year(p)) + '</span><div class="proj-txt"><h3>' + esc(tr(p.title, lang)) + "</h3>" +
+      ((tr(p.when, lang) || tr(p.where, lang)) ? '<p class="proj-meta">' + esc([tr(p.when, lang), tr(p.where, lang)].filter(Boolean).join(" · ")) + "</p>" : "") + first(p.text) + "</div>" +
+      (ph ? '<figure class="proj-pic"><img src="' + esc(ph) + '"' + srcset(ph, "(max-width: 800px) 90vw, 320px") + ' alt="' + esc(tr(p.title, lang)) + '" loading="lazy" decoding="async"></figure>' : "") + "</li>"; }).join("") + "</ol></div></section>";
+
+  const nb = x => String(x).replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u202f").replace(/ (DH|€|%)/g, "\u00a0$1"), t = k => nb(esc(tr(rm[k], lang)));
+  const ramadan = tr(rm.title, lang) ? '<section class="rm-hero one-sec" id="ramadan"><div class="wrap rm-hero-in"><div><span class="pill-label">' + t("nav") + "</span><h2>" + t("title") + '</h2><p class="lead">' + t("lead") + '</p><a class="btn btn-orange btn-lg" href="' + href("donate") + '">' + esc(u.writeUs) + "</a></div>" + figure(rm.image, tr(rm.imageCaption, lang), "rm-fig") + "</div></section>" +
+    rmChapters(rm, lang, t) +
+    '<section class="block soft"><div class="wrap rm-two"><div class="card pad rm-ask"><small>' + t("askTitle") + "</small><h3>" + t("askHead") + "</h3><p>" + t("askText") + '</p></div><div class="card pad"><small>' + t("oursTitle") + "</small><p>" + t("oursText") + "</p></div></div></section>" +
+    '<section class="block"><div class="wrap narrow"><h3 class="rm-cal-t">' + t("calTitle") + '</h3><ol class="rm-cal">' + (rm.cal || []).map(r => "<li><strong>" + esc(tr(r[0], lang)) + "</strong><span>" + esc(tr(r[1], lang)) + "</span></li>").join("") + '</ol><p class="rm-notice">' + t("notice") + "</p></div></section>" : "";
+
+  const collab = leanCollab(c, lang, u, href).replace(/^<section class="phead-wrap hero" data-enter><div class="wrap"><div class="phead ?"><div class="rings" aria-hidden="true"><span><\/span><span><\/span><span><\/span><\/div><h1 class="rv">([\s\S]*?)<\/h1>(?:<div class="lead rv" style="--d:1">([\s\S]*?)<\/div>)?<\/div><\/div><\/section><section class="block"><div class="wrap"><h2>/,
+      (m0, title, lead) => '<section class="block one-sec" id="collaborer"><div class="wrap"><p class="pill-label">' + title + "</p>" + (lead ? '<div class="one-lead">' + lead + "</div>" : "") + "<h2>").replace(' data-moment="picture-develops"', "");
+  return hero + story + activities + projects + ramadan + collab;
+}
 /* the Ramadan steps as photo-chapters; without photographs, the plain track */
 function rmChapters(rm, lang, t) {
   const steps = rm.steps || [], withPic = steps.filter(x => img(x.image)).length >= 3;
@@ -454,8 +499,8 @@ function leanCollab(c, lang, u, href) {
       '<div class="lean-social">' + [["fb", s.facebook, "Facebook"], ["insta", s.instagram, "Instagram"], ["yt", s.youtube, "YouTube"]].filter(x => safeUrl(x[1])).map(x => '<a href="' + esc(safeUrl(x[1])) + '" target="_blank" rel="noopener">' + icon(x[0]) + "<span>" + x[2] + "</span></a>").join("") + "</div></div></section>";
 }
 function render(c, lang, page, query) {
-  const u = UI[lang], h = c.home || {}, s = c.site || {}, href = p => "/" + lang + "/" + (SLUG[p] || p);
-  if (page === "") return layout(c, lang, page, "", leanHome(c, lang, u, href));
+  const u = UI[lang], h = c.home || {}, s = c.site || {}, href = p => sec(lang, p);
+  if (page === "") return layout(c, lang, page, "", onePage(c, lang, u, href));
   if (page === "about") return layout(c, lang, page, u.about, leanAbout(c, lang, u, href), tr(c.about && c.about.intro, lang));
   if (page === "ramadan") return layout(c, lang, page, tr(c.ramadan && c.ramadan.nav, lang), leanRamadan(c, lang, u, href), tr(c.ramadan && c.ramadan.lead, lang));
   if (page === "donate") return layout(c, lang, page, u.donate, leanCollab(c, lang, u, href), tr(h.cardText, lang));
@@ -732,7 +777,7 @@ async function handle(req, res) {
     const m = /^\/(ar|fr|en)(?:\/([a-z]*))?\/?$/.exec(p);
     if (m) {
       const page = m[2] === "collaborer" ? "donate" : (m[2] || "");
-      if (Object.prototype.hasOwnProperty.call(MOVED, page)) return send(res, 302, "", { Location: "/" + m[1] + "/" + (SLUG[MOVED[page]] || MOVED[page]) });
+      if (Object.prototype.hasOwnProperty.call(MOVED, page)) return send(res, 301, "", { Location: sec(m[1], MOVED[page]) });
       if (PAGES.includes(page) || EXTRA.includes(page)) return send(res, 200, render(c, m[1], page, url.searchParams), { "Cache-Control": url.search ? "no-store" : "public, max-age=0, s-maxage=60, stale-while-revalidate=86400" });
     }
     if (serveStatic(req, res, p.replace(/^\/+/, ""))) return;

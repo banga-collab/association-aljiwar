@@ -357,7 +357,7 @@
     {
       "id": "nourrir",
       "icon": "box",
-      "image": "/assets/img/terrain/carton.jpg",
+      "image": "/assets/img/terrain/panier-remis.jpg",
       "title": {
         "ar": "إطعام الطعام",
         "fr": "Nourrir",
@@ -373,7 +373,7 @@
     {
       "id": "desenclaver",
       "icon": "moon",
-      "image": "/assets/img/terrain/oranges.jpg",
+      "image": "/assets/img/terrain/convoi-neige.jpg",
       "title": {
         "ar": "فكّ العزلة عن الدواوير",
         "fr": "Rejoindre les douars",
@@ -753,7 +753,7 @@
     {
       "id": "lamsat-hob",
       "status": "done",
-      "image": "/assets/img/terrain/ecole.jpg",
+      "image": "/assets/img/terrain/village.jpg",
       "title": {
         "ar": "«لمسة حب»: حيث ينتهي الطريق نكمل نحن",
         "fr": "« لمسة حب » : là où la route s'arrête, nous continuons",
@@ -827,7 +827,7 @@
       "chapter": "montagne",
       "place": "askaouen",
       "icon": "moon",
-      "image": "/assets/img/terrain/oranges.jpg",
+      "image": "/assets/img/terrain/douar-neige.jpg",
       "imageCaption": {
         "ar": "متطوع خلال قافلة شتوية",
         "fr": "Un bénévole pendant une caravane d'hiver",
