@@ -20,15 +20,15 @@
 html { scroll-behavior: auto; }
 .top, .top.hide { transform: none !important; }
 
-/* ---------- one section per screen on a laptop or desktop (1 or 2 screens, the h2 first) ---------- */
+/* ---------- section heights: each section as tall as its content (no empty screens);
+   only the home hero fills the first screen, and the scroll moments keep the length they scroll through ---------- */
 @media (min-width: 1024px) and (min-height: 640px) {
-  main > section:not([data-moment="photo-chapters"]):not(.block.tight):not(.lean-figwrap) {
-    min-height: calc(100svh - var(--nav)); display: flex; flex-direction: column; justify-content: center;
-  }
-  main > section.hero { min-height: calc(100svh - var(--nav)); }
-  main > section[style*="--h: 2"] { min-height: calc(2 * (100svh - var(--nav))); justify-content: flex-start; }
+  main > section.a-hero { min-height: min(calc(100svh - var(--nav)), 760px); display: flex; flex-direction: column; justify-content: center; }
+  main > section[style*="--h: 2"] { min-height: calc(1.6 * (100svh - var(--nav))); }
   main > section > .wrap { width: min(1080px, 100% - 40px); }
 }
+.statement { padding-block: clamp(56px, 8vw, 112px); }
+main > .a-end { padding-block: clamp(56px, 7vw, 96px); }
 
 /* ---------- the statement (word-highlight) ---------- */
 .statement .wrap { max-width: 980px; }
