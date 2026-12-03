@@ -248,3 +248,15 @@ main h1.a-title { background: none !important; color: var(--ink) !important; -we
   main > .a-sec.m-night { background: #062636 !important; }
   main > .a-sec.m-night h2 { background: none !important; color: #fff !important; }
 }
+
+/* ---------- UX audit fixes (3 Dec 2026) ---------- */
+/* 01 · titles of the dark mobile cards must be light */
+main > .a-sec.m-night h3 { color: #fff !important; background: none !important; }
+/* 02 · Arabic is joined script: never tighten its letters */
+[lang="ar"] :is(h1, h2, h3, h4, .mo-wh__text, .a-title, .a-title .s) { letter-spacing: 0 !important; }
+/* 03 · the Ramadan intro reads on its night ground */
+#ramadan .lead { color: rgba(255, 255, 255, .82) !important; }
+/* 06 · enlarged photos stay inside their frame */
+.lean-fig { overflow: hidden; border-radius: 22px; }
+/* 05 · footer links reach 24px and more */
+.foot-nav a, .foot-langs a { padding-block: 4px; }
