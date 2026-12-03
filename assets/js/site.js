@@ -3,7 +3,9 @@
 (function () {
   var root = document.documentElement;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  root.className += " js" + (reduce ? " reduce" : "");
+  root.className += " js m-enter mo-js" + (reduce ? " reduce" : "");
+  setTimeout(function () { root.classList.add("m-enter-done"); }, 700);   /* the kit's safety marks (motion.md, moments.md) */
+  setTimeout(function () { root.classList.add("mo-safe"); }, 2500);
 
   document.addEventListener("DOMContentLoaded", function () {
     /* mobile menu */
@@ -49,7 +51,7 @@
     }
 
     /* v3 : les chiffres de preuve comptent une fois, quand ils entrent à l'écran (600 ms, exception voulue aux durées courtes) */
-    var counts = document.querySelectorAll("[data-count]");
+    var counts = [];   /* figures stand as written: no count on this kind of page */
     if (counts.length && "IntersectionObserver" in window && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
       var cio = new IntersectionObserver(function (es) {
         es.forEach(function (e) {
@@ -202,7 +204,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var reduce = document.documentElement.classList.contains("reduce");
 
   /* headline words rise one after another (a title cut into sentences keeps one block per sentence) */
-  if (!reduce) document.querySelectorAll(".a-hero h1, .phead h1, .article h1").forEach(function (h) {
+  if (false) document.querySelectorAll(".a-hero h1, .phead h1, .article h1").forEach(function (h) {
     var parts = h.querySelectorAll(":scope > span.s"), i = 0;
     var split = function (el) {
       var words = el.textContent.trim().split(/\s+/);
@@ -221,7 +223,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var top = document.querySelector(".top"), nav = document.getElementById("nav"), last = window.scrollY;
   window.addEventListener("scroll", function () {
     var y = window.scrollY;
-    if (top && !(nav && nav.classList.contains("open"))) top.classList.toggle("hide", y > last && y > 160);
+    /* the header stays the same at every scroll position */
     last = y;
   }, { passive: true });
 

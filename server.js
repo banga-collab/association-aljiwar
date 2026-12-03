@@ -151,7 +151,7 @@ function layout(c, lang, page, title, body, desc) {
     address: { "@type": "PostalAddress", streetAddress: "Douar El Bid", addressLocality: "Oulad Dahou", addressRegion: "Souss-Massa", addressCountry: "MA" }, areaServed: ["Agadir", "Inezgane-Aït Melloul", "Taroudant"], alternateName: [tr(s.name, "ar"), tr(s.name, "fr")].filter(x => x && x !== name), url: base + "/" + lang + "/", logo: base + "/assets/img/logo.png", slogan: tr(s.tagline, lang),
     sameAs: [safeUrl(s.instagram), safeUrl(s.facebook), safeUrl(s.youtube)].filter(Boolean), email: s.email || undefined, telephone: s.phone || undefined };
   const wa = digits(s.whatsapp);
-  return '<!doctype html><html lang="' + lang + '" dir="' + (lang === "ar" ? "rtl" : "ltr") + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">' +
+  return '<!doctype html><html lang="' + lang + '" dir="' + (lang === "ar" ? "rtl" : "ltr") + '" data-type="service" data-motion><head><meta name="site-kind" content="other"><meta name="page-type" content="service"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">' +
     "<title>" + esc(title ? title + " · " + name : name + " · " + tr(s.tagline, lang)) + "</title>" +
     '<meta name="description" content="' + metaDesc + '"><link rel="canonical" href="' + base + "/" + lang + "/" + (SLUG[page] || page) + '">' +
     '<meta property="og:type" content="website"><meta property="og:site_name" content="' + esc(name) + '"><meta property="og:title" content="' + esc(title ? title + " · " + name : name) + '"><meta property="og:description" content="' + metaDesc + '">' +
@@ -160,7 +160,8 @@ function layout(c, lang, page, title, body, desc) {
     '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>" +
     '<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/assets/img/icon-16.png"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png"><link rel="manifest" href="/assets/site.webmanifest"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">' +
-    '<link rel="stylesheet" href="/assets/css/site.css?v=47"><script src="/assets/js/site.js?v=39"></script></head><body class="page-' + (page || "home") + '">' +
+    '<link rel="stylesheet" href="/assets/css/site.css?v=48"><link rel="stylesheet" href="/assets/kit/motion/motion.css?v=1"><link rel="stylesheet" href="/assets/css/taste.css?v=1"><script src="/assets/js/site.js?v=40"></script>' +
+    '<link rel="modulepreload" href="/assets/kit/moments/moments.js"><link rel="modulepreload" href="/assets/kit/moments/lib.js"></head><body class="page-' + (page || "home") + '">' +
     '<a class="skip" href="#main">↓</a>' + (c._demo ? '<div class="demo-bar">' + esc(u.demo) + "</div>" : "") + rmBar + '<header class="top"><div class="wrap top-in">' +
     '<a class="brand" href="' + href("") + '" aria-label="' + esc(name) + '"><img src="/assets/img/logo-sm.png" alt="' + esc(name) + '" width="62" height="56"></a>' +
     '<div class="langs m-langs">' + langs + "</div>" +
@@ -181,11 +182,11 @@ function layout(c, lang, page, title, body, desc) {
     "</div></footer>" +
     '<nav class="tabbar" aria-label="' + esc(u.menu) + '">' + NAV.map(p => '<a href="' + href(p) + '"' + (p === page ? ' aria-current="page"' : "") + ">" + icon(TAB_ICON[p] || "home") + "<span>" + esc(p ? u[p] : u.home) + "</span></a>").join("") + "</nav>" +
     (process.env.VERCEL && s.analytics !== "off" ? '<script defer src="/_vercel/insights/script.js"></script>' : "") +
-    '</body></html>';
+    '<script type="module" src="/assets/kit/motion/motion.js?v=1"></script><script type="module" src="/assets/kit/moments/moments.js?v=1"></script></body></html>';
 }
 
 function pageHead(title, intro, tone) {
-  return '<section class="phead-wrap"><div class="wrap"><div class="phead ' + (tone || "") + '"><div class="rings" aria-hidden="true"><span></span><span></span><span></span></div><h1 class="rv">' + esc(title) + "</h1>" + (intro ? '<div class="lead rv" style="--d:1">' + paras(intro) + "</div>" : "") + "</div></div></section>";
+  return '<section class="phead-wrap hero" data-enter><div class="wrap"><div class="phead ' + (tone || "") + '"><div class="rings" aria-hidden="true"><span></span><span></span><span></span></div><h1 class="rv">' + esc(title) + "</h1>" + (intro ? '<div class="lead rv" style="--d:1">' + paras(intro) + "</div>" : "") + "</div></div></section>";
 }
 /* photo, or a brand-coloured panel (blue / orange / green) when no photo has been added yet */
 function media(src, alt, fallbackIcon, cls, tone) {
@@ -318,7 +319,7 @@ function mailto(c, subject) { const e = c.site && c.site.email; return e ? "mail
 function num(v, lang) { return String(v).replace(/[\s\u202f\u00a0]/g, lang === "en" ? "," : "\u00a0"); }
 function cur(lang) { return lang === "en" ? "MAD" : lang === "ar" ? "درهم" : "DH"; }
 function eur(v, lang) { return lang === "en" ? "≈ €" + num(v, lang) : "≈ " + num(v, lang) + (lang === "ar" ? " أورو" : " €"); }
-function figure(src, cap, cls) { const s = img(src); return s ? '<figure class="' + cls + '"><img src="' + esc(s) + '"' + srcset(s) + ' alt="' + esc(cap) + '" loading="lazy" decoding="async">' + (cap ? "<figcaption>" + esc(cap) + "</figcaption>" : "") + "</figure>" : ""; }
+function figure(src, cap, cls) { const s = img(src); return s ? '<figure class="' + cls + '"><img src="' + esc(s) + '"' + srcset(s) + ' alt="' + esc(cap) + '" loading="lazy" decoding="async"></figure>' : ""; }
 function stepsTrack(rm, lang) {
   const fam = x => esc(num(Number(x).toLocaleString("fr-FR"), lang));
   return '<ol class="rm-track rv">' + (rm.steps || []).map((x, i) => '<li class="' + (i === 0 ? "on" : "") + '"><small>' + esc(tr(rm.stepWord, lang)) + " " + (i + 1) + "</small><strong>" + (i === 0 || !tr(rm.famMore, lang) ? fam(x.n) + " " + esc(tr(rm.famWord, lang)) : esc(tr(rm.famMore, lang)).replace("{n}", fam(x.add || x.n))) + "</strong>" + (tr(x.who, lang) ? '<span class="rm-who">' + esc(tr(x.who, lang)) + "</span>" : "") + "<span>" + esc(num(x.dh, lang)) + " " + cur(lang) + "</span></li>").join("") + "</ol>";
@@ -361,7 +362,7 @@ function methodBlock(c, lang, u, href) {
 function ramadanPage(c, lang, u, href) {
   const rm = c.ramadan || {}, nb = x => String(x).replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(/ (DH|€|%)/g, "\u00a0$1").replace(/≈ /g, "≈\u00a0"), t = k => nb(esc(tr(rm[k], lang))), unit = q => lang === "ar" ? String(q).replace("kg", "كلغ").replace(/ L$/, " لتر").replace(/ g$/, " غ") : q;
   const mail = mailto(c, tr(rm.calcSubject, lang)), loc = lang === "en" ? "en-GB" : "fr-FR";
-  return '<section class="rm-hero"><div class="wrap rm-hero-in"><div><span class="pill-label">' + t("nav") + '</span><h1 class="rv">' + t("title") + '</h1><p class="lead rv" style="--d:1">' + t("lead") + '</p><a class="btn btn-orange btn-lg" href="#part">' + t("calcTitle") + "</a></div>" + figure(rm.image, tr(rm.imageCaption, lang), "rm-fig") + "</div></section>" +
+  return '<section class="rm-hero hero" data-enter><div class="wrap rm-hero-in"><div><span class="pill-label">' + t("nav") + '</span><h1 class="rv">' + t("title") + '</h1><p class="lead rv" style="--d:1">' + t("lead") + '</p><a class="btn btn-orange btn-lg" href="#part">' + t("calcTitle") + "</a></div>" + figure(rm.image, tr(rm.imageCaption, lang), "rm-fig") + "</div></section>" +
     '<section class="block tight"><div class="wrap"><p class="rm-notice">' + t("notice") + "</p></div></section>" +
     '<section class="block"><div class="wrap"><h2>' + t("stepsTitle") + "</h2>" + (tr(rm.stepsText, lang) ? '<p class="rm-steps-t">' + t("stepsText") + "</p>" : "") + stepsTrack(rm, lang) + '<p class="muted">' + t("stepsNote") + "</p></div></section>" +
     '<section class="block soft" id="part"><div class="wrap"><div class="rm-calc" data-calc data-price="' + esc(rm.price) + '" data-rate="' + esc(rm.rate) + '" data-step="' + esc((rm.steps && rm.steps[0] && rm.steps[0].n) || 200) + '" data-loc="' + loc + '" data-mail="' + esc(mail) + '"><div><h2>' + t("calcTitle") + "</h2><p>" + t("calcText") + '</p><div class="rm-presets">' +
@@ -374,6 +375,16 @@ function ramadanPage(c, lang, u, href) {
     '<section class="block soft"><div class="wrap narrow"><h2>' + t("calTitle") + '</h2><ol class="rm-cal">' + (rm.cal || []).map(r => "<li><strong>" + esc(tr(r[0], lang)) + "</strong><span>" + esc(tr(r[1], lang)) + "</span></li>").join("") + '</ol><p class="muted">' + t("calNote") + "</p></div></section>" +
     '<section class="block"><div class="wrap narrow"><h2>' + t("getTitle") + '</h2><ul class="rm-get">' + (rm.get || []).map(g => "<li>" + esc(tr(g, lang)) + "</li>").join("") + "</ul></div></section>" +
     '<section class="a-end"><div class="wrap a-center rv"><h2>' + t("endTitle") + '</h2><div class="a-ctas"><a class="btn btn-orange btn-lg" href="' + esc(mail || href("contact")) + '">' + t("endCta") + '</a><a class="alink" href="' + href("contact") + '">' + esc(u.contact) + '<span aria-hidden="true">' + (lang === "ar" ? "‹" : "›") + "</span></a></div></div></section>";
+}
+/* the Ramadan steps as photo-chapters; without photographs, the plain track */
+function rmChapters(rm, lang, t) {
+  const steps = rm.steps || [], withPic = steps.filter(x => img(x.image)).length >= 3;
+  const fam = x => esc(num(Number(x).toLocaleString("fr-FR"), lang));
+  if (!withPic) return '<section class="block"><div class="wrap"><h2>' + t("stepsTitle") + "</h2>" + (tr(rm.stepsText, lang) ? '<p class="rm-steps-t">' + t("stepsText") + "</p>" : "") + stepsTrack(rm, lang) + '<p class="muted">' + t("stepsNote") + "</p></div></section>";
+  return '<section class="block rm-chapters" data-moment="photo-chapters" aria-labelledby="rm-steps-h"><div class="wrap mo-ph"><div class="mo-ph__head"><h2 id="rm-steps-h">' + t("stepsTitle") + "</h2>" + (tr(rm.stepsText, lang) ? "<p>" + t("stepsText") + "</p>" : "") + '</div><ol class="mo-ph__list">' +
+    steps.filter(x => img(x.image)).map((x, i) => '<li class="mo-ph__ch"><figure class="mo-ph__pic"><img src="' + esc(img(x.image)) + '"' + srcset(img(x.image)) + ' alt="' + esc(tr(x.who, lang)) + '" width="1800" height="1200" loading="lazy" decoding="async"></figure><h3>' +
+      esc(tr(rm.stepWord, lang)) + " " + (i + 1) + " · " + (i === 0 || !tr(rm.famMore, lang) ? fam(x.n) + " " + esc(tr(rm.famWord, lang)) : esc(tr(rm.famMore, lang)).replace("{n}", fam(x.add || x.n))) + "</h3><p>" +
+      esc(tr(x.who, lang)) + " · " + esc(num(x.dh, lang)) + " " + cur(lang) + "</p></li>").join("") + '</ol><p class="muted rm-note">' + t("stepsNote") + "</p></div></section>";
 }
 /* ---- v6 : site court, quatre pages ---- */
 function leanTrack(c, lang) {
@@ -395,28 +406,36 @@ function leanEnd(c, lang, u, href) {
 function leanHome(c, lang, u, href) {
   const h = c.home || {};
   const hm = String(img(h.heroImage) || "");
-  return '<section class="a-hero"' + (hm ? ' style="--hero:url(' + esc(hm) + ')"' : "") + '><div class="wrap a-hero-in"><div class="a-hero-text"><h1 class="a-title">' + String(tr(h.heroTitle, lang)).split(/(?<=[.!?؟])\s+/).map(t => '<span class="s">' + esc(t) + "</span>").join(" ") + "</h1>" +
+  return '<section class="a-hero hero" data-enter' + (hm ? ' style="--hero:url(' + esc(hm) + ')"' : "") + '><div class="wrap a-hero-in"><div class="a-hero-text"><h1 class="a-title">' + String(tr(h.heroTitle, lang)).split(/(?<=[.!?؟])\s+/).map(t => '<span class="s">' + esc(t) + "</span>").join(" ") + "</h1>" +
     '<p class="a-sub rv" style="--d:2">' + esc(tr(h.heroText, lang)) + '</p><div class="a-ctas rv" style="--d:3"><a class="btn btn-orange btn-lg" href="' + href("donate") + '">' + esc(u.writeUs) + "</a></div></div>" + doorsHtml(c, lang, href) + "</div></section>" +
-    leanForces(c, lang) + leanTrack(c, lang) + nowBlock(c, lang, u, href) + leanEnd(c, lang, u, href);
+    leanForces(c, lang) + leanStatement(c, lang) + leanTrack(c, lang) + nowBlock(c, lang, u, href) + leanEnd(c, lang, u, href);
 }
-function leanFig(f, lang) {
+function leanStatement(c, lang) {
+  const L = c.lean || {}, v = tr(L.vision, lang); if (!v) return "";
+  const words = String(v).trim().split(/\s+/), key = Math.min(2, words.length - 1);
+  return '<section class="a-sec statement" data-moment="word-highlight" aria-label="' + esc(tr(L.visionLabel, lang)) + '"><div class="wrap"><p class="pill-label">' + esc(tr(L.visionLabel, lang)) + '</p><p class="mo-wh__text">' +
+    words.map((w, i) => i === key ? "<strong>" + esc(w) + "</strong>" : esc(w)).join(" ") + "</p></div></section>";
+}
+function leanFig(f, lang, develop) {
   const s = f && img(f.image); if (!s) return "";
   const cap = tr(f.caption, lang);
-  return '<section class="block lean-figwrap"><div class="wrap"><figure class="lean-fig"><img src="' + esc(s) + '"' + srcset(s, "(max-width: 800px) 100vw, 1100px") + ' alt="' + esc(cap) + '" loading="lazy" decoding="async"><figcaption>' + esc(cap) + "</figcaption></figure></div></section>";
+  return '<section class="block lean-figwrap"><div class="wrap"><figure class="lean-fig"' + (develop ? ' data-moment="picture-develops"' : "") + '><img src="' + esc(s) + '"' + srcset(s, "(max-width: 800px) 100vw, 1100px") + ' alt="' + esc(cap) + '" loading="lazy" decoding="async"></figure></div></section>';
 }
 function leanAbout(c, lang, u, href) {
   const a = c.about || {}, L = c.lean || {}, am = (c.home || {}).ambition || {};
   return pageHead(u.about, tr(a.intro, lang)) +
     '<section class="block"><div class="wrap split"><div>' + paras(tr(L.story, lang) || tr(a.story, lang)) + "</div>" + media(a.image, u.about, "logo", "tall", "blue") + "</div></section>" + leanFig(L.aboutFig, lang) +
-    '<section class="block soft"><div class="wrap"><h2>' + esc(tr(L.axesTitle, lang)) + '</h2><ul class="forces three rail" tabindex="0">' + (c.axes || []).map((x, i) => '<li><span class="f-ico">' + icon(["heart", "book", "users"][i % 3]) + "</span><h3>" + esc(tr(x.title, lang)) + "</h3><p>" + esc(tr(x.text, lang)) + "</p></li>").join("") + "</ul></div></section>" +
+    '<section class="block soft axes-pc" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="axes-h"><div class="wrap mo-pc__grid"><div class="mo-pc__text"><h2 id="axes-h">' + esc(tr(L.axesTitle, lang)) + '</h2><ol class="mo-pc__steps">' +
+      (c.axes || []).map(x => '<li class="mo-pc__step"><h3>' + esc(tr(x.title, lang)) + "</h3><p>" + esc(tr(x.text, lang)) + "</p>" + (img(x.image) ? '<figure class="mo-pc__visual"><img src="' + esc(img(x.image)) + '"' + srcset(img(x.image)) + ' alt="' + esc(tr(x.title, lang)) + '" loading="lazy" decoding="async"></figure>' : "") + "</li>").join("") +
+      '</ol></div><div class="mo-pc__visuals frame"></div></div></section>' +
     '<section class="block"><div class="wrap narrow"><p class="pill-label">' + esc(tr(L.visionLabel, lang)) + '</p><p class="lean-vision">' + esc(tr(L.vision, lang)) + "</p>" +
       ((am.goals || []).length ? "<h3>" + esc(tr(am.goalsTitle, lang)) + '</h3><ul class="rm-get">' + am.goals.map(g => "<li>" + esc(tr(g, lang)) + "</li>").join("") + "</ul>" : "") + "</div></section>" +
     leanEnd(c, lang, u, href);
 }
 function leanRamadan(c, lang, u, href) {
   const rm = c.ramadan || {}, nb = x => String(x).replace(/(\d) (?=\d{3}(?!\d))/g, "$1 ").replace(/ (DH|€|%)/g, " $1").replace(/≈ /g, "≈ "), t = k => nb(esc(tr(rm[k], lang)));
-  return '<section class="rm-hero"><div class="wrap rm-hero-in"><div><span class="pill-label">' + t("nav") + '</span><h1 class="rv">' + t("title") + '</h1><p class="lead rv" style="--d:1">' + t("lead") + '</p><a class="btn btn-orange btn-lg" href="' + href("donate") + '">' + esc(u.writeUs) + "</a></div>" + figure(rm.image, tr(rm.imageCaption, lang), "rm-fig") + "</div></section>" +
-    '<section class="block"><div class="wrap"><h2>' + t("stepsTitle") + "</h2>" + (tr(rm.stepsText, lang) ? '<p class="rm-steps-t">' + t("stepsText") + "</p>" : "") + stepsTrack(rm, lang) + '<p class="muted">' + t("stepsNote") + "</p></div></section>" +
+  return '<section class="rm-hero hero" data-enter><div class="wrap rm-hero-in"><div><span class="pill-label">' + t("nav") + '</span><h1 class="rv">' + t("title") + '</h1><p class="lead rv" style="--d:1">' + t("lead") + '</p><a class="btn btn-orange btn-lg" href="' + href("donate") + '">' + esc(u.writeUs) + "</a></div>" + figure(rm.image, tr(rm.imageCaption, lang), "rm-fig") + "</div></section>" +
+    rmChapters(rm, lang, t) +
     '<section class="block soft"><div class="wrap rm-two"><div class="card pad rm-ask"><small>' + t("askTitle") + "</small><h2>" + t("askHead") + "</h2><p>" + t("askText") + '</p></div><div class="card pad"><small>' + t("oursTitle") + "</small><p>" + t("oursText") + "</p></div></div></section>" +
     '<section class="block"><div class="wrap narrow"><h2>' + t("calTitle") + '</h2><ol class="rm-cal">' + (rm.cal || []).map(r => "<li><strong>" + esc(tr(r[0], lang)) + "</strong><span>" + esc(tr(r[1], lang)) + "</span></li>").join("") + "</ol></div></section>" +
     '<section class="block tight"><div class="wrap"><p class="rm-notice">' + t("notice") + "</p></div></section>" +
@@ -425,7 +444,7 @@ function leanRamadan(c, lang, u, href) {
 function leanCollab(c, lang, u, href) {
   const L = c.lean || {}, h = c.home || {}, rm = c.ramadan || {}, t = c.trust || {}, s = c.site || {}, wa = digits(s.whatsapp), items = t.items || [];
   return pageHead(u.donate, tr(h.cardText, lang)) +
-    '<section class="block"><div class="wrap"><h2>' + esc(tr(L.stepsTitle, lang)) + '</h2><ol class="forces steps4 rail" tabindex="0">' + (L.steps || []).map(x => "<li><h3>" + esc(tr(x.title, lang)) + "</h3><p>" + esc(tr(x.text, lang)) + "</p></li>").join("") + "</ol></div></section>" + leanFig(L.collabFig, lang) +
+    '<section class="block"><div class="wrap"><h2>' + esc(tr(L.stepsTitle, lang)) + '</h2><ol class="forces steps4 rail" tabindex="0">' + (L.steps || []).map(x => "<li><h3>" + esc(tr(x.title, lang)) + "</h3><p>" + esc(tr(x.text, lang)) + "</p></li>").join("") + "</ol></div></section>" + leanFig(L.collabFig, lang, true) +
     '<section class="block soft"><div class="wrap narrow"><h2>' + esc(tr(rm.getTitle, lang)) + '</h2><ul class="rm-get">' + (rm.get || []).map(g => "<li>" + esc(tr(g, lang)) + "</li>").join("") + "</ul></div></section>" +
     '<section class="a-end" id="ecrire"><div class="wrap a-center"><h2>' + esc(u.writeUs) + '</h2><p class="lean-id">' + esc(tr(t.legal, lang)) + (items.length ? " " + esc(tr(items[items.length - 1], lang)) : "") + '</p><div class="a-ctas">' +
       (s.email ? '<a class="btn btn-orange btn-lg" href="mailto:' + esc(s.email) + '">' + icon("mail") + esc(s.email) + "</a>" : "") +

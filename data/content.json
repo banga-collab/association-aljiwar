@@ -1932,7 +1932,8 @@
           "ar": "الأسر التي نخدمها",
           "fr": "Les familles que nous servons déjà",
           "en": "Families we already serve"
-        }
+        },
+        "image": "/assets/img/terrain/panier.jpg"
       },
       {
         "n": 400,
@@ -1942,7 +1943,8 @@
           "ar": "دواوير سبق أن اشتغلنا فيها",
           "fr": "Des douars où nous avons déjà travaillé",
           "en": "Villages where we have already worked"
-        }
+        },
+        "image": "/assets/img/terrain/depot.jpg"
       },
       {
         "n": 600,
@@ -1952,7 +1954,8 @@
           "ar": "دواوير سبق أن اشتغلنا فيها",
           "fr": "Des douars où nous avons déjà travaillé",
           "en": "Villages where we have already worked"
-        }
+        },
+        "image": "/assets/img/terrain/carton.jpg"
       },
       {
         "n": 1000,
@@ -1962,7 +1965,8 @@
           "ar": "دواوير سبق أن اشتغلنا فيها",
           "fr": "Des douars où nous avons déjà travaillé",
           "en": "Villages where we have already worked"
-        }
+        },
+        "image": "/assets/img/terrain/oranges.jpg"
       }
     ],
     "stepsNote": {

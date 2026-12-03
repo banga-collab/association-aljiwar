@@ -16,19 +16,32 @@
       { obj: "ramadan", k: "image", label: "Photo principale", type: "image" },
       { obj: "ramadan", k: "imageCaption", label: "Légende de la photo", type: "ml" },
       { obj: "ramadan", k: "see", label: "Lien « Voir le projet »", type: "ml" },
+      { obj: "ramadan", k: "notice", label: "Avertissement (à qui s'adresse la page)", type: "mlarea" },
       { section: "Les étapes" },
+      { obj: "ramadan", k: "stepsTitle", label: "Titre des étapes", type: "ml" },
       { obj: "ramadan", k: "stepsText", label: "Texte au-dessus des étapes", type: "mlarea" },
-      { obj: "ramadan", k: "steps", label: "Étapes", type: "list", title: function (x) { return "Étape " + (x.n || "?") + " · +" + (x.add || 0) + " familles · " + (x.dh || ""); }, blank: function () { return { n: 0, add: 0, dh: "", who: {} }; }, fields: [
-        { k: "n", label: "Numéro", type: "number" }, { k: "add", label: "Familles ajoutées", type: "number" }, { k: "dh", label: "Montant", hint: "ex. 100 000 DH", type: "text" }, { k: "who", label: "Qui finance", type: "ml" } ] },
+      { obj: "ramadan", k: "steps", label: "Étapes", type: "list", title: function (x) { return (x.n || "?") + " familles (+" + (x.add || 0) + ") · " + (x.dh || "") + " DH"; }, blank: function () { return { n: 0, add: 0, dh: "", who: {} }; }, fields: [
+        { k: "n", label: "Total de familles à cette étape", type: "number" }, { k: "add", label: "Familles ajoutées", type: "number" }, { k: "dh", label: "Montant", hint: "ex. 100 000 DH", type: "text" }, { k: "who", label: "Qui finance", type: "ml" }, { k: "image", label: "Photo de l'étape", hint: "avec 3 photos ou plus, les étapes s'affichent en chapitres photo", type: "image" } ] },
+      { obj: "ramadan", k: "stepsNote", label: "Note sous les étapes", type: "mlarea" },
       { obj: "ramadan", k: "stepWord", label: "Mot « Étape »", type: "ml" },
       { obj: "ramadan", k: "famWord", label: "Mot « familles »", type: "ml" },
       { obj: "ramadan", k: "famMore", label: "Texte « {n} familles de plus »", hint: "gardez {n}, il est remplacé par le nombre", type: "ml" },
+      { section: "Ce que nous demandons / ce que nous prenons en charge" },
+      { obj: "ramadan", k: "askTitle", label: "Titre « Ce que nous demandons »", type: "ml" },
+      { obj: "ramadan", k: "askHead", label: "Phrase forte", type: "ml" },
+      { obj: "ramadan", k: "askText", label: "Texte", type: "mlarea" },
+      { obj: "ramadan", k: "oursTitle", label: "Titre « Ce que nous prenons en charge »", type: "ml" },
+      { obj: "ramadan", k: "oursText", label: "Texte", type: "mlarea" },
       { section: "Calendrier" },
+      { obj: "ramadan", k: "calTitle", label: "Titre du calendrier", type: "ml" },
       { obj: "ramadan", k: "cal", label: "Dates", type: "list", title: function (x) { return (x && x[0] && (x[0].fr || x[0].ar)) || ""; }, blank: function () { return [{}, {}]; }, fields: [
         { k: 0, label: "Date", type: "ml" }, { k: 1, label: "Ce qui se passe", type: "mlarea" } ] },
       { section: "Ce que reçoit le partenaire (affiché aussi sur la page Collaborer)" },
       { obj: "ramadan", k: "getTitle", label: "Titre", type: "ml" },
-      { obj: "ramadan", k: "get", label: "Points", type: "list", title: function (x) { return (x && (x.fr || x.ar)) || ""; }, blank: function () { return {}; }, prim: { label: "Texte", type: "mlarea", rows: 2 } }
+      { obj: "ramadan", k: "get", label: "Points", type: "list", title: function (x) { return (x && (x.fr || x.ar)) || ""; }, blank: function () { return {}; }, prim: { label: "Texte", type: "mlarea", rows: 2 } },
+      { section: "Fin de page" },
+      { obj: "ramadan", k: "endTitle", label: "Phrase de fin", type: "ml" },
+      { obj: "ramadan", k: "endCta", label: "Bouton", type: "ml" }
     ] },
     { id: "histoire", icon: "❧", page: "about", label: "Notre histoire", hint: "Page « Notre histoire » : résumé, chapitres, leçons, axes et vision.", fields: [
       { obj: "lean", k: "story", label: "Résumé de l'histoire", type: "mlarea" },
