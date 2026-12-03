@@ -37,7 +37,7 @@
       "fr": "Dix ans de terrain à Oulad Dahou, à Agadir et dans les douars de montagne. L'histoire continue, et nous cherchons des associations et des organisations pour écrire la suite avec nous.",
       "en": "Ten years in the field in Oulad Dahou, Agadir and the mountain villages. The story goes on, and we are looking for associations and organisations to write the next chapter with us."
     },
-    "heroImage": "/assets/img/terrain/montagne.jpg",
+    "heroImage": "/assets/img/terrain/poing.jpg",
     "missionTitle": {
       "ar": "لماذا «الجوار»؟",
       "fr": "Notre raison d'être",
@@ -190,7 +190,7 @@
         "en": "Timeline: a village in 2016, a city in 2018, the mountains in 2020, Al Haouz in 2023; the new decade starts in 2026 and runs to 2036, with you."
       }
     },
-    "heroPos": "56% 50%",
+    "heroPos": "55% 50%",
     "ambition": {
       "title": {
         "ar": "حكاية أكبر منّا جميعاً.",
@@ -1641,7 +1641,7 @@
   "axes": [
     {
       "id": "solidarite",
-      "image": "/assets/img/terrain/panier-remis.jpg",
+      "image": "/assets/img/terrain/porteurs-neige.jpg",
       "title": {
         "ar": "العمل الاجتماعي",
         "fr": "Action sociale",
@@ -2807,19 +2807,19 @@
       }
     ],
     "aboutFig": {
-      "image": "/assets/img/terrain/village.jpg",
+      "image": "/assets/img/terrain/douar-familles.jpg",
       "caption": {
-        "fr": "Février 2020, commune d'Askaouen : la caravane arrive au douar.",
-        "ar": "فبراير 2020، جماعة أسكاون: القافلة تصل إلى الدوار.",
-        "en": "February 2020, Askaouen: the caravan reaches the douar."
+        "fr": "Au douar, les familles repartent avec les colis de la caravane.",
+        "ar": "في الدوار، تعود الأسر بطرود القافلة.",
+        "en": "In the douar, families head home with the caravan parcels."
       }
     },
     "collabFig": {
-      "image": "/assets/img/terrain/porter.jpg",
+      "image": "/assets/img/terrain/dechargement.jpg",
       "caption": {
-        "fr": "Le chargement d'une caravane.",
-        "ar": "شحن قافلة.",
-        "en": "Loading a caravan."
+        "fr": "Les bénévoles déchargent le camion de la caravane.",
+        "ar": "المتطوعون يفرغون شاحنة القافلة.",
+        "en": "Volunteers unload the caravan truck."
       }
     }
   }
