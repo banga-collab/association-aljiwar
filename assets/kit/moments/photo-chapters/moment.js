@@ -101,6 +101,8 @@ export default function (root, opts, lib) {
     box.setAttribute('data-edge-free', '');   // live the box is one held screen of the section: the layout check skips it
     draw(0);
     scrubber = lib.scrub(root, draw);
+    // a short screen leaves the stage no room for its panel: the chapters then stand side by side, as written
+    if (stage.clientHeight < panel.offsetHeight + 96) rest();
   };
   const rest = () => {
     if (!live) return;

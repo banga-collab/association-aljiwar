@@ -185,7 +185,7 @@ function layout(c, lang, page, title, body, desc) {
     "</div></footer>" +
     '<nav class="tabbar" aria-label="' + esc(u.menu) + '">' + TABS.map(p => '<a href="' + href(p) + '"' + (p === "" && page === "" ? ' aria-current="page"' : "") + ' data-sec="' + ANCHOR[p] + '">' + icon(TAB_ICON[p] || "home") + "<span>" + esc(p ? u[p] : u.home) + "</span></a>").join("") + "</nav>" +
     (process.env.VERCEL && s.analytics !== "off" ? '<script defer src="/_vercel/insights/script.js"></script>' : "") +
-    '<script type="module" src="/assets/kit/motion/motion.js?v=1"></script><script type="module" src="/assets/kit/moments/moments.js?v=1"></script></body></html>';
+    '<script type="module" src="/assets/kit/motion/motion.js?v=1"></script><script type="module" src="/assets/kit/moments/moments.js?v=2"></script></body></html>';
 }
 
 function pageHead(title, intro, tone) {

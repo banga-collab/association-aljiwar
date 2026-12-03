@@ -52,7 +52,7 @@ export function mount(el) {
     let opts = {};
     try { opts = JSON.parse(el.dataset.momentOpts || '{}'); } catch { console.warn(`moments: bad data-moment-opts on ${id}`); }
     const card = lib.inCard(el);
-    const [, mod] = await Promise.all([css(new URL(`${id}/moment.css`, BASE).href), import(new URL(`${id}/moment.js`, BASE).href)]);
+    const [, mod] = await Promise.all([css(new URL(`${id}/moment.css`, BASE).href), import(new URL(`${id}/moment.js?v=2`, BASE).href)]);
     // a moment light enough for a phone says so in its module (export const phone = true: one picture
     // or one line of words, transform, filter or colour, nothing pinned that a phone cannot hold): it runs
     // there too, and only reduced motion and a card keep it still. Every other moment is still on a phone
