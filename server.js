@@ -109,9 +109,9 @@ Object.assign(UI.en, { ramadan: "Ramadan 1448", activities: "What we do", projec
 Object.assign(UI.ar, { ramadan: "رمضان 1448", activities: "محاور عملنا", projects: "من الميدان", partners: "الشراكة", donate: "تعاونوا معنا", donateNow: "كونوا شركاءنا", contact: "اتصلوا بنا", writeUs: "راسلونا", learnMore: "للمزيد",
   seeActivities: "تعرفوا على محاور عملنا", allActivities: "كل المحاور", allProjects: "كل الحكايات", story: "حكايتنا", support: "شاركونا في هذا المحور", becomePartner: "اقترحوا شراكة",
   bankAsk: "في إطار اتفاقية، مع تقرير بعد كل نشاط. راسلونا لنتحدث في الأمر.", ctaText: "جمعيات ومنظمات من المغرب وخارجه: عشرون دقيقة تكفي لنتعارف.", formNoWa: "راسلونا عبر البريد الإلكتروني: نجيب كل هيئة تكتب لنا.", askInsta: "راسلونا: نجيب كل هيئة تكتب لنا." });
-Object.assign(UI.fr, { about: "Notre histoire", donate: "Collaborer", donateNow: "Nous écrire", activities: "Nos activités", projects: "Nos projets", actIntro: "Ce que l'association fait, toute l'année, avec ses bénévoles.", projIntro: "Dix ans d'actions, de la première remise de paniers à la route du séisme.", alsoAct: "Et aussi" });
-Object.assign(UI.ar, { about: "قصتنا", donate: "الشراكة", donateNow: "راسلونا", activities: "أنشطتنا", projects: "مشاريعنا", actIntro: "ما تقوم به الجمعية طوال السنة مع متطوعيها.", projIntro: "عشر سنوات من العمل، من أول توزيع للقفف إلى طريق الزلزال.", alsoAct: "وأيضاً" });
-Object.assign(UI.en, { about: "Our story", donate: "Partner with us", donateNow: "Write to us", activities: "Our activities", projects: "Our projects", actIntro: "What the association does all year round, with its volunteers.", projIntro: "Ten years of action, from the first food baskets to the earthquake road.", alsoAct: "Also" });
+Object.assign(UI.fr, { about: "Notre histoire", donate: "Collaborer", donateNow: "Nous écrire", activities: "Nos activités", projects: "Nos projets", actIntro: "Ce que l'association fait, toute l'année, avec ses bénévoles.", projIntro: "Dix ans d'actions, de la première remise de paniers à la route du séisme.", alsoAct: "Et aussi", seeProj: "Voir le projet", backProj: "Tous nos projets", didProj: "Ce que nous avons fait", withProj: "Avec", prevProj: "Projet précédent", nextProj: "Projet suivant" });
+Object.assign(UI.ar, { about: "قصتنا", donate: "الشراكة", donateNow: "راسلونا", activities: "أنشطتنا", projects: "مشاريعنا", actIntro: "ما تقوم به الجمعية طوال السنة مع متطوعيها.", projIntro: "عشر سنوات من العمل، من أول توزيع للقفف إلى طريق الزلزال.", alsoAct: "وأيضاً", seeProj: "عرض المشروع", backProj: "كل مشاريعنا", didProj: "ما قمنا به", withProj: "بمشاركة", prevProj: "المشروع السابق", nextProj: "المشروع التالي" });
+Object.assign(UI.en, { about: "Our story", donate: "Partner with us", donateNow: "Write to us", activities: "Our activities", projects: "Our projects", actIntro: "What the association does all year round, with its volunteers.", projIntro: "Ten years of action, from the first food baskets to the earthquake road.", alsoAct: "Also", seeProj: "See the project", backProj: "All our projects", didProj: "What we did", withProj: "With", prevProj: "Previous project", nextProj: "Next project" });
 const ICONS = {
   box: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
   heart: '<path d="M12 20s-7-4.4-9-9.2C1.6 7.4 4 4 7.3 4c2 0 3.4 1.1 4.7 2.8C13.3 5.1 14.7 4 16.7 4 20 4 22.4 7.4 21 10.8 19 15.6 12 20 12 20z"/>',
@@ -163,7 +163,7 @@ function layout(c, lang, page, title, body, desc) {
     '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>" +
     '<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/assets/img/icon-16.png"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png"><link rel="manifest" href="/assets/site.webmanifest"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">' +
-    '<link rel="stylesheet" href="/assets/css/site.css?v=48"><link rel="stylesheet" href="/assets/kit/motion/motion.css?v=1"><link rel="stylesheet" href="/assets/css/taste.css?v=4"><script src="/assets/js/site.js?v=42"></script>' +
+    '<link rel="stylesheet" href="/assets/css/site.css?v=48"><link rel="stylesheet" href="/assets/kit/motion/motion.css?v=1"><link rel="stylesheet" href="/assets/css/taste.css?v=6"><script src="/assets/js/site.js?v=42"></script>' +
     '<link rel="modulepreload" href="/assets/kit/moments/moments.js"><link rel="modulepreload" href="/assets/kit/moments/lib.js"></head><body class="page-' + (page || "home") + '">' +
     '<a class="skip" href="#main">↓</a>' + (c._demo ? '<div class="demo-bar">' + esc(u.demo) + "</div>" : "") + rmBar + '<header class="top"><div class="wrap top-in">' +
     '<a class="brand" href="' + href("") + '" aria-label="' + esc(name) + '"><img src="/assets/img/logo-sm.png" alt="' + esc(name) + '" width="62" height="56"></a>' +
@@ -407,8 +407,8 @@ function onePage(c, lang, u, href) {
   const year = p => (String(tr(p.when, "fr")).match(/\b(20\d\d)\b/) || [])[1] || "";
   const projs = (c.projects || []).filter(p => tr(p.title, lang) && p.status !== "current");
   const projects = '<section class="block soft one-sec" id="projets"><div class="wrap"><div class="one-head"><h2>' + esc(u.projects) + "</h2><p>" + esc(u.projIntro) + "</p></div>" +
-    '<ol class="proj-list">' + projs.map(p => { const ph = pic(p.image); return '<li class="proj-row' + (ph ? " has-pic" : "") + '" id="' + esc(p.id) + '"><span class="proj-y" dir="ltr">' + esc(year(p)) + '</span><div class="proj-txt"><h3>' + esc(tr(p.title, lang)) + "</h3>" +
-      ((tr(p.when, lang) || tr(p.where, lang)) ? '<p class="proj-meta">' + esc([tr(p.when, lang), tr(p.where, lang)].filter(Boolean).join(" · ")) + "</p>" : "") + first(p.text) + "</div>" +
+    '<ol class="proj-list">' + projs.map(p => { const ph = pic(p.image); return '<li class="proj-row' + (ph ? " has-pic" : "") + '" id="' + esc(p.id) + '"><span class="proj-y" dir="ltr">' + esc(year(p)) + '</span><div class="proj-txt"><h3><a class="proj-link" href="/' + lang + "/projets/" + esc(p.id) + '">' + esc(tr(p.title, lang)) + "</a></h3>" +
+      ((tr(p.when, lang) || tr(p.where, lang)) ? '<p class="proj-meta">' + esc([tr(p.when, lang), tr(p.where, lang)].filter(Boolean).join(" · ")) + "</p>" : "") + first(p.text) + '<span class="proj-more">' + esc(u.seeProj) + icon("arrow", "flip") + "</span></div>" +
       (ph ? '<figure class="proj-pic"><img src="' + esc(ph) + '"' + srcset(ph, "(max-width: 800px) 90vw, 320px") + ' alt="' + esc(tr(p.title, lang)) + '" loading="lazy" decoding="async"></figure>' : "") + "</li>"; }).join("") + "</ol></div></section>";
 
   const nb = x => String(x).replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u202f").replace(/ (DH|€|%)/g, "\u00a0$1"), t = k => nb(esc(tr(rm[k], lang)));
@@ -420,6 +420,23 @@ function onePage(c, lang, u, href) {
   const collab = leanCollab(c, lang, u, href).replace(/^<section class="phead-wrap hero" data-enter><div class="wrap"><div class="phead ?"><div class="rings" aria-hidden="true"><span><\/span><span><\/span><span><\/span><\/div><h1 class="rv">([\s\S]*?)<\/h1>(?:<div class="lead rv" style="--d:1">([\s\S]*?)<\/div>)?<\/div><\/div><\/section><section class="block"><div class="wrap"><h2>/,
       (m0, title, lead) => '<section class="block one-sec" id="collaborer"><div class="wrap"><p class="pill-label">' + title + "</p>" + (lead ? '<div class="one-lead">' + lead + "</div>" : "") + "<h2>").replace(' data-moment="picture-develops"', "");
   return hero + story + activities + projects + ramadan + collab;
+}
+/* a project's own page: what, when, where, what was done, the photographs; previous and next */
+function projList(c) { return (c.projects || []).filter(p => p && p.id && tr(p.title, "fr") + tr(p.title, "ar") && p.status !== "current"); }
+function projectPage(c, lang, u, href, p) {
+  const all = projList(c), i = all.indexOf(p), prev = all[i - 1], next = all[i + 1];
+  const did = (p.did || []).map(d => tr(d, lang)).filter(Boolean), by = tr(p.by, lang), y = (String(tr(p.when, "fr")).match(/\b(20\d\d)\b/) || [])[1] || "";
+  const back = '<a class="proj-back" href="' + href("projects") + '">' + icon("arrow") + esc(u.backProj) + "</a>";
+  const im = img(p.image), im2 = img(p.image2);
+  const link = (q, label, cls) => q ? '<a class="proj-nav-a ' + cls + '" href="/' + lang + "/projets/" + esc(q.id) + '"><small>' + esc(label) + "</small><strong>" + esc(tr(q.title, lang)) + "</strong></a>" : "<span></span>";
+  return '<section class="phead-wrap hero proj-hero" data-enter><div class="wrap">' + back + (y ? '<p class="proj-y" dir="ltr">' + esc(y) + "</p>" : "") + "<h1>" + esc(tr(p.title, lang)) + "</h1>" +
+      ((tr(p.when, lang) || tr(p.where, lang)) ? '<p class="proj-meta">' + icon("pin") + "<span>" + esc([tr(p.when, lang), tr(p.where, lang)].filter(Boolean).join(" · ")) + "</span></p>" : "") + "</div></section>" +
+    (im ? '<section class="block lean-figwrap"><div class="wrap"><figure class="lean-fig" data-moment="picture-develops"><img src="' + esc(im) + '"' + srcset(im, "(max-width: 800px) 100vw, 1100px") + ' alt="' + esc(tr(p.title, lang)) + '" decoding="async"></figure></div></section>' : "") +
+    '<section class="block"><div class="wrap proj-body"><div class="proj-text">' + paras(tr(p.text, lang)) + "</div>" +
+      (did.length || by ? '<aside class="proj-facts">' + (did.length ? "<h2>" + esc(u.didProj) + '</h2><ul class="rm-get">' + did.map(d => "<li>" + esc(d) + "</li>").join("") + "</ul>" : "") + (by ? "<h2>" + esc(u.withProj) + "</h2><p>" + esc(by) + "</p>" : "") + "</aside>" : "") + "</div></section>" +
+    (im2 ? '<section class="block tight"><div class="wrap"><figure class="proj-fig2"><img src="' + esc(im2) + '"' + srcset(im2, "(max-width: 800px) 100vw, 1100px") + ' alt="' + esc(tr(p.title, lang)) + '" loading="lazy" decoding="async"></figure></div></section>' : "") +
+    '<section class="block soft"><div class="wrap proj-nav">' + link(prev, u.prevProj, "prev") + link(next, u.nextProj, "next") + "</div></section>" +
+    leanEnd(c, lang, u, href);
 }
 /* the Ramadan steps as photo-chapters; without photographs, the plain track */
 function rmChapters(rm, lang, t) {
@@ -770,8 +787,10 @@ async function handle(req, res) {
     if (p === "/robots.txt") return send(res, 200, "User-agent: *\nDisallow: /admin\nDisallow: /api/\n" + (safeUrl(c.site && c.site.siteUrl) ? "Sitemap: " + safeUrl(c.site.siteUrl).replace(/\/+$/, "") + "/sitemap.xml\n" : ""), { "Content-Type": "text/plain; charset=utf-8" });
     if (p === "/sitemap.xml") {
       const base = safeUrl(c.site && c.site.siteUrl).replace(/\/+$/, "") || ((isHttps(req) ? "https://" : "http://") + req.headers.host);
-      return send(res, 200, '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + LANGS.flatMap(l => PAGES.concat(EXTRA).concat(newsList(c).map(n => "news/" + n.id)).map(pg => "<url><loc>" + esc(base + "/" + l + "/" + (SLUG[pg] || pg)) + "</loc></url>")).join("") + "</urlset>", { "Content-Type": "application/xml; charset=utf-8" });
+      return send(res, 200, '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + LANGS.flatMap(l => PAGES.concat(EXTRA).concat(projList(c).map(x => "projets/" + x.id)).map(pg => "<url><loc>" + esc(base + "/" + l + "/" + (SLUG[pg] || pg)) + "</loc></url>")).join("") + "</urlset>", { "Content-Type": "application/xml; charset=utf-8" });
     }
+    const pj = /^\/(ar|fr|en)\/projets\/([a-z0-9-]{1,60})\/?$/.exec(p);
+    if (pj) { const pr = projList(c).find(x => x.id === pj[2]); if (pr) { const L2 = pj[1], U2 = UI[L2]; return send(res, 200, layout(c, L2, "projets/" + pr.id, tr(pr.title, L2), projectPage(c, L2, U2, q => sec(L2, q), pr), String(tr(pr.text, L2)).split(/\n\s*\n/)[0]), { "Cache-Control": "public, max-age=0, s-maxage=60, stale-while-revalidate=86400" }); } }
     const na = /^\/(ar|fr|en)\/news\/([a-z0-9-]{1,60})\/?$/.exec(p);
     if (na) { const html = render(c, na[1], "news/" + na[2], url.searchParams); if (html) return send(res, 200, html, { "Cache-Control": "public, max-age=0, s-maxage=60, stale-while-revalidate=86400" }); }
     const m = /^\/(ar|fr|en)(?:\/([a-z]*))?\/?$/.exec(p);
