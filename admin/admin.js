@@ -11,6 +11,9 @@
     { id: "dashboard", icon: "◫", page: "", label: "Tableau de bord", hint: "Vue d'ensemble du site : ce qui est prêt, ce qui manque, la cagnotte.", custom: true },
 { id: "ramadan", icon: "☾", page: "ramadan", label: "Ramadan 1448", hint: "Page Ramadan : titre, étapes, calendrier et ce que reçoit le partenaire.", fields: [
       { obj: "ramadan", k: "nav", label: "Nom dans le menu", type: "ml" },
+      { obj: "ramadan", k: "endDate", label: "Mise en avant sur l'accueil jusqu'au", hint: "format AAAA-MM-JJ, ex. 2027-02-21 — le lendemain, la campagne disparaît de l'accueil et du menu ; vide = toujours affichée", type: "text", ph: "2027-02-21" },
+      { obj: "ramadan", k: "tag", label: "Petit badge (accueil)", hint: "ex. En ce moment", type: "ml" },
+      { obj: "ramadan", k: "bar", label: "Phrase de la bannière (accueil)", type: "ml" },
       { obj: "ramadan", k: "title", label: "Titre", type: "ml" },
       { obj: "ramadan", k: "lead", label: "Introduction", type: "mlarea" },
       { obj: "ramadan", k: "image", label: "Photo principale", type: "image" },

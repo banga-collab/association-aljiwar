@@ -11,14 +11,14 @@ const UPLOADS = path.join(ROOT, "assets", "uploads");
 const SERVERLESS = !!process.env.VERCEL;
 const LANGS = ["ar", "fr", "en"];
 const PAGES = [""];
-const NAV = ["", "about", "activities", "projects", "ramadan", "donate"];   // menu du haut : les sections de la page unique
-const TABS = ["", "activities", "projects", "ramadan", "donate"];           // barre du bas sur mobile
+const NAV = ["", "about", "projects", "ramadan", "donate"];   // menu du haut : les sections de la page unique
+const TABS = ["", "about", "projects", "ramadan", "donate"];           // barre du bas sur mobile
 const ANCHOR = { "": "top", about: "histoire", activities: "activites", projects: "projets", ramadan: "ramadan", donate: "collaborer" };
 const sec = (lang, p) => "/" + lang + "/" + (p ? "#" + (ANCHOR[p] || p) : "");
 const SLUG = { donate: "collaborer" };                       // adresse publique d'une page
 const EXTRA = [];
-const MOVED = { about: "about", histoire: "about", activities: "activities", activites: "activities", projects: "projects", projets: "projects", ramadan: "ramadan", donate: "donate", transparency: "donate", contact: "donate", faq: "donate", partners: "donate", news: "" };   // anciennes pages, renvoyées vers les quatre pages
-const FOOT = ["", "about", "activities", "projects", "ramadan", "donate"];                       // reachable from the footer, not in the top menu
+const MOVED = { about: "about", histoire: "about", activities: "projects", activites: "projects", projects: "projects", projets: "projects", ramadan: "ramadan", donate: "donate", transparency: "donate", contact: "donate", faq: "donate", partners: "donate", news: "" };   // anciennes pages, renvoyées vers les quatre pages
+const FOOT = ["", "about", "projects", "ramadan", "donate"];                       // reachable from the footer, not in the top menu
 const DEFAULT_URL = process.env.SITE_URL || "https://www.al-jiwar.com";
 const LANG_NAMES = { ar: "العربية", fr: "Français", en: "English" };
 const LOCALES = { ar: "ar_MA", fr: "fr_FR", en: "en_US" };
@@ -141,10 +141,16 @@ const SMALL = new Set(["montagne", "ruelle", "porter2", "village", "porter", "po
 const srcset = (s, sizes) => { const m = /^\/assets\/img\/terrain\/([\w-]+)\.jpg$/.exec(String(s || "")); return m && SMALL.has(m[1]) ? ' srcset="/assets/img/terrain/' + m[1] + '-m.jpg 720w, ' + s + ' 1200w" sizes="' + (sizes || "(max-width: 800px) 100vw, 50vw") + '"' : ""; };
 const icon = (n, cls) => '<svg class="ico ' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[n] || ICONS.heart) + "</svg>";
 
+/* the Ramadan campaign shows on the home page and in the menu until its end date (Morocco time), then steps aside on its own */
+const todayMa = () => new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Casablanca" });
+function rmLive(c) { const rm = c.ramadan || {}; if (!tr(rm.title, "fr") && !tr(rm.title, "ar")) return false; const end = String(rm.endDate || "").trim(); return !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(end) || todayMa() <= end; }
+const RM_GO = { fr: "Découvrir", ar: "اكتشفوا", en: "Find out more" };
+
 /* ---------------- page rendering ---------------- */
 function layout(c, lang, page, title, body, desc) {
   const u = UI[lang], s = c.site || {}, name = tr(s.name, lang), href = p => sec(lang, p);
-  const nav = NAV.map(p => '<a href="' + href(p) + '"' + (p === "ramadan" ? ' class="nav-now"' : "") + (p === "" && page === "" ? ' aria-current="page"' : "") + ' data-sec="' + ANCHOR[p] + '">' + (p === "ramadan" ? '<i aria-hidden="true"></i>' : "") + esc(p ? u[p] : u.home) + "</a>").join("");
+  const live = rmLive(c), keep = p => p !== "ramadan" || live, tabs = TABS.filter(keep);
+  const nav = NAV.filter(keep).map(p => '<a href="' + href(p) + '"' + (p === "ramadan" ? ' class="nav-now"' : "") + (p === "" && page === "" ? ' aria-current="page"' : "") + ' data-sec="' + ANCHOR[p] + '">' + (p === "ramadan" ? '<i aria-hidden="true"></i>' : "") + esc(p ? u[p] : u.home) + "</a>").join("");
   const rmBar = "";
   const langs = LANGS.map(l => '<a href="/' + l + "/" + (SLUG[page] || page) + '" lang="' + l + '" aria-label="' + ({ ar: "ع", fr: "FR", en: "EN" })[l] + " " + LANG_NAMES[l] + '" title="' + LANG_NAMES[l] + '"' + (l === lang ? ' aria-current="true"' : "") + ">" + ({ ar: "ع", fr: "FR", en: "EN" })[l] + "</a>").join("");
   const base = (safeUrl(s.siteUrl) || DEFAULT_URL).replace(/\/+$/, "");
@@ -163,7 +169,7 @@ function layout(c, lang, page, title, body, desc) {
     '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>" +
     '<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/assets/img/icon-16.png"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png"><link rel="manifest" href="/assets/site.webmanifest"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">' +
-    '<link rel="stylesheet" href="/assets/css/site.css?v=48"><link rel="stylesheet" href="/assets/kit/motion/motion.css?v=1"><link rel="stylesheet" href="/assets/css/taste.css?v=9"><link rel="stylesheet" href="/assets/css/future.css?v=8"><script src="/assets/js/future.js?v=2" defer></script><script src="/assets/js/site.js?v=43"></script>' +
+    '<link rel="stylesheet" href="/assets/css/site.css?v=48"><link rel="stylesheet" href="/assets/kit/motion/motion.css?v=1"><link rel="stylesheet" href="/assets/css/taste.css?v=17"><link rel="stylesheet" href="/assets/css/future.css?v=8"><script src="/assets/js/future.js?v=2" defer></script><script src="/assets/js/site.js?v=43"></script>' +
     '<link rel="modulepreload" href="/assets/kit/moments/moments.js"><link rel="modulepreload" href="/assets/kit/moments/lib.js"></head><body class="page-' + (page || "home") + '">' +
     '<a class="skip" href="#main" aria-label="' + ({ ar: "تخطَّ إلى المحتوى", fr: "Aller au contenu", en: "Skip to content" })[lang] + '">↓</a>' + (c._demo ? '<div class="demo-bar">' + esc(u.demo) + "</div>" : "") + rmBar + '<header class="top"><div class="wrap top-in">' +
     '<a class="brand" href="' + href("") + '" aria-label="' + esc(name) + '"><img src="/assets/img/logo-sm.png" alt="' + esc(name) + '" width="62" height="56"></a>' +
@@ -179,11 +185,11 @@ function layout(c, lang, page, title, body, desc) {
             .filter(x => x[1]).map(x => '<a href="' + esc(x[1]) + '" aria-label="' + esc(x[2]) + '" title="' + esc(x[2]) + '"' + (/^https/.test(x[1]) ? ' target="_blank" rel="noopener"' : "") + ">" + icon(x[0]) + "</a>").join("") + "</div>" +
           (s.phone ? '<p class="foot-tel" dir="ltr"><a href="tel:' + esc(s.phone.replace(/\s/g, "")) + '">' + esc(s.phone) + "</a>" + (s.phone2 ? ' · <a href="tel:' + esc(s.phone2.replace(/\s/g, "")) + '">' + esc(s.phone2) + "</a>" : "") + "</p>" : "") +
           (tr(s.address, lang) ? '<p class="foot-addr">' + esc(tr(s.address, lang)) + "</p>" : "") + "</div>" +
-        '<nav class="foot-nav" aria-label="' + esc(u.menu) + '">' + FOOT.map(p => '<a href="' + href(p) + '">' + esc(p ? u[p] : u.home) + "</a>").join("") + "</nav>" +
+        '<nav class="foot-nav" aria-label="' + esc(u.menu) + '">' + FOOT.filter(keep).map(p => '<a href="' + href(p) + '">' + esc(p ? u[p] : u.home) + "</a>").join("") + "</nav>" +
       "</div>" +
       '<div class="foot-end"><span>© ' + new Date().getFullYear() + " " + esc(name) + '</span><span class="foot-langs">' + LANGS.map(l => '<a href="/' + l + "/" + (SLUG[page] || page) + '" lang="' + l + '">' + LANG_NAMES[l] + "</a>").join("") + "</span></div>" +
     "</div></footer>" +
-    '<nav class="tabbar" aria-label="' + esc(u.menu) + '">' + TABS.map(p => '<a href="' + href(p) + '"' + (p === "" && page === "" ? ' aria-current="page"' : "") + ' data-sec="' + ANCHOR[p] + '">' + icon(TAB_ICON[p] || "home") + "<span>" + esc(p ? u[p] : u.home) + "</span></a>").join("") + "</nav>" +
+    '<nav class="tabbar" style="--tabs:' + tabs.length + '" aria-label="' + esc(u.menu) + '">' + tabs.map(p => '<a href="' + href(p) + '"' + (p === "" && page === "" ? ' aria-current="page"' : "") + ' data-sec="' + ANCHOR[p] + '">' + icon(TAB_ICON[p] || "home") + "<span>" + esc(p ? u[p] : u.home) + "</span></a>").join("") + "</nav>" +
     (process.env.VERCEL && s.analytics !== "off" ? '<script defer src="/_vercel/insights/script.js"></script>' : "") +
     '<script type="module" src="/assets/kit/motion/motion.js?v=1"></script><script type="module" src="/assets/kit/moments/moments.js?v=2"></script></body></html>';
 }
@@ -261,10 +267,12 @@ function partnersGrid(c, lang, u) {
   }).join("") + "</div>";
 }
 
-function doorsHtml(c, lang, href) {
-  const h = c.home || {}, d = h.doors || {}, src = img(h.heroImage); if (!src) return "";
+function doorsHtml(c, lang, href, live) {
+  const h = c.home || {}, d = h.doors || {}, src = img(h.heroImage), rm = c.ramadan || {}; if (!src) return "";
+  const d2 = live ? '<a class="door d2 d2-rm" href="' + href("ramadan") + '"><span class="door-go" aria-hidden="true">' + icon("arrow", "flip") + '</span><span class="door-y"><i class="rm-flag-dot" aria-hidden="true"></i>' + esc(tr(rm.tag, lang) || tr(rm.nav, lang)) + "</span><strong>" + esc(tr(rm.nav, lang)) + '</strong><span class="door-s">' + esc(tr(rm.title, lang)) + "</span></a>"
+    : '<a class="door d2" href="' + href("donate") + '"><span class="door-go" aria-hidden="true">' + icon("arrow", "flip") + '</span><span class="door-y" dir="ltr">' + esc(d.y2) + "</span><strong>" + esc(tr(d.t2, lang)) + '</strong><span class="door-s">' + esc(tr(d.s2, lang)) + "</span></a>";
   return '<div class="doors rv" style="--d:3"><figure class="door d1"><img src="' + esc(src) + '"' + srcset(src, "(max-width: 800px) 55vw, 260px") + ' fetchpriority="high" alt="' + esc(tr(h.heroAlt, lang)) + '"' + (/^\d{1,3}% \d{1,3}%$/.test(String(h.heroPos || "")) ? ' style="object-position:' + h.heroPos + '"' : "") + '><figcaption><span class="door-y" dir="ltr">' + esc(d.y1) + "</span><strong>" + esc(tr(d.t1, lang)) + "</strong></figcaption></figure>" +
-    '<a class="door d2" href="' + href("donate") + '"><span class="door-go" aria-hidden="true">' + icon("arrow", "flip") + '</span><span class="door-y" dir="ltr">' + esc(d.y2) + "</span><strong>" + esc(tr(d.t2, lang)) + '</strong><span class="door-s">' + esc(tr(d.s2, lang)) + "</span></a></div>";
+    d2 + "</div>";
 }
 function ambitionBlock(c, lang) {
   const a = (c.home || {}).ambition; if (!a) return "";
@@ -386,9 +394,10 @@ function onePage(c, lang, u, href) {
   const used = new Set([h.heroImage, a.image, L.aboutFig && L.aboutFig.image, rm.image, L.collabFig && L.collabFig.image].concat((c.axes || []).map(x => x.image), (rm.steps || []).map(x => x.image)).map(img).filter(Boolean));
   const pic = x => { const p = img(x); if (!p || used.has(p)) return ""; used.add(p); return p; };
   const first = t => paras(String(tr(t, lang) || "").split(/\n\s*\n/)[0]);
-  const hm = String(img(h.heroImage) || "");
+  const hm = String(img(h.heroImage) || ""), live = rmLive(c);
+  const rmFlag = live ? '<a class="rm-flag" href="' + href("ramadan") + '"><span class="rm-flag-dot" aria-hidden="true"></span><b>' + esc(tr(rm.tag, lang) || tr(rm.nav, lang)) + '</b><span class="rm-flag-t">' + esc(tr(rm.bar, lang) || tr(rm.title, lang)) + '</span><span class="rm-flag-go">' + esc(RM_GO[lang]) + icon("arrow", "flip") + "</span></a>" : "";
   const hero = '<section class="a-hero hero" id="top" data-enter' + (hm ? ' style="--hero:url(' + esc(hm) + ')"' : "") + '><div class="wrap a-hero-in"><div class="a-hero-text"><h1 class="a-title">' + String(tr(h.heroTitle, lang)).split(/(?<=[.!?؟])\s+/).map(t => '<span class="s">' + esc(t) + "</span>").join(" ") + "</h1>" +
-    '<p class="a-sub">' + esc(tr(h.heroText, lang)) + '</p><div class="a-ctas"><a class="btn btn-orange btn-lg" href="' + href("donate") + '">' + esc(u.writeUs) + '</a><a class="btn btn-line btn-lg" href="' + href("projects") + '">' + esc(u.projects) + "</a></div></div>" + doorsHtml(c, lang, href) + "</div></section>";
+    '<p class="a-sub">' + esc(tr(h.heroText, lang)) + '</p>' + rmFlag + '<div class="a-ctas"><a class="btn btn-orange btn-lg" href="' + href("donate") + '">' + esc(u.writeUs) + '</a><a class="btn btn-line btn-lg" href="' + href("projects") + '">' + esc(u.projects) + "</a></div></div>" + doorsHtml(c, lang, href, live) + "</div></section>";
 
   const story = '<section class="block one-sec" id="histoire"><div class="wrap split"><div><h2>' + esc(u.about) + '</h2><div class="one-lead">' + paras(tr(a.intro, lang)) + "</div>" + paras(tr(L.story, lang) || tr(a.story, lang)) + "</div>" + media(a.image, u.about, "logo", "tall", "blue") + "</div></section>" +
     leanForces(c, lang) + leanTrack(c, lang) +
@@ -398,12 +407,6 @@ function onePage(c, lang, u, href) {
     '<section class="a-sec statement"><div class="wrap"><p class="pill-label">' + esc(tr(L.visionLabel, lang)) + '</p><p class="mo-wh__text">' + esc(tr(L.vision, lang)) + "</p>" +
       ((am.goals || []).length ? '<ul class="one-goals">' + am.goals.map(g => "<li>" + esc(tr(g, lang)) + "</li>").join("") + "</ul>" : "") + "</div></section>" + leanFig(L.aboutFig, lang);
 
-  const acts = (c.activities || []).filter(x => tr(x.title, lang)), big = [], small = [];
-  acts.forEach(x => { const p = pic(x.image); (p && big.length < 4 ? big : small).push(Object.assign({}, x, { _p: p })); });
-  const activities = '<section class="block one-sec" id="activites"><div class="wrap"><div class="one-head"><h2>' + esc(u.activities) + "</h2><p>" + esc(u.actIntro) + "</p></div>" +
-    '<ul class="act-grid">' + big.map(x => '<li class="act-card"><figure><img src="' + esc(x._p) + '"' + srcset(x._p, "(max-width: 800px) 80vw, 280px") + ' alt="' + esc(tr(x.title, lang)) + '" loading="lazy" decoding="async"></figure><div class="act-body"><span class="icon-dot">' + icon(x.icon) + "</span><h3>" + esc(tr(x.title, lang)) + "</h3>" + paras(tr(x.text, lang)) + "</div></li>").join("") + "</ul>" +
-    (small.length ? '<h3 class="act-also">' + esc(u.alsoAct) + '</h3><ul class="act-mini">' + small.map(x => '<li><span class="icon-dot">' + icon(ICONS[x.icon] ? x.icon : "heart") + "</span><div><h4>" + esc(tr(x.title, lang)) + "</h4><p>" + esc(String(tr(x.text, lang)).split(/\n\s*\n/)[0]) + "</p></div></li>").join("") + "</ul>" : "") + "</div></section>";
-
   const year = p => (String(tr(p.when, "fr")).match(/\b(20\d\d)\b/) || [])[1] || "";
   const projs = (c.projects || []).filter(p => tr(p.title, lang) && p.status !== "current");
   const projects = '<section class="block soft one-sec" id="projets"><div class="wrap"><div class="one-head"><h2>' + esc(u.projects) + "</h2><p>" + esc(u.projIntro) + "</p></div>" +
@@ -412,14 +415,14 @@ function onePage(c, lang, u, href) {
       (ph ? '<figure class="proj-pic"><img src="' + esc(ph) + '"' + srcset(ph, "(max-width: 800px) 90vw, 320px") + ' alt="' + esc(tr(p.title, lang)) + '" loading="lazy" decoding="async"></figure>' : "") + "</li>"; }).join("") + "</ol></div></section>";
 
   const nb = x => String(x).replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u202f").replace(/ (DH|€|%)/g, "\u00a0$1"), t = k => nb(esc(tr(rm[k], lang)));
-  const ramadan = tr(rm.title, lang) ? '<section class="rm-hero one-sec" id="ramadan"><div class="wrap rm-hero-in"><div><span class="pill-label">' + t("nav") + "</span><h2>" + t("title") + '</h2><p class="lead">' + t("lead") + '</p><a class="btn btn-orange btn-lg" href="' + href("donate") + '">' + esc(u.writeUs) + "</a></div>" + figure(rm.image, tr(rm.imageCaption, lang), "rm-fig") + "</div></section>" +
+  const ramadan = live && tr(rm.title, lang) ? '<section class="rm-hero one-sec" id="ramadan"><div class="wrap rm-hero-in"><div><span class="pill-label">' + t("nav") + "</span><h2>" + t("title") + '</h2><p class="lead">' + t("lead") + '</p><a class="btn btn-orange btn-lg" href="' + href("donate") + '">' + esc(u.writeUs) + "</a></div>" + figure(rm.image, tr(rm.imageCaption, lang), "rm-fig") + "</div></section>" +
     rmChapters(rm, lang, t) +
     '<section class="block soft"><div class="wrap rm-two"><div class="card pad rm-ask"><small>' + t("askTitle") + "</small><h3>" + t("askHead") + "</h3><p>" + t("askText") + '</p></div><div class="card pad"><small>' + t("oursTitle") + "</small><p>" + t("oursText") + "</p></div></div></section>" +
     '<section class="block"><div class="wrap narrow"><h3 class="rm-cal-t">' + t("calTitle") + '</h3><ol class="rm-cal">' + (rm.cal || []).map(r => "<li><strong>" + esc(tr(r[0], lang)) + "</strong><span>" + esc(tr(r[1], lang)) + "</span></li>").join("") + '</ol><p class="rm-notice">' + t("notice") + "</p></div></section>" : "";
 
   const collab = leanCollab(c, lang, u, href).replace(/^<section class="phead-wrap hero" data-enter><div class="wrap"><div class="phead ?"><div class="rings" aria-hidden="true"><span><\/span><span><\/span><span><\/span><\/div><h1 class="rv">([\s\S]*?)<\/h1>(?:<div class="lead rv" style="--d:1">([\s\S]*?)<\/div>)?<\/div><\/div><\/section><section class="block"><div class="wrap"><h2>/,
       (m0, title, lead) => '<section class="block one-sec" id="collaborer"><div class="wrap"><p class="pill-label">' + title + "</p>" + (lead ? '<div class="one-lead">' + lead + "</div>" : "") + "<h2>").replace(' data-moment="picture-develops"', "");
-  return hero + story + activities + projects + ramadan + collab;
+  return hero + ramadan + story + projects + collab;
 }
 /* a project's own page: what, when, where, what was done, the photographs; previous and next */
 function projList(c) { return (c.projects || []).filter(p => p && p.id && tr(p.title, "fr") + tr(p.title, "ar") && p.status !== "current"); }
