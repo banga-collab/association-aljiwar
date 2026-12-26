@@ -3,6 +3,11 @@
   "use strict";
   var root = document.documentElement, $ = function (s, b) { return Array.prototype.slice.call((b || document).querySelectorAll(s)); }, rtl = root.dir === "rtl", IO = "IntersectionObserver" in window;
 
+  /* a photo whose light version fails falls back to the original */
+  var rescue = function (i) { if (i.hasAttribute("srcset")) { i.removeAttribute("srcset"); i.src = i.getAttribute("src"); } };
+  document.addEventListener("error", function (e) { if (e.target && e.target.tagName === "IMG") rescue(e.target); }, true);
+  $("img[srcset]").forEach(function (i) { if (i.complete && !i.naturalWidth && i.loading !== "lazy") rescue(i); });
+
   /* arrivals */
   var rv = $(".rv");
   if (IO) { var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add("in"); seen.unobserve(e.target); } }); }, { rootMargin: "0px 0px -6% 0px" }); rv.forEach(function (e) { seen.observe(e); }); }

@@ -1,6 +1,6 @@
 """Prépare les photos du site : versions légères .webp (480, 960 px, taille d'origine) et images de partage (1200x630).
 Usage : python tools/images.py      (à relancer après l'ajout d'une photo dans assets/img/terrain)"""
-import glob, os
+import base64, glob, io, json, os
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageOps
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "img")
@@ -26,3 +26,10 @@ def one(f):
 
 files = [f for f in glob.glob(os.path.join(SRC, "*.jpg")) if not f.endswith("-m.jpg")]
 with ThreadPoolExecutor(6) as ex: print(len(list(ex.map(one, files))), "photos")
+
+# une miniature floue de chaque photo, visible tout de suite pendant que la vraie se charge
+tiny = {}
+for f in files:
+    im = ImageOps.exif_transpose(Image.open(f)).convert("RGB"); im.thumbnail((28, 28)); b = io.BytesIO(); im.save(b, "WEBP", quality=45)
+    tiny[os.path.splitext(os.path.basename(f))[0]] = base64.b64encode(b.getvalue()).decode()
+json.dump(tiny, open(os.path.join(WEB, "tiny.json"), "w"), indent=0, sort_keys=True)
