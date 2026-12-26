@@ -14,10 +14,18 @@ node server.js
 
 ## Pages
 
-Accueil · Qui sommes-nous · Activités · Projets · Partenaires · Faire un don · Contact
+- `/fr/`, `/ar/`, `/en/` : tout sur une page (Ramadan, Notre histoire, Nos projets, Collaborer).
+- `/fr/projets/<id>` : une page par projet, avec ses photos.
+- `/fr/dossier` : le dossier partenaire, cinq pages A4 à imprimer ou à enregistrer en PDF, rempli avec les textes de l'admin.
+- La partie Ramadan disparaît toute seule après la date de fin réglée dans l'admin.
 
-Tout le contenu est dans `data/content.json` et se modifie depuis l'admin (onglets Général, Accueil, Qui sommes-nous, Activités, Projets, Partenaires, Dons & contact).
-Un champ vide (téléphone, RIB, chiffre clé…) n'apparaît pas sur le site. Les textes entre crochets `[À compléter …]` sont à remplacer.
+Tout le contenu est dans `data/content.json` et se modifie depuis l'admin. Un champ vide n'apparaît pas sur le site.
+
+## Fichiers
+
+- `server.js` : adresses, admin, Google (sitemap, robots, llms.txt) ; `lib/pages.js` : le HTML des pages.
+- `assets/css/main.css`, `assets/js/main.js`, `assets/fonts/` : apparence, d'après la charte graphique.
+- `tools/images.py` : prépare les photos légères (webp) et les images de partage. À relancer après l'ajout de photos dans `assets/img/terrain` ; sans cela, le site affiche la photo d'origine.
 
 ## En ligne sur Vercel (admin qui enregistre dans GitHub)
 

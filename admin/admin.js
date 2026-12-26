@@ -9,8 +9,9 @@
 
   var TABS = [
     { id: "dashboard", icon: "◫", page: "", label: "Tableau de bord", hint: "Vue d'ensemble du site : ce qui est prêt, ce qui manque, la cagnotte.", custom: true },
-{ id: "ramadan", icon: "☾", page: "ramadan", label: "Ramadan 1448", hint: "Page Ramadan : titre, étapes, calendrier et ce que reçoit le partenaire.", fields: [
+    { id: "ramadan", icon: "☾", page: "ramadan", label: "Ramadan 1448", hint: "Page Ramadan : titre, étapes, calendrier et ce que reçoit le partenaire.", fields: [
       { obj: "ramadan", k: "nav", label: "Nom dans le menu", type: "ml" },
+      { obj: "ramadan", k: "deadline", label: "Date limite pour les partenaires", hint: "format AAAA-MM-JJ, ex. 2027-01-10 ; le lendemain, elle disparaît toute seule du site ; vide = pas de date", type: "text", ph: "2027-01-10" },
       { obj: "ramadan", k: "endDate", label: "Mise en avant sur l'accueil jusqu'au", hint: "format AAAA-MM-JJ, ex. 2027-02-21 — le lendemain, la campagne disparaît de l'accueil et du menu ; vide = toujours affichée", type: "text", ph: "2027-02-21" },
       { obj: "ramadan", k: "tag", label: "Petit badge (accueil)", hint: "ex. En ce moment", type: "ml" },
       { obj: "ramadan", k: "bar", label: "Phrase de la bannière (accueil)", type: "ml" },
@@ -18,11 +19,8 @@
       { obj: "ramadan", k: "lead", label: "Introduction", type: "mlarea" },
       { obj: "ramadan", k: "image", label: "Photo principale", type: "image" },
       { obj: "ramadan", k: "imageCaption", label: "Légende de la photo", type: "ml" },
-      { obj: "ramadan", k: "see", label: "Lien « Voir le projet »", type: "ml" },
       { obj: "ramadan", k: "notice", label: "Avertissement (à qui s'adresse la page)", type: "mlarea" },
       { section: "Les étapes" },
-      { obj: "ramadan", k: "stepsTitle", label: "Titre des étapes", type: "ml" },
-      { obj: "ramadan", k: "stepsText", label: "Texte au-dessus des étapes", type: "mlarea" },
       { obj: "ramadan", k: "steps", label: "Étapes", type: "list", title: function (x) { return (x.n || "?") + " familles (+" + (x.add || 0) + ") · " + (x.dh || "") + " DH"; }, blank: function () { return { n: 0, add: 0, dh: "", who: {} }; }, fields: [
         { k: "n", label: "Total de familles à cette étape", type: "number" }, { k: "add", label: "Familles ajoutées", type: "number" }, { k: "dh", label: "Montant", hint: "ex. 100 000 DH", type: "text" }, { k: "who", label: "Qui finance", type: "ml" }, { k: "image", label: "Photo de l'étape", hint: "avec 3 photos ou plus, les étapes s'affichent en chapitres photo", type: "image" } ] },
       { obj: "ramadan", k: "stepsNote", label: "Note sous les étapes", type: "mlarea" },
@@ -30,12 +28,23 @@
       { obj: "ramadan", k: "famWord", label: "Mot « familles »", type: "ml" },
       { obj: "ramadan", k: "famMore", label: "Texte « {n} familles de plus »", hint: "gardez {n}, il est remplacé par le nombre", type: "ml" },
       { section: "Ce que nous demandons / ce que nous prenons en charge" },
+      { obj: "ramadan", k: "calcTitle", label: "Calculateur : titre", type: "ml" },
+      { obj: "ramadan", k: "calcText", label: "Calculateur : texte", type: "mlarea" },
+      { obj: "ramadan", k: "price", label: "Prix d'un panier (DH)", hint: "un nombre, ex. 500", type: "text" },
+      { obj: "ramadan", k: "rate", label: "Taux : 1 € en DH", hint: "un nombre avec un point, ex. 10.8", type: "text" },
+      { obj: "ramadan", k: "priceNote", label: "Note sur le prix", type: "mlarea" },
+      { obj: "ramadan", k: "basketTitle", label: "Contenu du panier : titre", type: "ml" },
+      { obj: "ramadan", k: "basket", label: "Produits du panier", type: "list", title: function (x) { return ((x && x[1] && (x[1].fr || x[1].ar)) || "") + " · " + ((x && x[0]) || ""); }, blank: function () { return ["1 kg", {}]; }, fields: [ { k: 0, label: "Quantité", hint: "ex. 2 kg, 1 L, 500 g", type: "text" }, { k: 1, label: "Produit", type: "ml" } ] },
+      { obj: "ramadan", k: "basketNote", label: "Note sous les produits", type: "mlarea" },
+      { obj: "ramadan", k: "whoTitle", label: "Qui reçoit le panier : titre", type: "ml" },
+      { obj: "ramadan", k: "whoText", label: "Qui reçoit le panier : texte", type: "mlarea" },
       { obj: "ramadan", k: "askTitle", label: "Titre « Ce que nous demandons »", type: "ml" },
       { obj: "ramadan", k: "askHead", label: "Phrase forte", type: "ml" },
       { obj: "ramadan", k: "askText", label: "Texte", type: "mlarea" },
       { obj: "ramadan", k: "oursTitle", label: "Titre « Ce que nous prenons en charge »", type: "ml" },
       { obj: "ramadan", k: "oursText", label: "Texte", type: "mlarea" },
       { section: "Calendrier" },
+      { obj: "ramadan", k: "calNote", label: "Note sous le calendrier", type: "mlarea" },
       { obj: "ramadan", k: "calTitle", label: "Titre du calendrier", type: "ml" },
       { obj: "ramadan", k: "cal", label: "Dates", type: "list", title: function (x) { return (x && x[0] && (x[0].fr || x[0].ar)) || ""; }, blank: function () { return [{}, {}]; }, fields: [
         { k: 0, label: "Date", type: "ml" }, { k: 1, label: "Ce qui se passe", type: "mlarea" } ] },
@@ -43,25 +52,24 @@
       { obj: "ramadan", k: "getTitle", label: "Titre", type: "ml" },
       { obj: "ramadan", k: "get", label: "Points", type: "list", title: function (x) { return (x && (x.fr || x.ar)) || ""; }, blank: function () { return {}; }, prim: { label: "Texte", type: "mlarea", rows: 2 } },
       { section: "Fin de page" },
-      { obj: "ramadan", k: "endTitle", label: "Phrase de fin", type: "ml" },
-      { obj: "ramadan", k: "endCta", label: "Bouton", type: "ml" }
     ] },
     { id: "histoire", icon: "❧", page: "about", label: "Notre histoire", hint: "Page « Notre histoire » : résumé, chapitres, leçons, axes et vision.", fields: [
-      { obj: "lean", k: "story", label: "Résumé de l'histoire", type: "mlarea" },
-      { root: "chapters", label: "Chapitres (frise des années)", type: "list", title: function (x) { return (x.year || "") + " · " + ((x.title && x.title.fr) || ""); }, blank: function () { return { id: "", year: "", title: {}, text: {} }; }, fields: [
+      { obj: "about", k: "intro", label: "Présentation", type: "mlarea" },
+      { root: "chapters", label: "Chapitres (frise des années)", type: "list", title: function (x) { return (x.year || "") + " · " + ((x.title && x.title.fr) || ""); }, blank: function () { return { id: "", year: "", image: "", title: {}, text: {} }; }, fields: [
+        { k: "image", label: "Photo", hint: "au format portrait de préférence", type: "image" },
         { k: "year", label: "Année", type: "text" }, { k: "title", label: "Titre", type: "ml" }, { k: "text", label: "Texte", type: "mlarea", rows: 3 } ] },
-      { section: "Ce que dix ans nous ont appris" },
-      { obj: "lean", k: "forcesTitle", label: "Titre", type: "ml" },
-      { obj: "lean", k: "forces", label: "Leçons", type: "list", title: function (x) { return (x.title && x.title.fr) || ""; }, blank: function () { return { title: {}, text: {} }; }, fields: [ { k: "title", label: "Titre", type: "ml" }, { k: "text", label: "Texte", type: "mlarea" } ] },
+      { section: "Le trajet d'un colis (4 photos)" },
+      { obj: "lean.road", k: "title", label: "Titre", type: "ml" },
+      { obj: "lean.road", k: "text", label: "Texte", type: "mlarea" },
+      { obj: "lean.road", k: "items", label: "Photos", type: "list", title: function (x) { return (x.title && x.title.fr) || ""; }, blank: function () { return { image: "", title: {}, text: {} }; }, fields: [ { k: "image", label: "Photo", type: "image" }, { k: "title", label: "Mot", type: "ml" }, { k: "text", label: "Légende", type: "mlarea", rows: 2 } ] },
       { section: "Les axes et la vision" },
       { obj: "lean", k: "axesTitle", label: "Titre des axes", type: "ml" },
       { root: "axes", label: "Axes", type: "list", title: function (x) { return (x.title && x.title.fr) || ""; }, blank: function () { return { id: "", image: "", title: {}, text: {}, caption: {} }; }, fields: [
         { k: "title", label: "Titre", type: "ml" }, { k: "text", label: "Texte", type: "mlarea" }, { k: "image", label: "Photo", type: "image" } ] },
       { obj: "lean", k: "visionLabel", label: "Libellé « notre objectif »", type: "ml" },
       { obj: "lean", k: "vision", label: "Vision", type: "mlarea" },
-      { section: "Photo de la page" },
-      { obj: "lean.aboutFig", k: "image", label: "Photo", type: "image" },
-      { obj: "lean.aboutFig", k: "caption", label: "Légende", type: "ml" }
+      { obj: "home.ambition", k: "goalsTitle", label: "Objectifs : titre", type: "ml" },
+      { obj: "home.ambition", k: "goals", label: "Objectifs", type: "list", title: function (x) { return (x && (x.fr || x.ar)) || ""; }, blank: function () { return {}; }, prim: { label: "Texte", type: "mlarea", rows: 2 } }
     ] },
     { id: "collaborer", icon: "⇄", page: "collaborer", label: "Collaborer", hint: "Page Collaborer : introduction, étapes d'une collaboration, photo, phrase légale. Les coordonnées viennent de l'onglet Général.", fields: [
       { obj: "home", k: "cardText", label: "Introduction de la page", type: "mlarea" },
@@ -69,9 +77,15 @@
       { obj: "lean", k: "steps", label: "Étapes d'une collaboration", type: "list", title: function (x) { return (x.title && x.title.fr) || ""; }, blank: function () { return { title: {}, text: {} }; }, fields: [ { k: "title", label: "Titre", type: "ml" }, { k: "text", label: "Texte", type: "mlarea" } ] },
       { obj: "lean.collabFig", k: "image", label: "Photo de la page", type: "image" },
       { obj: "lean.collabFig", k: "caption", label: "Légende", type: "ml" },
-      { section: "Phrase de fin (au-dessus des boutons de contact)" },
-      { obj: "trust", k: "legal", label: "Statut légal", type: "mlarea" },
-      { obj: "trust", k: "items", label: "Engagements", hint: "seul le dernier point s'affiche, à la suite du statut légal", type: "list", title: function (x) { return (x && (x.fr || x.ar)) || ""; }, blank: function () { return {}; }, prim: { label: "Texte", type: "mlarea", rows: 2 } }
+      { section: "Vous êtes… (les profils de partenaires)" },
+      { obj: "who", k: "title", label: "Titre", type: "ml" },
+      { obj: "who", k: "list", label: "Profils", type: "list", title: function (x) { return (x.label && x.label.fr) || ""; }, blank: function () { return { id: "profil-" + Date.now().toString(36), label: {}, want: {}, give: [], subject: {} }; }, fields: [
+        { k: "label", label: "Profil", type: "ml" }, { k: "want", label: "Ce qu'il cherche", type: "mlarea" }, { k: "give", label: "Ce que nous apportons", type: "list", title: function (x) { return (x && (x.fr || x.ar)) || ""; }, blank: function () { return {}; }, prim: { label: "Texte", type: "mlarea", rows: 2 } }, { k: "subject", label: "Objet de l'e-mail", type: "ml" } ] },
+      { section: "Ce que vous pouvez vérifier, et la fin de la page" },
+      { obj: "trust", k: "title", label: "Titre", type: "ml" },
+      { obj: "lean", k: "endTitle", label: "Grande phrase au-dessus de l'e-mail", type: "ml" },
+      { obj: "contact", k: "intro", label: "Texte à côté de l'e-mail", type: "mlarea" },
+      { obj: "trust", k: "items", label: "Engagements", hint: "une ligne par engagement", type: "list", title: function (x) { return (x && (x.fr || x.ar)) || ""; }, blank: function () { return {}; }, prim: { label: "Texte", type: "mlarea", rows: 2 } }
     ] },
     { id: "general", icon: "⚙", page: "", label: "Général", hint: "Nom, coordonnées et réseaux. Les champs vides ne s'affichent pas sur le site.", fields: [
       { obj: "site", k: "name", label: "Nom de l'association", type: "ml" },
@@ -90,39 +104,12 @@
       { obj: "site", k: "siteUrl", label: "Adresse du site", hint: "ex. https://www.al-jiwar.com", type: "text" },
       { obj: "site", k: "analytics", label: "Statistiques de visite (Vercel)", hint: "à activer aussi dans Vercel › Analytics", type: "select", opts: [["on", "Activées"], ["off", "Désactivées"]] }
     ] },
-    { id: "home", icon: "⌂", page: "", label: "Accueil", fields: [
-      { obj: "home", k: "heroTitle", label: "Grand titre", type: "ml" },
-      { obj: "home", k: "heroText", label: "Texte d'introduction", type: "mlarea" },
-      { obj: "home", k: "heroCards", label: "Cartes photo du bandeau d'accueil", hint: "3 photos au format portrait", type: "list", title: function (x) { return x.image; }, blank: function () { return { image: "" }; }, fields: [{ k: "image", label: "Photo", type: "image" }] },
-      { obj: "home", k: "chip1", label: "Petite étiquette 1 (sur la photo)", type: "ml" },
-      { obj: "home", k: "chip2", label: "Petite étiquette 2 (sur la photo)", type: "ml" },
-      { obj: "home", k: "cardTag", label: "Carte don : petite mention", hint: "ex. Ramadan 1448", type: "ml" },
-      { obj: "home", k: "cardTitle", label: "Carte don : titre", type: "ml" },
-      { obj: "home", k: "cardText", label: "Carte don : texte", type: "mlarea" },
-      { obj: "home", k: "missionTitle", label: "Titre « mission »", type: "ml" },
-      { obj: "home", k: "missionText", label: "Texte « mission »", type: "mlarea" },
-      { obj: "home", k: "visionTitle", label: "Titre « vision »", type: "ml" },
-      { obj: "home", k: "visionText", label: "Texte « vision »", type: "mlarea" },
-      { obj: "home", k: "visionImage", label: "Photo à côté de vision/mission", type: "image" },
-      { obj: "home", k: "bandImage", label: "Grande photo du bas (« Restons en contact »)", type: "image" },
-      { root: "stats", label: "Chiffres clés", hint: "un chiffre vide n'est pas affiché", type: "list", title: function (x) { return (x.value || "—") + " " + (x.label && x.label.fr || ""); }, blank: function () { return { value: "", label: { ar: "", fr: "", en: "" } }; }, fields: [
-        { k: "value", label: "Chiffre", type: "text", ph: "ex. 120" }, { k: "label", label: "Légende", type: "ml" } ] }
-    ] },
-    { id: "about", icon: "◎", page: "about", label: "Qui sommes-nous", fields: [
-      { obj: "about", k: "intro", label: "Introduction", type: "mlarea" },
-      { obj: "about", k: "story", label: "Notre histoire", hint: "laissez une ligne vide entre deux paragraphes", type: "mlarea", rows: 6 },
-      { obj: "about", k: "image", label: "Photo", type: "image" },
-      { obj: "about", k: "values", label: "Valeurs", type: "list", title: function (x) { return x.title && x.title.fr; }, blank: function () { return { title: {}, text: {} }; }, fields: [
-        { k: "title", label: "Titre", type: "ml" }, { k: "text", label: "Texte", type: "mlarea" } ] }
-    ] },
-    { id: "gallery", icon: "▦", page: "", label: "Galerie", hint: "Photos de la section « Nos actions en images » (les 2 premières vont aussi dans la grille, les 4 dernières dans le bandeau du bas).", fields: [
-      { root: "gallery", label: "Photos", type: "list", title: function (x) { return (x.caption && x.caption.fr) || x.image; }, blank: function () { return { image: "", caption: {} }; }, fields: [
-        { k: "image", label: "Photo", type: "image" }, { k: "caption", label: "Légende", hint: "facultatif", type: "ml" } ] }
-    ] },
-    { id: "activities", icon: "✦", page: "activities", label: "Activités", fields: [
-      { root: "activities", label: "Activités", type: "list", title: function (x) { return x.title && x.title.fr; }, blank: function () { return { id: "", icon: "heart", image: "", title: {}, text: {} }; }, fields: [
-        { k: "title", label: "Titre", type: "ml" }, { k: "icon", label: "Icône (si pas de photo)", type: "select", opts: ICONS },
-        { k: "text", label: "Description", type: "mlarea", rows: 4 }, { k: "image", label: "Photo", type: "image" } ] }
+    { id: "home", icon: "⌂", page: "", label: "Accueil", hint: "Le haut de la page : grand titre, texte et grande photo.", fields: [
+      { obj: "home", k: "heroTitle", label: "Grand titre", hint: "deux phrases courtes : la deuxième s'affiche en orange", type: "ml" },
+      { obj: "home", k: "heroText", label: "Texte sous le titre", type: "mlarea" },
+      { obj: "home", k: "heroImage", label: "Grande photo", hint: "au format paysage, 1600 pixels de large ou plus", type: "image" },
+      { obj: "home", k: "heroAlt", label: "Description de la photo", hint: "lue aux personnes aveugles et par Google", type: "ml" },
+      { obj: "home", k: "heroPos", label: "Cadrage de la photo", hint: "facultatif, ex. 55% 50% (gauche-droite, puis haut-bas)", type: "text", ph: "55% 50%" }
     ] },
     { id: "projects", icon: "◆", page: "projects", label: "Projets", fields: [
       { root: "projects", label: "Projets", type: "list", title: function (x) { return (x.title && x.title.fr) + " · " + ((STATUS.filter(function (s) { return s[0] === x.status; })[0] || [0, ""])[1]); }, blank: function () { return { id: "", status: "current", image: "", title: {}, text: {}, needs: {} }; }, fields: [
@@ -131,14 +118,14 @@
         { k: "gallery", label: "Galerie de la page du projet", hint: "de 2 à 6 photos, la première s'affiche en grand", type: "list", title: function (x) { return (x.caption && x.caption.fr) || String(x.image || "").split("/").pop(); }, blank: function () { return { image: "", caption: {} }; }, fields: [
           { k: "image", label: "Photo", type: "image" }, { k: "caption", label: "Légende", hint: "facultatif, visible quand la photo est agrandie", type: "ml" } ] } ] }
     ] },
-    { id: "news", icon: "✎", page: "news", label: "Actualités", hint: "Articles courts : distribution, ftour, partenariat… Les plus récents s'affichent en premier (selon la date).", fields: [
+    { id: "news", icon: "✎", page: "news", label: "Actualités", hint: "Articles courts. Ils ont une adresse à partager, mais n'apparaissent pas sur l'accueil.", fields: [
       { root: "news", label: "Articles", type: "list", title: function (x) { return (x.date || "") + " · " + ((x.title && x.title.fr) || ""); }, blank: function () { return { id: "", date: new Date().toISOString().slice(0, 10), image: "", title: {}, text: {} }; }, fields: [
         { k: "date", label: "Date", hint: "format AAAA-MM-JJ, ex. 2027-02-20", type: "text" },
         { k: "title", label: "Titre", type: "ml" },
         { k: "text", label: "Texte", hint: "laissez une ligne vide entre deux paragraphes", type: "mlarea", rows: 6 },
         { k: "image", label: "Photo", type: "image" } ] }
     ] },
-    { id: "campaign", icon: "◔", page: "", label: "Cagnotte", hint: "Barre de progression affichée sur l'accueil et la page Don. Elle n'apparaît que si elle est active et qu'un objectif est indiqué.", fields: [
+    { id: "campaign", icon: "◔", page: "", label: "Cagnotte", hint: "Barre de progression dans la section Ramadan. Elle n'apparaît que si elle est active et qu'un objectif est indiqué.", fields: [
       { obj: "campaign", k: "active", label: "Afficher la cagnotte", type: "select", opts: [["yes", "Oui"], ["no", "Non"]] },
       { obj: "campaign", k: "goal", label: "Objectif", hint: "un nombre, ex. 300", type: "text", ph: "300" },
       { obj: "campaign", k: "current", label: "Déjà réunis", hint: "mettez ce nombre à jour au fil des dons", type: "text", ph: "0" },
@@ -148,7 +135,7 @@
       { obj: "campaign", k: "text", label: "Texte", type: "mlarea" },
       { obj: "campaign", k: "deadline", label: "Échéance", hint: "facultatif, ex. jusqu'au 1er Ramadan", type: "ml" }
     ] },
-    { id: "faq", icon: "?", page: "faq", label: "FAQ", hint: "Questions fréquentes : elles servent aussi de réponses à l'assistant (bouton « Une question ? » en bas du site).", fields: [
+    { id: "faq", icon: "?", page: "faq", label: "FAQ", hint: "Questions fréquentes, affichées avant les coordonnées.", fields: [
       { root: "faq", label: "Questions", type: "list", title: function (x) { return x.q && x.q.fr; }, blank: function () { return { q: {}, a: {} }; }, fields: [
         { k: "q", label: "Question", type: "ml" }, { k: "a", label: "Réponse", type: "mlarea", rows: 4 } ] }
     ] },
@@ -158,25 +145,6 @@
         { k: "name", label: "Nom", type: "text" }, { k: "logo", label: "Logo", type: "image" }, { k: "url", label: "Site web", hint: "facultatif", type: "text" }, { k: "text", label: "Petite phrase", hint: "facultatif", type: "ml" } ] },
       { obj: "partners", k: "become", label: "Texte « Devenir partenaire »", type: "mlarea" }
     ] },
-    { id: "legal", icon: "§", page: "transparency", label: "Transparence", hint: "Page « Transparence » (lien en bas du site). Les champs vides ne s'affichent pas.", fields: [
-      { obj: "legal", k: "intro", label: "Introduction", type: "mlarea" },
-      { obj: "legal", k: "status", label: "Statut", type: "ml" },
-      { obj: "legal", k: "registration", label: "N° de récépissé / autorisation", type: "text" },
-      { obj: "legal", k: "founded", label: "Année de création", type: "text", ph: "ex. 2015" },
-      { obj: "legal", k: "office", label: "Bureau (président, trésorier…)", hint: "une personne par ligne, uniquement si le bureau est d'accord", type: "mlarea" },
-      { obj: "legal", k: "reportUrl", label: "Rapport moral et financier (lien)", hint: "lien Google Drive, PDF en ligne…", type: "text" },
-      { obj: "legal", k: "privacy", label: "Données personnelles", type: "mlarea", rows: 5 }
-    ] },
-    { id: "donate", icon: "♥", page: "donate", label: "Dons & contact", hint: "Sans coordonnées bancaires, la page propose de les demander sur WhatsApp.", fields: [
-      { obj: "donate", k: "intro", label: "Introduction de la page Don", type: "mlarea" },
-      { obj: "donate", k: "bankName", label: "Banque", type: "text" },
-      { obj: "donate", k: "holder", label: "Titulaire du compte", type: "text" },
-      { obj: "donate", k: "rib", label: "RIB", type: "text" },
-      { obj: "donate", k: "swift", label: "SWIFT", hint: "facultatif, pour les dons de l'étranger", type: "text" },
-      { obj: "donate", k: "inKind", label: "Dons en nature", type: "mlarea" },
-      { obj: "donate", k: "volunteer", label: "Bénévolat", type: "mlarea" },
-      { obj: "contact", k: "intro", label: "Introduction de la page Contact", type: "mlarea" }
-    ] }
   ];
 
   function el(tag, attrs, kids) {
@@ -317,11 +285,9 @@
     /* metrics */
     var metric = function (n, l, id, c) { return el("button", { class: "metric " + (c || ""), type: "button", onclick: go(id) }, [el("strong", { text: String(n) }), el("span", { text: l })]); };
     p.appendChild(el("div", { class: "metrics" }, [
-      metric((d.activities || []).length, "Activités", "activities", "m-blue"),
       metric((d.projects || []).length, "Projets", "projects", "m-orange"),
       metric(news.length, "Actualités", "news", "m-green"),
       metric((d.faq || []).length, "Questions FAQ", "faq", "m-blue"),
-      metric((d.gallery || []).length, "Photos galerie", "gallery", "m-orange"),
       metric(((d.partners || {}).list || []).length, "Partenaires", "partners", "m-green")
     ]));
     /* checklist */
@@ -329,13 +295,8 @@
       ["Téléphone ou WhatsApp", !!(s.phone || s.whatsapp), "general"],
       ["E-mail", !!s.email, "general"],
       ["Adresse", !todo(s.address), "general"],
-      ["Coordonnées bancaires (RIB)", !!dn.rib, "donate"],
-      ["Chiffres clés", (d.stats || []).some(function (x) { return String(x.value || "").trim(); }), "home"],
+      ["Une photo pour chaque projet", !(d.projects || []).some(function (x) { return x.status !== "current" && !x.image; }), "projects"],
       ["Partenaires", ((d.partners || {}).list || []).length > 0, "partners"],
-      ["Texte « Notre histoire »", !hasTodo((d.about || {}).story), "about"],
-      ["Présentation de Mamoun Al Jiwar", !(d.projects || []).some(function (x) { return hasTodo(x.text); }), "projects"],
-      ["Au moins une actualité", news.length > 0, "news"],
-      ["Récépissé / autorisation", !!lg.registration, "legal"],
       ["Objectif de la cagnotte", k.active === "yes" && parseFloat(k.goal) > 0, "campaign"]
     ];
     var ok = checks.filter(function (c) { return c[1]; }).length, pct = Math.round(ok / checks.length * 100);

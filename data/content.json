@@ -13,7 +13,7 @@
     "defaultLang": "fr",
     "phone": "+212 781 246 318",
     "whatsapp": "",
-    "email": "aljiwar.maroc@gmail.com",
+    "email": "contact@al-jiwar.com",
     "address": {
       "ar": "دوار البيض، جماعة أولاد دحو، عمالة إنزكان آيت ملول، المغرب",
       "fr": "Douar El Bid, commune d'Oulad Dahou, préfecture d'Inezgane-Aït Melloul, Maroc",
@@ -1086,7 +1086,7 @@
       "icon": "table",
       "chapter": "haouz",
       "place": "tizi-ntest",
-      "featured": false,
+      "featured": true,
       "image2": "/assets/img/terrain/seisme.jpg",
       "image2Caption": {
         "ar": "حيث تقف الشاحنات تكمل البغال الطريق",
@@ -1334,9 +1334,9 @@
     },
     "reportUrl": "",
     "privacy": {
-      "ar": "لا يضع هذا الموقع أي ملفات تتبع (كوكيز) ولا يسجل أي معطيات شخصية عن الزوار. نموذج الاتصال يفتح تطبيق واتساب فقط، ولا تُحفظ رسالتكم على الموقع. الخطوط تُحمَّل من خدمة Google Fonts.\n\nلا ننشر أبدًا صورًا أو معلومات تسمح بالتعرف على الأسر والأطفال الذين نساندهم.",
-      "fr": "Ce site ne dépose aucun cookie de suivi et n'enregistre aucune donnée personnelle des visiteurs. Le formulaire de contact ouvre simplement WhatsApp : votre message n'est pas conservé sur le site. Les polices de caractères sont chargées depuis Google Fonts.\n\nNous ne publions jamais de photos ni d'informations permettant d'identifier les familles et les enfants que nous aidons.",
-      "en": "This site sets no tracking cookies and records no personal data about visitors. The contact form simply opens WhatsApp: your message is not stored on the site. Fonts are loaded from Google Fonts.\n\nWe never publish photos or details that could identify the families and children we help."
+      "ar": "لا يضع هذا الموقع أي ملفات تتبع (كوكيز) ولا يسجل أي معطيات شخصية عن الزوار. نموذج الاتصال يفتح تطبيق واتساب فقط، ولا تُحفظ رسالتكم على الموقع.\n\nلا ننشر أبدًا صورًا أو معلومات تسمح بالتعرف على الأسر والأطفال الذين نساندهم.",
+      "fr": "Ce site ne dépose aucun cookie de suivi et n'enregistre aucune donnée personnelle des visiteurs. Le formulaire de contact ouvre simplement WhatsApp : votre message n'est pas conservé sur le site.\n\nNous ne publions jamais de photos ni d'informations permettant d'identifier les familles et les enfants que nous aidons.",
+      "en": "This site sets no tracking cookies and records no personal data about visitors. The contact form simply opens WhatsApp: your message is not stored on the site.\n\nWe never publish photos or details that could identify the families and children we help."
     },
     "idTitle": {
       "ar": "بطاقة تعريف الجمعية",
@@ -1729,7 +1729,7 @@
   "axes": [
     {
       "id": "solidarite",
-      "image": "/assets/img/terrain/porteurs-neige.jpg",
+      "image": "/assets/img/terrain/oranges.jpg",
       "title": {
         "ar": "العمل الاجتماعي",
         "fr": "Action sociale",
@@ -2384,7 +2384,8 @@
       "ar": "{n} أسرة أخرى",
       "fr": "{n} familles de plus",
       "en": "{n} more families"
-    }
+    },
+    "deadline": "2027-01-10"
   },
   "ui2": {
     "axesTitle": {
@@ -2592,7 +2593,8 @@
         "ar": "البداية من دوار البيض بجماعة أولاد دحو، حيث مقر الجمعية.",
         "fr": "Tout commence au douar El Bid, commune d'Oulad Dahou, où l'association a son siège.",
         "en": "It all starts in Douar El Bid, Oulad Dahou, where the association has its seat."
-      }
+      },
+      "image": "/assets/img/terrain/benevole.jpg"
     },
     {
       "id": "ville",
@@ -2606,7 +2608,8 @@
         "ar": "الجمعية تفتح فرعاً بمدينة أكادير.",
         "fr": "L'association ouvre une branche à Agadir.",
         "en": "The association opens a branch in Agadir."
-      }
+      },
+      "image": "/assets/img/terrain/porter.jpg"
     },
     {
       "id": "montagne",
@@ -2620,7 +2623,8 @@
         "ar": "منذ 2020 وقوافل «لمسة حب» تصعد إلى دواوير بإقليم تارودانت.",
         "fr": "Depuis 2020, les caravanes « لمسة حب » montent vers des douars de la province de Taroudant.",
         "en": "Since 2020, the “لمسة حب” caravans have gone up to villages in Taroudant province."
-      }
+      },
+      "image": "/assets/img/terrain/convoi-neige.jpg"
     },
     {
       "id": "haouz",
@@ -2634,7 +2638,8 @@
         "ar": "بعد الزلزال قضى المتطوعون ستة أسابيع بين المستودع والجبل.",
         "fr": "Après le séisme, les bénévoles passent six semaines entre le dépôt et la montagne.",
         "en": "After the earthquake, volunteers spend six weeks between the depot and the mountains."
-      }
+      },
+      "image": "/assets/img/terrain/sentier-soldats.jpg"
     },
     {
       "id": "aujourdhui",
@@ -2910,6 +2915,72 @@
         "ar": "المتطوعون يفرغون شاحنة القافلة.",
         "en": "Volunteers unload the caravan truck."
       }
+    },
+    "road": {
+      "title": {
+        "fr": "Du dépôt à la porte",
+        "ar": "من المستودع إلى باب الدار",
+        "en": "From the depot to the door"
+      },
+      "text": {
+        "fr": "Nos bénévoles font tout le trajet, du tri des produits jusqu'à la remise à la famille.",
+        "ar": "متطوعونا يقطعون الطريق كله، من فرز المواد إلى تسليمها للأسرة.",
+        "en": "Our volunteers make the whole journey, from sorting the goods to handing them to the family."
+      },
+      "items": [
+        {
+          "image": "/assets/img/terrain/tente-tri.jpg",
+          "title": {
+            "fr": "Trier",
+            "ar": "الفرز",
+            "en": "Sort"
+          },
+          "text": {
+            "fr": "Au dépôt, chaque colis est préparé à la main. Séisme d'Al Haouz, 2023.",
+            "ar": "في المستودع، تُهيأ كل حصة باليد. زلزال الحوز، 2023.",
+            "en": "At the depot, every parcel is packed by hand. Al Haouz earthquake, 2023."
+          }
+        },
+        {
+          "image": "/assets/img/terrain/caravane.jpg",
+          "title": {
+            "fr": "Monter",
+            "ar": "الصعود",
+            "en": "Climb"
+          },
+          "text": {
+            "fr": "Le camion rejoint le douar, même après la neige. Askaouen, 2021.",
+            "ar": "تصل الشاحنة إلى الدوار ولو بعد الثلج. أسكاون، 2021.",
+            "en": "The truck reaches the village, even after snow. Askaouen, 2021."
+          }
+        },
+        {
+          "image": "/assets/img/terrain/porteurs-neige.jpg",
+          "title": {
+            "fr": "Porter",
+            "ar": "الحمل",
+            "en": "Carry"
+          },
+          "text": {
+            "fr": "Le reste du chemin se fait à pied. Askaouen, 2021.",
+            "ar": "وما تبقى من الطريق يُقطع مشياً. أسكاون، 2021.",
+            "en": "The rest of the way is on foot. Askaouen, 2021."
+          }
+        },
+        {
+          "image": "/assets/img/terrain/panier-remis.jpg",
+          "title": {
+            "fr": "Remettre",
+            "ar": "التسليم",
+            "en": "Hand over"
+          },
+          "text": {
+            "fr": "La famille reçoit son panier. Askaouen, 2021.",
+            "ar": "تتسلم الأسرة قفتها. أسكاون، 2021.",
+            "en": "The family receives its basket. Askaouen, 2021."
+          }
+        }
+      ]
     }
   }
 }
